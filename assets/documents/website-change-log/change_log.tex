@@ -3,11 +3,25 @@
 \usepackage[hidelinks]{hyperref}
 \title{Website Change Log}
 \author{Liam McGrath}
-\date{Last updated 28 November 2026}
+\date{Last updated 30 November 2026}
 \begin{document}
 \maketitle
 
 Newest first. Each date lists what was requested and what was implemented. Requests come from the prompts recorded in Website\_Change\_Log.txt and the build conversations; planned work lives in the separate Upcoming Changes document.
+
+\section{30 November 2026: YouTube watch history, voice notes, Steam playtime, and how money is spent}
+\subsection{Requested changes}
+\begin{itemize}
+\item Bring in the YouTube watch history from Google Takeout to see how interests shift over time, leaving out videos that play after bedtime (never later than 11 pm; wake-up 5:20 am on weekdays).
+\item Connect Steam with its Web API, process the Google Recorder voice notes (keeping them offline), add the project, ad hoc, meeting and admin breakdown from the work tracker photos, and compare spending made in person with spending online and with fixed bills and debt.
+\end{itemize}
+\subsection{Implemented changes}
+\begin{itemize}
+\item \texttt{Time/Screen-Time-and-Friction} is live: 98,376 plays since November 2019, sorted into twenty kinds of video from a hand-sorted list of about 560 channels, with hours per month, the change in each kind's share against a year earlier, Shorts, and plays by hour of the day. Watch time is estimated from the gap to the next play, and plays inside the sleep window are counted separately. Channels, searches, comments and playlists are inside the vault.
+\item \texttt{python -B -m site\_content.voice\_notes} reads each Recorder file's own header for when it was recorded and how long it ran; titles and transcripts stay on the owner's computer and in a locked list. The Time Allocation Ledger gains an Alongside section for YouTube and voice notes, kept out of the 168 hours because they mostly run during cooking, eating or driving.
+\item The hourly workflow reads Steam's playtime totals (once the \texttt{STEAM\_API\_KEY} secret is added) and logs every change, so play is measured hour by hour. The Steam page shows the library with Steam's own lifetime hours, and the ledger uses measured play wherever it is higher than the reported sessions.
+\item The locked work page lists hours by project, by tool, the ad hoc tasks, meetings by name and admin by week. The locked Cash Flow page splits a year of spending into in person, online, subscriptions, and fixed bills and debt, with the typical charge for each.
+\end{itemize}
 
 \section{28 November 2026: Finances dashboards, the Time Allocation Ledger, and a cloud reminder scheduler}
 \subsection{Requested changes}
