@@ -363,3 +363,64 @@ Lat Pull Towards; 15x50lbs, 15x58lbs, 15x65lbs
 Barbell Curls; 15x50lbs, 12x60lbs, 12x70lbs, 10x70lbs, 15x30lbs
 Machine Curls; 14x80lbs, 13x65lbs, 12x50lbs
 Decline Sit-ups; 25x20lbs, 25x25lbs, 25x25lbs, 20x20lbs, 20x0lbs
+
+
+11/24/2026 - Chest & Abs
+
+
+Incline Barbell Press; 30x45lbs, 15x95lbs, 7x145lbs, 8x135lbs, 8x115lbs, 11x95lbs
+Dumbell Press; 12x40lbs, 12x45lbs, 9x50lbs, 7x55lbs
+Dumbell Flys; 15x18lbs, 15x18lbs, 15x22lbs, 15x22lbs
+Dual Cable Cross; 15x20lbs, 15x23lbs, 13x20lbs, 12x17lbs
+Pushups; 10x0lbs, 8x0lbs
+Machine Crunches; 20x25lbs, 20x25lbs, 20x25lbs, 15x25lbs, 25x0lbs
+
+
+11/25/2026 - Back & Abs
+
+
+Assisted Pull-ups; 6x0lbs, 6x0lbs, 12x50lbs, 15x70lbs, 8x110lbs
+Bent Over Rows; 25x45lbs, 15x85lbs, 12x105lbs, 12x125lbs, 8x145lbs, 10x95lbs
+Seated Rows; 20x70lbs, 15x90lbs, 12x115lbs, 10x125lbs, 15x90lbs, 20x70lbs
+Diverging Seated Rows; 15x90lbs, 12x115lbs, 12x100lbs, 12x100lbs, 10x80lbs
+Lat Pulldowns; 15x100lbs, 12x115lbs, 12x130lbs, 12x85lbs
+Decline Sit-ups; 25x25lbs, 25x25lbs, 20x25lbs, 15x25lbs
+
+
+11/28/2026 - Shoulders, Tris & Abs
+
+
+Barbell Shoulder Press; 25x45lbs, 15x65lbs, 9x85lbs, 5x95lbs, 10x65lbs, 10x45lbs
+Dumbell Shoulder Press; 12x40lbs, 6x45lbs, 12x35lbs, 7x22lbs
+Dumbell Shoulder Raises; 15x18lbs, 15x20lbs, 15x20lbs, 10x22lbs, 15x18lbs
+Rear Delt Raises; 15x8lbs, 15x8lbs, 15x8lbs, 15x8lbs, 15x8lbs
+Cable Shoulder Raises; 15x5lbs, 15x5lbs, 15x5lbs
+Assisted Dips; 12x0lbs, 15x40lbs, 15x55lbs, 15x70lbs, 17x85lbs
+Cable Tricep Extensions; 20x35lbs, 15x42lbs, 12x50lbs, 12x30lbs
+Leg Raises; 25x8lbs, 20x8lbs, 19x8lbs, 16x8lbs, 25x0lbs
+
+
+12/1/2026 - Back & Bis & Abs
+
+
+Seated Rows; 22x70lbs, 17x90lbs, 12x115lbs, 12x135lbs, 12x135lbs, 15x90lbs
+Assisted Pull-ups; 6x0lbs, 4x0lbs, 8x40lbs, 12x70lbs, 15x90lbs
+Cable Row; 15x42lbs, 12x58lbs, 10x65lbs, 10x65lbs, 12x42lbs
+Front Pulldown; 25x25lbs, 15x50lbs, 12x60lbs, 12x70lbs, 12x70lbs, 12x50lbs, 20x35lbs
+Lat Pulldown; 12x100lbs, 10x115lbs, 10x115lbs, 12x100lbs, 15x70lbs
+Barbell Curls; 15x40lbs, 12x70lbs, 11x70lbs, 10x60lbs, 6x40lbs, 12x20lbs
+Machine Curls; 12x80lbs, 12x50lbs, 20x30lbs
+Decline Sit-ups; 25x10lbs, 25x20lbs, 25x25lbs, 20x25lbs, 15x0lbs
+
+
+12/2/2026 - Chest & Tris & Abs
+
+
+Incline Bench Press; 20x65lbs, 15x115lbs, 7x135lbs, 10x115lbs, 12x95lbs, 15x65lbs
+Dumbell Press; 12x30lbs, 12x40lbs, 11x50lbs, 5x60lbs, 9x45lbs, 10x30lbs
+Dumbell Flys; 15x18lbs, 12x20lbs, 10x22lbs, 10x20lbs
+Cable Flys; 12x100lbs, 11x115lbs, 10x130lbs, 12x100lbs
+Assisted Dips; 10x25lbs, 12x40lbs, 14x55lbs, 15x70lbs, 12x100lbs
+Cable Tricep Extensions; 20x32lbs, 12x42lbs, 10x48lbs, 15x28lbs
+Machine Tricep Extensions; 30x20lbs, 15x40lbs, 15x60lbs
+Machine Crunches; 25x10lbs, 20x20lbs, 17x25lbs, 20x15lbs, 25x5lbs

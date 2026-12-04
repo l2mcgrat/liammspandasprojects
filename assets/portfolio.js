@@ -349,6 +349,7 @@
         return;
       }
       if (monthBannerRe.test(fixed)) return;
+      if (key === "smash_series" && /^(?:Liam|Owen)$/i.test(fixed)) return;
       if (/^-{5,}$/.test(fixed)) {
         out.push("-".repeat(50));
         return;
@@ -853,7 +854,7 @@
           const sets = [];
           rest.split(",").forEach((tok) => {
             const t = tok.trim().replace(/\.$/, "");
-            const ms = t.match(/^(\d+)\s*[xX*]\s*(\d+(?:\.\d+)?)\s*(?:lbs?|lb)?$/i);
+            const ms = t.match(/^(\d+)\s*[xX*]\s*(\d+(?:\.\d+)?)\s*(?:[lkb]bs?|lb)?$/i);
             if (ms) {
               sets.push({ reps: parseInt(ms[1], 10), weight: parseFloat(ms[2]) });
             } else if (/^(\d+)\s*[xX*]\s*(?:bw|bodyweight)$/i.test(t)) {

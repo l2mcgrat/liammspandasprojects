@@ -112,3 +112,76 @@ date,friend,seriesNumber,gameNumber,character,opponent,stockDiff,percentage,base
 2026-11-07,Owen,4,9,Ridley,Hero,-2,92,-0.54,1.0,-0.54
 2026-11-07,Owen,4,10,Bowser Jr,Hero,1,0,2.0,1.1,2.2
 2026-11-07,Owen,4,11,Bowser Jr,Sephiroth,1,0,2.0,1.0,2.0
+2026-11-28,Owen,1,1,Olimar,Joker,-2,77,-0.615,0.95,-0.584
+2026-11-28,Owen,1,2,Roy,Joker,1,0,2.0,1.0,2.0
+2026-11-28,Owen,1,3,Roy,Little Mac,2,0,3.0,1.0,3.0
+2026-11-28,Owen,1,4,Roy,Ridley,1,0,2.0,0.95,1.9
+2026-11-28,Owen,1,5,Roy,Banjo & Kazooie,1,11,1.945,1.05,2.042
+2026-11-28,Owen,1,6,Roy,Hero,3,58,3.71,0.95,3.524
+2026-11-28,Owen,1,7,Roy,Pyra & Mythra,-1,27,0.135,1.0,0.135
+2026-11-28,Owen,1,8,Yoshi,Pyra & Mythra,1,92,1.54,1.05,1.617
+2026-11-28,Owen,1,9,Yoshi,Pikachu,1,29,1.855,0.95,1.762
+2026-11-28,Owen,2,1,Young Link,Pichu,4,157,4.215,1.0,4.215
+2026-11-28,Owen,2,2,Young Link,Wolf,2,58,2.71,1.05,2.845
+2026-11-28,Owen,2,3,Young Link,Cloud,-2,47,-0.765,1.05,-0.803
+2026-11-28,Owen,2,4,Peach,Cloud,2,40,2.8,1.0,2.8
+2026-11-28,Owen,2,5,Peach,Incineroar,3,141,3.295,1.0,3.295
+2026-11-28,Owen,2,6,Peach,Ganondorf,1,52,1.74,0.9,1.566
+2026-11-28,Owen,2,7,Peach,Byleth,-1,47,0.235,1.0,0.235
+2026-11-28,Owen,2,8,Lucas,Byleth,-2,149,-0.255,1.0,-0.255
+2026-11-28,Owen,2,9,Sonic,Byleth,3,80,3.6,0.9,3.24
+2026-11-28,Owen,2,10,Sonic,Sora,-1,135,0.675,1.0,0.675
+2026-11-28,Owen,2,11,Bowser,Sora,1,16,1.92,1.0,1.92
+2026-11-28,Owen,3,1,Falco,Ike,-1,0,0.0,0.9,0.0
+2026-11-28,Owen,3,2,Inkling,Ike,1,0,2.0,1.0,2.0
+2026-11-28,Owen,3,3,Inkling,Captain Falcon,1,44,1.78,1.0,1.78
+2026-11-28,Owen,3,4,Inkling,Sephiroth,-1,52,0.26,1.05,0.273
+2026-11-28,Owen,3,5,Steve,Sephiroth,-2,62,-0.69,1.0,-0.69
+2026-11-28,Owen,3,6,Diddy Kong,Sephiroth,2,0,3.0,0.95,2.85
+2026-11-28,Owen,3,7,Diddy Kong,Link,-1,46,0.23,1.0,0.23
+2026-11-28,Owen,3,8,Ice Climbers,Link,2,114,2.43,0.9,2.187
+2026-11-28,Owen,3,9,Ice Climbers,Sonic,2,44,2.78,1.0,2.78
+2026-11-28,Owen,3,10,Ice Climbers,Kazuya,2,101,2.495,1.0,2.495
+2026-11-28,Owen,3,11,Ice Climbers,Fox,3,91,3.545,0.9,3.191
+2026-11-28,Owen,4,1,Ice Climbers,Banjo & Kazooie,-2,41,-0.795,1.05,-0.835
+2026-11-28,Owen,4,2,Isabelle,Banjo & Kazooie,2,22,2.89,1.05,3.035
+2026-11-28,Owen,4,3,Isabelle,Little Mac,-1,61,0.305,1.0,0.305
+2026-11-28,Owen,4,4,Duck Hunt,Little Mac,1,82,1.59,0.9,1.431
+2026-11-28,Owen,4,5,Duck Hunt,Joker,1,8,1.96,1.1,2.156
+2026-11-28,Owen,4,6,Duck Hunt,Hero,-2,20,-0.9,1.1,-0.99
+2026-11-28,Owen,4,7,Bowser,Hero,-2,124,-0.38,1.0,-0.38
+2026-11-28,Owen,4,8,Dr Mario,Hero,1,51,1.745,1.0,1.745
+2026-11-28,Owen,4,9,Dr Mario,Pyra & Mythra,-2,63,-0.685,1.1,-0.754
+2026-11-28,Owen,4,10,Incineroar,Pyra & Mythra,1,77,1.615,0.95,1.534
+2026-11-28,Owen,4,11,Incineroar,Byleth,-2,75,-0.625,1.0,-0.625
+2026-11-28,Owen,4,12,Incineroar,Sephiroth,3,52,3.74,0.95,3.553
+2026-11-29,Owen,1,1,Robin,Ridley,2,76,2.62,0.9,2.358
+2026-11-29,Owen,1,2,Robin,Little Mac,-1,54,0.27,0.9,0.243
+2026-11-29,Owen,1,3,Incineroar,Little Mac,-1,0,0.0,0.9,0.0
+2026-11-29,Owen,1,4,Isabelle,Little Mac,2,114,2.43,1.0,2.43
+2026-11-29,Owen,1,5,Isabelle,Pyra & Mythra,-1,85,0.425,1.15,0.489
+2026-11-29,Owen,1,6,Yoshi,Pyra & Mythra,1,61,1.695,1.05,1.78
+2026-11-29,Owen,1,7,Yoshi,Banjo & Kazooie,1,0,2.0,0.9,1.8
+2026-11-29,Owen,1,8,Yoshi,Pikachu,3,112,3.44,0.95,3.268
+2026-11-29,Owen,1,9,Yoshi,Hero,1,27,1.865,0.95,1.772
+2026-11-29,Owen,1,10,Yoshi,Joker,-2,47,-0.765,1.0,-0.765
+2026-11-29,Owen,1,11,Zelda,Joker,1,0,2.0,1.05,2.1
+2026-11-29,Owen,2,1,Shulk,Mii Brawler,2,0,3.0,1.05,3.15
+2026-11-29,Owen,2,2,Snake,Joker,-1,75,0.375,0.95,0.356
+2026-11-29,Owen,2,3,Ridley,Joker,2,62,2.69,0.95,2.555
+2026-11-29,Owen,2,4,Ridley,Ryu,3,48,3.76,1.0,3.76
+2026-11-29,Owen,2,5,Ridley,Wolf,1,146,1.27,1.0,1.27
+2026-11-29,Owen,2,6,Ridley,Zero Suit Samus,3,144,3.28,1.0,3.28
+2026-11-29,Owen,2,7,Ridley,Pichu,2,23,2.885,1.05,3.029
+2026-11-29,Owen,2,8,Ridley,Fox,3,49,3.755,1.05,3.943
+2026-11-29,Owen,3,1,Olimar,Joker,1,98,1.51,0.95,1.434
+2026-11-29,Owen,3,2,Olimar,Hero,1,40,1.8,1.0,1.8
+2026-11-29,Owen,3,3,Mr Game & Watch,Hero,-1,0,0.0,1.1,0.0
+2026-11-29,Owen,3,4,Chrom,Hero,1,1,1.995,1.0,1.995
+2026-11-29,Owen,3,5,Chrom,Mii Swordfighter,-1,26,0.13,1.1,0.143
+2026-11-29,Owen,3,6,Ice Climbers,Mii Swordfighter,-1,13,0.065,0.9,0.059
+2026-11-29,Owen,3,7,King Dedede,Mii Swordfighter,2,84,2.58,1.15,2.967
+2026-11-29,Owen,3,8,King Dedede,Mii Brawler,3,99,3.505,1.15,4.031
+2026-11-29,Owen,3,9,King Dedede,Banjo & Kazooie,1,30,1.85,1.05,1.943
+2026-11-29,Owen,3,10,King Dedede,Sora,1,18,1.91,1.15,2.196
+2026-11-29,Owen,3,11,King Dedede,Mii Gunner,3,186,3.07,1.1,3.377
