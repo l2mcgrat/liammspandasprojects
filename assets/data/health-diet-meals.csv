@@ -203,8 +203,8 @@ date,meal,asWritten,carbsG,fatG,proteinG
 2026-11-26,Lunch,"90/23/63g Korean BBQ Pork Jerky (270g), 118/35/12g Goldfish Crackers (177g)",208,58,75
 2026-11-26,Dinner,226/81/157g Kirkland Signature Chicken Tacos (1.358kg Full Tray),226,81,157
 2026-11-26,Snacks,"25/18/2g Flaming Hot Cheetos (1/6 Bag, 47.5g)",25,18,2
-2026-11-27,Breakfast,"37/7.5/33.5g Oikos 2% Vanilla Greek Yogurt (425g, 1/2 Tub), 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter)",62,15,25
-2026-11-27,Lunch,"37/7.5/33.5g Oikos 2% Vanilla Greek Yogurt (425g, 1/2 Tub), Medium Regular Coffee 14/5/1g",14,5,1
+2026-11-27,Breakfast,"37/7.5/33.5g Oikos 2% Vanilla Greek Yogurt (425g, 1/2 Tub), 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter)",99,22.5,58.5
+2026-11-27,Lunch,"37/7.5/33.5g Oikos 2% Vanilla Greek Yogurt (425g, 1/2 Tub), Medium Regular Coffee 14/5/1g",51,12.5,34.5
 2026-11-27,Dinner,155/26/99g Fried Rice (1 Tupperware - 90% Packed Beef/Shrimp/Egg Batch),155,26,99
 2026-11-27,Snacks,12/36/12g 4 Kirkland Roasted Seaweed Packs (68g),12,36,12
 2026-11-28,Breakfast,47/12/33g Korean BBQ Pork Jerky (140g),47,12,33
@@ -214,7 +214,7 @@ date,meal,asWritten,carbsG,fatG,proteinG
 2026-11-29,Breakfast,Nothing,,,
 2026-11-29,Lunch,232/39/148g Fried Rice (3/5 Large Container - Beef/Shrimp/Egg Batch),232,39,148
 2026-11-29,Dinner,Nothing,,,
-2026-11-29,Snacks,"59/17.5/6g Spicy Dill Pickle Goldfish (1/2 Pack, 88.5g), 232/120/24g Miss Vickie's Potato Chips (400g)",232,120,24
+2026-11-29,Snacks,"59/17.5/6g Spicy Dill Pickle Goldfish (1/2 Pack, 88.5g), 232/120/24g Miss Vickie's Potato Chips (400g)",291,137.5,30
 2026-11-30,Breakfast,"57/0/62g Oikos 0% Strawberry-Raspberry Greek Yogurt (650g), Medium Regular Coffee 14/5/1g",71,5,63
 2026-11-30,Lunch,Nothing,,,
 2026-11-30,Dinner,91/60/102g Full Large Osmows Chicken Shawarma Plate (Medium Sauce),91,60,102
@@ -230,4 +230,36 @@ date,meal,asWritten,carbsG,fatG,proteinG
 2026-12-03,Breakfast,"62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), 2/10/2g Medium Coffee (Double Cream)",64,25,27
 2026-12-03,Lunch,66/30/31g Personal Pepperoni Pizza (4 Slices),66,30,31
 2026-12-03,Dinner,193/31/120g Fried Rice (1 Packed Tupperware - Scallop/Egg Batch),193,31,120
-2026-12-03,Snacks,"0.5/3.5/0.5g Large Coffee (Half Cream), 0.5/2/0.5g Small Coffee (Half Cream)",5,2,
+2026-12-03,Snacks,"0.5/3.5/0.5g Large Coffee (Half Cream), 0.5/2/0.5g Small Coffee (Half Cream)",1.0,5.5,1.0
+2026-12-04,Breakfast,"62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), Large Regular Coffee 20/7/1g",82,22,26
+2026-12-04,Lunch,Nothing,,,
+2026-12-04,Dinner,"118/36/69g Shrimp Alfredo Spaghetti with Parmesan (1 Large Bowl), 125/20/78g Fried Rice (0.65 Tupperware - Scallop/Egg Batch)",243,56,147
+2026-12-04,Snacks,Nothing,,,
+2026-12-05,Breakfast,"43/27/21g Starbucks Double-Smoked Bacon, Cheddar & Egg Sandwich, 35/5/3g Starbucks Venti Iced Brown Sugar Oat Shaken Espresso",78,32,24
+2026-12-05,Lunch,Nothing,,,
+2026-12-05,Dinner,"177/36/76g Massive Plate of White Rice, Broccoli & Mustard-Seasoned Salmon with Heavy Soy Sauce & Sriracha",177,36,76
+2026-12-05,Snacks,"2/21/17g 2 Baked Cheese Crisps, 21/63/21g 7 Kirkland Roasted Seaweed Packs (119g)",23,84,38
+2026-12-06,Breakfast,Nothing,,,
+2026-12-06,Lunch,Nothing,,,
+2026-12-06,Dinner,"151/25/95g Fried Rice (~0.80 Tupperware - Scallop/Egg Batch, Light Sauce), 2/19/31g Mustard-Seasoned Baked Salmon (~140g Cooked / 1 Fillet + Flake)",153,44,126
+2026-12-06,Snacks,"60/10/110g Teriyaki Jack Links Beef Jerky (300g), 118/35/12g Spicy Dill Pickle Goldfish (177g)",178,45,122
+2026-12-07,Breakfast,60/10/110g Teriyaki Jack Links Beef Jerky (300g),60,10,110
+2026-12-07,Lunch,60/10/110g Teriyaki Jack Links Beef Jerky (300g),60,10,110
+2026-12-07,Dinner,91/60/102g Full Large Osmows Chicken Shawarma Plate (Medium Sauce),91,60,102
+2026-12-07,Snacks,3/9/3g 1 Kirkland Roasted Seaweed Pack (17g),3,9,3
+2026-12-08,Breakfast,"3/1/28g Protein Powder, 74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar), 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter)",139,31,120
+2026-12-08,Lunch,"3/1/28g Protein Powder, 74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar), 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter)",139,31,120
+2026-12-08,Dinner,"94/78/150g Full Large Osmows Chicken Shawarma Plate (Medium Sauce, +$7 Extra Chicken)",94,78,150
+2026-12-08,Snacks,Nothing,,,
+2026-12-09,Breakfast,"3/1/28g Protein Powder, 74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar), 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), 3/9/3g 1 Kirkland Roasted Seaweed Pack (17g)",142,40,123
+2026-12-09,Lunch,Nothing,,,
+2026-12-09,Dinner,193/31/120g Fried Rice (1 Packed Tupperware - Scallop/Egg Batch),193,31,120
+2026-12-09,Snacks,Nothing,,,
+2026-12-10,Breakfast,"35/5/3g Starbucks Venti Iced Brown Sugar Oat Shaken Espresso (+1 Extra Shot), 36/15/24g 3 Iced Lattes (2% Milk, Unsweetened)",71,20,27
+2026-12-10,Lunch,"42/11/13g Baked Penne with Tomato Sauce (~1 Cup), 5/14/5g Caesar Salad (~1.5 Cups), 8/5/3g Grilled Vegetables (Zucchini, Red Pepper & Asparagus)",55,30,21
+2026-12-10,Dinner,193/31/120g Fried Rice (1 Full Tupperware - Scallop/Egg Batch),193,31,120
+2026-12-10,Snacks,Nothing,,,
+2026-12-11,Breakfast,"Medium Regular Coffee 14/5/1g, 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), 72/5/10g 2 Cups Vector Cereal, 12/5/8g 240ml 2% Milk",160,30,44
+2026-12-11,Lunch,Nothing,,,
+2026-12-11,Dinner,193/31/120g Fried Rice (1 Packed Tupperware - Scallop/Egg Batch),193,31,120
+2026-12-11,Snacks,3/9/3g 1 Kirkland Roasted Seaweed Pack (17g),3,9,3

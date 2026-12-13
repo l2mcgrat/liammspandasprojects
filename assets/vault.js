@@ -235,22 +235,29 @@
       const ring = await keyring();
       lastError = "";
       const onRelay = new Set();
+      const absorbLogText = async (body) => {
+        for (const text of body.split("\n")) {
+          if (!text.trim()) continue;
+          try {
+            const line = JSON.parse(text);
+            stored.add(line.id);
+            await absorb(line);
+          } catch { /* skip a damaged line */ }
+        }
+      };
+      try {
+        const bundled = await fetch(new URL("vault/events.jsonl", ASSETS), { cache: "no-cache" });
+        if (bundled.ok) await absorbLogText(await bundled.text());
+      } catch { /* optional local bundle */ }
       try {
         const response = await fetch(ring.events.log, { cache: "no-cache" });
         if (response.ok) {
-          for (const text of (await response.text()).split("\n")) {
-            if (!text.trim()) continue;
-            try {
-              const line = JSON.parse(text);
-              stored.add(line.id);
-              await absorb(line);
-            } catch { /* skip a damaged line */ }
-          }
-        } else if (response.status !== 404) {
+          await absorbLogText(await response.text());
+        } else if (response.status !== 404 && !stored.size) {
           lastError = `The stored copy answered ${response.status}.`;
         }
       } catch {
-        lastError = "The stored copy could not be reached.";
+        if (!stored.size) lastError = "The stored copy could not be reached.";
       }
       try {
         const response = await fetch(`https://ntfy.sh/${ring.events.topic}/json?poll=1&since=12h`, { cache: "no-store" });

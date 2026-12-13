@@ -1,6 +1,6 @@
 key,label,source,daysWithData,daysHit,rate,currentStreak,longestStreak
-sleep7,Slept 7 hours or more,Sleep log,56,39,0.6964285714285714,2,8
-trained,"Trained (lift, swim or run)","Lifting, swimming and running logs",56,38,0.6785714285714286,0,9
-deficit,Hit the calorie-deficit target,Diet log,56,32,0.5714285714285714,0,10
-song,Worked on a song,Lyric commits in the music repository,56,14,0.25,0,3
-played,Played a game,Steam session log,56,3,0.05357142857142857,0,2
+sleep7,Slept 7 hours or more,Sleep log,63,45,0.7142857142857143,2,8
+trained,"Trained (lift, swim or run)","Lifting, swimming and running logs",63,42,0.6666666666666666,1,9
+deficit,Hit the calorie-deficit target,Diet log,63,35,0.5555555555555556,0,10
+song,Worked on a song,Lyric commits in the music repository,63,15,0.23809523809523808,0,3
+played,Played a game,Steam session log,63,3,0.047619047619047616,0,2

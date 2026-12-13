@@ -377,8 +377,8 @@
           fixed = `${mealName} - ${m[2].trim()}`;
         } else if ((m = fixed.match(/^Total Expenditure(?:\s*\(So Far\))?\s*[:\-]\s*(\d+)\s*(?:k?cals?)?(?:\s*\((.+)\))?$/i))) {
           fixed = `Total Expenditure - ${m[1]}cals${m[2] ? ` (${m[2]})` : ""}`;
-        } else if ((m = fixed.match(/^Total Consumption(?:\s*\(So Far\))?\s*[:\-]\s*(.+)$/i))) {
-          const body = m[1].trim().replace(/(\d+)\s*k?cals?\b/gi, "$1cals").replace(/\s*\(So Far\)\s*$/i, "");
+        } else if ((m = fixed.match(/^Total Consumption(?:\s*\((?:So Far|In Progress)\))?\s*[:\-]\s*(.+)$/i))) {
+          const body = m[1].trim().replace(/(\d+)\s*k?cals?\b/gi, "$1cals").replace(/\s*\((?:So Far|In Progress)\)\s*$/i, "");
           fixed = `Total Consumption - ${body}`;
         } else if (/^Net Expenditure(?:\s*\(So Far\))?\s*[:\-]\s*(?:TBD|Pending|So Far)$/i.test(fixed)) {
           fixed = "Net Expenditure - TBD";

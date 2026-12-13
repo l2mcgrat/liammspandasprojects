@@ -16,14 +16,6 @@ Ridley vs. Ike - (1, 0)
 Ridley vs. Incineroar - (3, 139)
 
 
-Series 2
-
-
-Chrom vs. Pichu - (1, 0)
-Chrom vs. Little Mac - (1, 118)
-Chrom vs. Hero - (2, 118)
-
-
 10/30/2026 - Owen
 
 
@@ -298,3 +290,120 @@ King Dedede vs. Mii Brawler - (3, 99)
 King Dedede vs. Banjo & Kazooie - (1, 30)
 King Dedede vs. Sora - (1, 18)
 King Dedede vs. Mii Gunner - (3, 186)
+
+
+12/5/2026 - Owen
+
+
+Series 1
+
+
+PacMan vs. Pyra & Mythra - (1, 18)
+PacMan vs. Little Mac - (1, 80)
+PacMan vs. Joker - (-1, 92)
+Peach vs. Joker - (-1, 120)
+Lucina vs. Joker - (2, 18)
+Lucina vs. Banjo & Kazooie - (1, 79)
+Lucina vs. Hero - (-1, 23)
+Ice Climbers vs. Hero - (1, 48)
+Ice Climbers vs. Pikachu - (-1, 70)
+King K Rool vs. Pikachu - (1, 132)
+King K Rool vs. Sora - (2, 141)
+
+
+Series 2
+
+
+Cloud vs. Cloud - (-1, 122)
+Sonic vs. Cloud - (2, 102)
+Sonic vs. Little Mac - (1, 88)
+Sonic vs. Hero - (-1, 39)
+Mewtwo vs. Hero - (1, 0)
+Mewtwo vs. Joker - (2, 103)
+Mewtwo vs. Banjo & Kazooie - (-1, 130)
+Villager vs. Banjo & Kazooie - (1, 76)
+Villager vs. Ridley - (2, 167)
+Villager vs. Hero - (-2, 43)
+Sonic vs. Hero - (-2, 83)
+Bowser Jr vs. Hero - (3, 65)
+
+
+Series 3 (Random For First/Next Pick, Winner Keeps Em)
+
+
+ROB vs. Sephiroth - (1, 147)
+ROB vs. Greninja - (2, 12)
+ROB vs. Mr Game & Watch - (3, 131)
+ROB vs. Pyra & Mythra - (2, 42)
+ROB vs. Incineroar - (1, 16)
+ROB vs. Peach - (3, 115)
+ROB vs. Ganondorf - (2, 22)
+
+
+Series 4
+
+
+ROB vs. Hero - (3, 98)
+ROB vs. Banjo & Kazooie - (1, 64)
+ROB vs. Little Mac - (2, 23)
+ROB vs. Ganondorf - (2, 0)
+ROB vs. Joker - (-1, 65)
+Ness vs. Joker - (2, 2)
+Ness vs. Byleth - (3, 0)
+Ness vs. Ridley - (-1, 63)
+Ice Climbers vs. Ridley - (-1, 138)
+Snake vs. Ridley - (-3, 105)
+Zelda vs. Ridley - (1, 0)
+
+
+12/6/2026 - Owen
+
+
+Series 1 (First to 7, Owen on Left)
+
+
+Hero vs. Greninja - (-2, 0)
+Hero vs. Duck Hunt - (2, 82)
+Hero vs. Duck Hunt - (2, 92)
+Hero vs. Duck Hunt - (1, 23)
+Hero vs. Duck Hunt - (2, 60)
+Hero vs. Duck Hunt - (-2, 32)
+Hero vs. Incineroar - (2, 94)
+Hero vs. Incineroar - (-2, 83)
+Hero vs. Isabelle - (-1, 0)
+Hero vs. Zelda - (-1, 0)
+Hero vs. Yoshi - (1, 79)
+Hero vs. Yoshi - (1, 0)
+
+
+Series 2
+
+
+Sora vs. Hero - (-2, 107)
+Sora vs. Hero - (1, 157)
+Sora vs. Joker - (-2, 85)
+Sora vs. Joker - (1, 64)
+Sora vs. Little Mac - (1, 0)
+Sora vs. Banjo & Kazooie - (-1, 53)
+Sora vs. Banjo & Kazooie - (2, 100)
+Sora vs. Ridley - (-2, 104)
+Sora vs. Ridley - (-1, 17)
+Sora vs. Ridley - (2, 100)
+Sora vs. Pyra & Mythra - (-1, 81)
+Sora vs. Pyra & Mythra - (-2, 108)
+
+
+Series 3 (Owen on Left)
+
+
+Joker vs. Kirby - (2, 19)
+Joker vs. Kirby - (1, 93)
+Joker vs. Kirby - (2, 71)
+Joker vs. Kirby - (-1, 40)
+Joker vs. Hero - (-1, 113)
+Joker vs. Donkey Kong - (2, 43)
+Joker vs. Donkey Kong - (1, 36)
+Joker vs. Donkey Kong - (-3, 106)
+Joker vs. Peach - (-2, 103)
+Joker vs. Robin - (1, 121)
+Joker vs. Robin - (-3, 70)

@@ -77,9 +77,11 @@ Dumbbell Shoulder Press,loaded,2026-10-30,48.0,6,38.0,38.0,41,57.6
 Dumbbell Shoulder Press,loaded,2026-11-06,60.0,3,50.0,50.0,65,70.0
 Dumbbell Shoulder Press,loaded,2026-11-21,50.0,8,45.0,40.0,55,63.3
 Dumbbell Shoulder Press,loaded,2026-11-28,45.0,6,40.0,40.0,37,56.0
+Dumbbell Shoulder Press,loaded,2026-12-10,52.0,8,45.0,45.0,53,65.9
 Dumbbell Shoulder Raises,loaded,2026-09-16,20.0,12,20.0,20.0,51,28.0
 Dumbbell Shoulder Raises,loaded,2026-11-21,20.0,15,20.0,20.0,57,30.0
 Dumbbell Shoulder Raises,loaded,2026-11-28,22.0,10,22.0,20.0,70,30.0
+Dumbbell Shoulder Raises,loaded,2026-12-10,22.0,15,22.0,22.0,75,33.0
 Bent Over Dumbbell Raises,loaded,2026-09-16,5.0,12,5.0,5.0,48,7.0
 Bent Over Dumbbell Raises,loaded,2026-09-25,8.0,12,8.0,8.0,48,11.2
 Bent Over Dumbbell Raises,loaded,2026-10-01,8.0,12,8.0,8.0,48,11.2
@@ -188,6 +190,7 @@ Rear Delt Raises,loaded,2026-10-30,8.0,15,8.0,8.0,80,12.0
 Rear Delt Raises,loaded,2026-11-06,8.0,15,8.0,8.0,60,12.0
 Rear Delt Raises,loaded,2026-11-21,8.0,15,8.0,8.0,60,12.0
 Rear Delt Raises,loaded,2026-11-28,8.0,15,8.0,8.0,75,12.0
+Rear Delt Raises,loaded,2026-12-10,8.0,15,8.0,8.0,75,12.0
 Cable Tricep Extensions,loaded,2026-10-24,38.0,15,38.0,38.0,70,57.0
 Cable Tricep Extensions,loaded,2026-10-30,50.0,9,42.0,42.0,66,65.0
 Cable Tricep Extensions,loaded,2026-11-06,50.0,12,50.0,50.0,92,70.0
@@ -224,3 +227,4 @@ Cable Row,loaded,2026-12-01,65.0,10,65.0,58.0,59,86.7
 Lat Pulldown,loaded,2026-12-01,115.0,10,115.0,100.0,59,153.3
 Incline Bench Press,loaded,2026-12-02,135.0,7,115.0,115.0,79,172.5
 Machine Tricep Extensions,loaded,2026-12-02,60.0,15,60.0,60.0,60,90.0
+Rear Cable Flys,loaded,2026-12-10,115.0,12,115.0,115.0,42,161.0
