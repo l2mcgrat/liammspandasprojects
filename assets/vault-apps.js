@@ -242,7 +242,7 @@
     draw();
   };
 
-  // ---- Connections web (±50 bounds, 0.98^N daily decay, 0.33 bounceback, ELP rhetoric) ---
+  // ---- Connections web (±50 bounds, 0.98^N daily decay, 0.33 bounceback, ELP + 21 Human Parameters) ---
   const GROUPS = [
     "Work · Core & BI",
     "Work · Management & Leads",
@@ -257,6 +257,171 @@
   const MAX_SCORE = 50;
   const DECAY_FACTOR = 0.98;
   const BOUNCEBACK = 0.33;
+  const DEFAULT_PARAM = 70;
+
+  // 21 Human Parameters: [label, shortLabel, group, color, weight, invert]
+  // Palette matches the three reference diagrams (Big 5, 7 Heavenly Virtues, 9 Intelligences).
+  const PARAM_SPECS = [
+    // Big 5 Personality Traits (OCEAN) — indices 0..4
+    ["Openness", "Open", "ocean", "#F4B400", 2.0, false],
+    ["Conscientiousness", "Consc.", "ocean", "#EB6B24", 1.8, false],
+    ["Extraversion", "Extrav.", "ocean", "#D94E5A", 0.0, false],
+    ["Agreeableness", "Agree.", "ocean", "#9B3B8E", 0.5, false],
+    ["Neuroticism", "Neurot.", "ocean", "#3F51B5", 1.6, true],
+    // 7 Heavenly Virtues (opposites of Pride, Gluttony, Lust, Sloth, Greed, Envy, Wrath) — indices 5..11
+    ["Humility (≠Pride)", "Humility", "virtues", "#9FA8DA", 3.0, false],
+    ["Temperance (≠Gluttony)", "Temper.", "virtues", "#90CAF9", 1.4, false],
+    ["Chastity (≠Lust)", "Chastity", "virtues", "#FFCC80", 0.15, false],
+    ["Diligence (≠Sloth)", "Diligence", "virtues", "#A5D6A7", 2.0, false],
+    ["Charity (≠Greed)", "Charity", "virtues", "#F48FB1", 0.15, false],
+    ["Kindness (≠Envy)", "Kindness", "virtues", "#E6EE9C", 1.8, false],
+    ["Patience (≠Wrath)", "Patience", "virtues", "#80CBC4", 1.8, false],
+    // 9 Intelligences (Gardner) — indices 12..20
+    ["Spatial", "Spatial", "intelligences", "#4EA8DE", 1.1, false],
+    ["Naturalist", "Natural.", "intelligences", "#52B788", 0.6, false],
+    ["Musical", "Musical", "intelligences", "#F4845F", 0.6, false],
+    ["Logical-Mathematical", "Logic-M", "intelligences", "#4D908E", 2.0, false],
+    ["Existential", "Existent.", "intelligences", "#F9C74F", 1.4, false],
+    ["Interpersonal", "Interpers.", "intelligences", "#F28482", 2.0, false],
+    ["Bodily-Kinesthetic", "Kinesth.", "intelligences", "#F8961E", 0.5, false],
+    ["Linguistic", "Linguist.", "intelligences", "#577590", 1.5, false],
+    ["Intrapersonal", "Intrapers.", "intelligences", "#7EB5A6", 1.8, false],
+  ];
+
+  const getPersonTraits = (person) => {
+    const raw = person && Array.isArray(person.traits) && person.traits.length === PARAM_SPECS.length
+      ? person.traits
+      : null;
+    return PARAM_SPECS.map((_, i) => {
+      const n = raw ? Number(raw[i]) : DEFAULT_PARAM;
+      return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : DEFAULT_PARAM;
+    });
+  };
+
+  const imdbTier = (score100) => {
+    if (score100 == null) return { tier: "Unscored (70○)", bg: "#23293d", fg: "#c9cddc", border: "#566185" };
+    if (score100 >= 90) return { tier: "Awesome", bg: "#186A3B", fg: "#ffffff", border: "#2ECC71" };
+    if (score100 >= 80) return { tier: "Great", bg: "#2ECC71", fg: "#0b1f13", border: "#58D68D" };
+    if (score100 >= 70) return { tier: "Good", bg: "#F5C518", fg: "#121212", border: "#FFD95A" };
+    if (score100 >= 60) return { tier: "Regular", bg: "#E67E22", fg: "#121212", border: "#F39C12" };
+    if (score100 >= 50) return { tier: "Bad", bg: "#E74C3C", fg: "#ffffff", border: "#FF7675" };
+    return { tier: "Garbage", bg: "#8E44AD", fg: "#ffffff", border: "#BB8FCE" };
+  };
+
+  const computeHumanQuality = (traits) => {
+    const vals = Array.isArray(traits) && traits.length === PARAM_SPECS.length ? traits : PARAM_SPECS.map(() => DEFAULT_PARAM);
+    const measured = vals.filter((v) => Math.round(Number(v)) !== DEFAULT_PARAM).length;
+    if (!measured) {
+      return { score: null, imdb: null, measured: 0, total: PARAM_SPECS.length, subscores: { ocean: null, virtues: null, intelligences: null }, ...imdbTier(null) };
+    }
+    let wSum = 0, wTot = 0;
+    const sub = { ocean: [0, 0], virtues: [0, 0], intelligences: [0, 0] };
+    vals.forEach((rawVal, idx) => {
+      const [, , grp, weight, invert] = PARAM_SPECS[idx];
+      const v = Number(rawVal);
+      if (Math.round(v) === DEFAULT_PARAM || weight <= 0) return;
+      const eff = invert ? (100 - v) : v;
+      wSum += eff * weight;
+      wTot += weight;
+      sub[grp][0] += eff * weight;
+      sub[grp][1] += weight;
+    });
+    const score = wTot > 0 ? Number((wSum / wTot).toFixed(1)) : null;
+    const imdb = score != null ? Number((score / 10).toFixed(1)) : null;
+    return {
+      score, imdb, measured, total: PARAM_SPECS.length,
+      subscores: {
+        ocean: sub.ocean[1] > 0 ? Number((sub.ocean[0] / sub.ocean[1]).toFixed(1)) : null,
+        virtues: sub.virtues[1] > 0 ? Number((sub.virtues[0] / sub.virtues[1]).toFixed(1)) : null,
+        intelligences: sub.intelligences[1] > 0 ? Number((sub.intelligences[0] / sub.intelligences[1]).toFixed(1)) : null,
+      },
+      ...imdbTier(score),
+    };
+  };
+
+  const renderRadarChartSvg = (title, sliceSpecs, sliceVals, polyStroke, polyFill) => {
+    const w = 248, h = 208, cx = 124, cy = 109, maxR = 62;
+    const n = sliceSpecs.length;
+    const angleAt = (i) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+    const ptAt = (i, val) => {
+      const a = angleAt(i);
+      const r = (Math.max(0, Math.min(100, val)) / 100) * maxR;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a), a];
+    };
+
+    const rings = [35, 70, 100].map((pct) => {
+      const r = (pct / 100) * maxR;
+      return svg("circle", {
+        cx, cy, r: r.toFixed(1), fill: "none",
+        stroke: pct === 70 ? "#ffffff55" : "#ffffff1c",
+        "stroke-width": pct === 70 ? "1.1" : "0.8",
+        "stroke-dasharray": pct === 70 ? "3 3" : null,
+      });
+    });
+
+    const spokes = [];
+    const labels = [];
+    const dots = [];
+    const measuredPts = [];
+
+    sliceSpecs.forEach((spec, i) => {
+      const [, shortLbl, , col] = spec;
+      const val = sliceVals[i];
+      const is70 = Math.round(val) === DEFAULT_PARAM;
+      const [ox, oy, a] = ptAt(i, 100);
+      const [vx, vy] = ptAt(i, val);
+      spokes.push(svg("line", {
+        x1: cx, y1: cy, x2: ox.toFixed(1), y2: oy.toFixed(1),
+        stroke: col, "stroke-width": "0.9", opacity: "0.42",
+      }));
+      if (!is70) measuredPts.push([vx, vy]);
+
+      if (is70) {
+        // 70 = unmeasured open white circle, never connected by radar polygon lines
+        dots.push(
+          svg("circle", { cx: vx.toFixed(1), cy: vy.toFixed(1), r: "5.1", fill: "none", stroke: col, "stroke-width": "1.2", opacity: "0.85" }),
+          svg("circle", { cx: vx.toFixed(1), cy: vy.toFixed(1), r: "3.7", fill: "#ffffff", stroke: "#0d1220", "stroke-width": "1.4" }),
+        );
+      } else {
+        dots.push(svg("circle", {
+          cx: vx.toFixed(1), cy: vy.toFixed(1), r: "3.9",
+          fill: col, stroke: "#0d1220", "stroke-width": "1.2",
+        }));
+      }
+
+      const lx = cx + (maxR + 17) * Math.cos(a);
+      const ly = cy + (maxR + 14) * Math.sin(a);
+      const cosA = Math.cos(a);
+      const anchor = cosA > 0.28 ? "start" : cosA < -0.28 ? "end" : "middle";
+      labels.push(svg("text", {
+        x: lx.toFixed(1), y: (ly + 3).toFixed(1), "text-anchor": anchor,
+        fill: is70 ? "#b8bfd4" : col, "font-size": "9.3", "font-weight": is70 ? "500" : "700",
+        text: `${shortLbl} ${is70 ? "70○" : val}`,
+      }));
+    });
+
+    let shape = null;
+    if (measuredPts.length >= 3) {
+      shape = svg("polygon", {
+        points: measuredPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "),
+        fill: polyFill, stroke: polyStroke, "stroke-width": "1.8", "stroke-linejoin": "round",
+      });
+    } else if (measuredPts.length === 2) {
+      shape = svg("line", {
+        x1: measuredPts[0][0].toFixed(1), y1: measuredPts[0][1].toFixed(1),
+        x2: measuredPts[1][0].toFixed(1), y2: measuredPts[1][1].toFixed(1),
+        stroke: polyStroke, "stroke-width": "1.8",
+      });
+    }
+
+    const head = svg("text", {
+      x: cx, y: "14", "text-anchor": "middle", fill: "#eef0f8",
+      "font-size": "10.5", "font-weight": "700", text: title,
+    });
+    return svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "vt-radar-svg", role: "img", "aria-label": title },
+      head, rings, spokes, shape, dots, labels);
+  };
+
   const clampScore = (v) => Math.max(MIN_SCORE, Math.min(MAX_SCORE, Number(v) || 0));
   const daysBetween = (aIso, bIso) => Math.round((parseDate(bIso) - parseDate(aIso)) / 86400000);
   const fmtSigned = (v, digits = 1) => {
@@ -270,7 +435,7 @@
     if (parts[1] === "IT" || parts[parts.length - 1] === "ULS") return full;
     return `${parts[0]} ${parts[parts.length - 1][0]}.`;
   };
-  const linkKey = (a, b) => [a, b].sort().join("~");
+  const linkKey = (a, b, directed = false) => (directed ? `${a}->${b}` : [a, b].sort().join("~"));
 
   const evaluatePerson = (person, notes, targetIso) => {
     const sorted = [...notes].filter((n) => n.date).sort((a, b) => (
@@ -338,9 +503,14 @@
     const todayIso = isoDate(new Date());
     let viewDate = todayIso;
     let selected = null;
+    let zoomState = { scale: 1, cx: 480, cy: 340 };
+    let pinnedTooltipKey = null;
+
     const kpiStrip = el("div", { class: "vt-kpis" });
     const scrubberWrap = el("div", { class: "vt-scrubber" });
-    const graph = el("div");
+    const zoomToolbar = el("div", { class: "vt-zoom-bar" });
+    const graph = el("div", { class: "vt-graph-stage" });
+    const tooltipEl = el("div", { class: "vt-human-tooltip", hidden: true });
     const detail = el("section", { class: "vt-card" });
     const tableWrap = el("div", { class: "vt-table-wrap" });
     const linksWrap = el("div", { class: "vt-table-wrap" });
@@ -353,7 +523,11 @@
     const addMessage = el("span", { class: "vt-msg" });
     const linkA = el("select");
     const linkB = el("select");
-    const linkWeight = el("input", { type: "range", min: "1", max: "10", step: "1", value: "5" });
+    const linkDirected = el("input", { type: "checkbox", checked: true });
+    const linkWeight = el("input", { type: "range", min: "-20", max: "20", step: "1", value: "5" });
+    const linkWeightText = el("span", { text: "+5" });
+    const linkNote = el("input", { type: "text", maxlength: "120", placeholder: "Optional context (e.g. how A feels about B)" });
+    linkWeight.addEventListener("input", () => { linkWeightText.textContent = fmtSigned(linkWeight.value, 0); });
 
     const people = () => records.list("web.person").filter((p) => p.name).sort((a, b) => a.name.localeCompare(b.name));
     const allNotes = () => records.list("web.note");
@@ -361,6 +535,84 @@
       a.date < b.date ? -1 : a.date > b.date ? 1 : String(a.at || "") < String(b.at || "") ? -1 : 1
     ));
     const groupsNow = () => [...new Set([...GROUPS, ...people().map((p) => p.group).filter(Boolean)])];
+
+    const positionTooltip = (clientX, clientY) => {
+      const padEdge = 14;
+      const vw = window.innerWidth || 1200;
+      const vh = window.innerHeight || 800;
+      const rect = tooltipEl.getBoundingClientRect();
+      const tw = rect.width || 530;
+      const th = rect.height || 470;
+      let left = clientX + 18;
+      let top = clientY - Math.min(120, th * 0.28);
+      if (left + tw + padEdge > vw) left = Math.max(padEdge, clientX - tw - 18);
+      if (top + th + padEdge > vh) top = Math.max(padEdge, vh - th - padEdge);
+      if (top < padEdge) top = padEdge;
+      tooltipEl.style.left = `${Math.round(left)}px`;
+      tooltipEl.style.top = `${Math.round(top)}px`;
+    };
+
+    const showHumanTooltip = (entry, clientX, clientY, pin = false) => {
+      if (!entry) return;
+      if (pin) pinnedTooltipKey = pinnedTooltipKey === entry.person.key ? null : entry.person.key;
+      const { person, state, rank, traits, quality } = entry;
+      tooltipEl.textContent = "";
+
+      const closeBtn = pinnedTooltipKey ? el("button", {
+        type: "button", class: "vt-chipbtn", style: "padding:2px 8px;font-size:11px",
+        text: "Unpin ×",
+        onclick: (ev) => { ev.stopPropagation(); pinnedTooltipKey = null; tooltipEl.hidden = true; },
+      }) : el("span", { class: "vt-tip-hint", text: "Click node to pin · 70○ = unmeasured" });
+
+      const header = el("div", { class: "vt-tip-head" },
+        el("div", {},
+          el("strong", { text: `#${rank} ${person.name}` }),
+          el("span", { class: "vt-tip-sub", text: ` · ${person.group} · Bond ${fmtSigned(state.current, 1)} / 50` })),
+        closeBtn);
+
+      const subPill = (lbl, val) => el("div", { class: "vt-hq-sub" },
+        el("span", { text: lbl }),
+        el("strong", { text: val != null ? `${val.toFixed(1)}` : "70○" }));
+
+      // Cell 1 (Top-Left): OVERALL HUMAN QUALITY SCORE card with IMDb conditional formatting
+      const hqCard = el("div", { class: "vt-hq-card" },
+        el("div", { class: "vt-hq-eyebrow", text: "OVERALL HUMAN QUALITY SCORE" }),
+        el("div", {
+          class: "vt-hq-imdb-badge",
+          style: `background:${quality.bg};color:${quality.fg};border-color:${quality.border}`,
+        },
+        el("span", { class: "vt-hq-star", text: quality.imdb != null ? `★ ${quality.imdb.toFixed(1)}` : "○ —" }),
+        el("span", { class: "vt-hq-scale", text: quality.score != null ? `/ 10  (${quality.score.toFixed(1)}%)` : "/ 10" }),
+        el("span", { class: "vt-hq-tier", text: quality.tier.toUpperCase() })),
+        el("div", { class: "vt-hq-subs" },
+          subPill("7 Virtues", quality.subscores.virtues),
+          subPill("9 Intelligences", quality.subscores.intelligences),
+          subPill("OCEAN Fit", quality.subscores.ocean)),
+        el("p", {
+          class: "vt-hq-meta",
+          text: `${quality.measured} / ${quality.total} parameters measured. Anti-Pride weighted (Humility 3×, Diligence/Logic/Interpersonal/Openness 2×, Patience/Kindness/Consc. 1.8×, Stability 1.6×, Charity/Chastity 0.15×, Extraversion 0×; 70○ skipped).`,
+        }));
+
+      // Cell 2 (Top-Right): Big 5 Personality Traits (OCEAN)
+      const oceanCard = el("div", { class: "vt-radar-cell" },
+        renderRadarChartSvg("Big 5 Personality (OCEAN)", PARAM_SPECS.slice(0, 5), traits.slice(0, 5), "#F4B400", "rgba(244,180,0,0.20)"));
+
+      // Cell 3 (Bottom-Left): 7 Heavenly Virtues
+      const virtueCard = el("div", { class: "vt-radar-cell" },
+        renderRadarChartSvg("7 Heavenly Virtues (vs. Sins)", PARAM_SPECS.slice(5, 12), traits.slice(5, 12), "#A5D6A7", "rgba(165,214,167,0.20)"));
+
+      // Cell 4 (Bottom-Right): 9 Intelligences
+      const intelCard = el("div", { class: "vt-radar-cell" },
+        renderRadarChartSvg("9 Intelligences", PARAM_SPECS.slice(12, 21), traits.slice(12, 21), "#4EA8DE", "rgba(78,168,222,0.20)"));
+
+      tooltipEl.append(header, el("div", { class: "vt-tip-grid" }, hqCard, oceanCard, virtueCard, intelCard));
+      tooltipEl.hidden = false;
+      positionTooltip(clientX, clientY);
+    };
+
+    const hideHumanTooltip = () => {
+      if (!pinnedTooltipKey) tooltipEl.hidden = true;
+    };
 
     const addForm = el("form", { class: "vt-form", onsubmit: async (event) => {
       event.preventDefault();
@@ -386,10 +638,21 @@
     const linkForm = el("form", { class: "vt-form", onsubmit: async (event) => {
       event.preventDefault();
       if (!linkA.value || !linkB.value || linkA.value === linkB.value) return;
-      await records.put("web.link", linkKey(linkA.value, linkB.value), { a: linkA.value, b: linkB.value, weight: Number(linkWeight.value) });
+      const isDir = linkDirected.checked;
+      const payload = {
+        a: linkA.value, b: linkB.value,
+        weight: Number(linkWeight.value),
+        directed: isDir,
+      };
+      if (linkNote.value.trim()) payload.note = linkNote.value.trim();
+      await records.put("web.link", linkKey(linkA.value, linkB.value, isDir), payload);
+      linkNote.value = "";
     } },
-    field("Person", linkA), field("Knows", linkB), field("How strongly (1 to 10)", linkWeight),
-    el("div", { class: "vt-actions vt-wide" }, el("button", { class: "button ghost", type: "submit", text: "Save link" })));
+    field("Person A (From)", linkA), field("Person B (To)", linkB),
+    field("Edge weight (−20 to +20)", el("span", {}, linkWeight, " ", linkWeightText)),
+    field("Mode", el("label", { style: "display:inline-flex;gap:6px;align-items:center;padding-top:8px" }, linkDirected, "Directed (A → B attitude)")),
+    field("Context note (optional)", linkNote, true),
+    el("div", { class: "vt-actions vt-wide" }, el("button", { class: "button ghost", type: "submit", text: "Save inter-person edge" })));
 
     const drawScrubber = (minIso) => {
       scrubberWrap.textContent = "";
@@ -429,7 +692,8 @@
       const active = evaluated.filter((e) => e.state.active);
       const pos = active.filter((e) => e.state.current > 0.05).length;
       const neg = active.filter((e) => e.state.current < -0.05).length;
-      const top = [...active].sort((a, b) => b.state.current - a.state.current)[0];
+      const top = evaluated[0];
+      const topQuality = [...evaluated].filter((e) => e.quality.score != null).sort((a, b) => b.quality.score - a.quality.score)[0];
       const meanVal = active.length ? active.reduce((s, e) => s + e.state.current, 0) / active.length : 0;
       const totE = active.reduce((s, e) => s + e.state.appeals.E, 0);
       const totL = active.reduce((s, e) => s + e.state.appeals.L, 0);
@@ -437,19 +701,88 @@
       const totNotes = active.reduce((s, e) => s + e.state.steps.length, 0);
       const card = (label, value, sub) => el("div", { class: "vt-kpi" }, el("span", { text: label }), el("strong", { text: value }), el("small", { text: sub }));
       kpiStrip.append(
-        card("Active nodes", `${active.length}`, `${pos} positive · ${neg} negative · ${active.length - pos - neg} neutral`),
-        card("Strongest tie", top ? `${top.person.name}` : "—", top ? `${fmtSigned(top.state.current)} / 50 (${top.state.idleDays}d idle)` : ""),
+        card("Ranked nodes", `${active.length}`, `${pos} positive · ${neg} negative · ${active.length - pos - neg} neutral`),
+        card("#1 Strongest tie", top ? `${top.person.name}` : "—", top ? `${fmtSigned(top.state.current)} / 50 (${top.state.idleDays}d idle)` : ""),
+        card("Top Human Quality", topQuality ? `${topQuality.person.name} (★ ${topQuality.quality.imdb.toFixed(1)})` : "70○ defaults",
+          topQuality ? `${topQuality.quality.score.toFixed(1)}% · ${topQuality.quality.tier} (${topQuality.quality.measured}/21)` : "Hover any node for 21-param radars"),
         card("Network mean", `${fmtSigned(meanVal)} / 50`, `As of ${dayLabel(viewDate)}`),
         card("ELP rhetoric mix", `E:${totE} · L:${totL} · P:${totP}`, `${totNotes} logged interaction${totNotes === 1 ? "" : "s"}`),
       );
     };
 
+    const applyZoomStep = (factor, focusX = zoomState.cx, focusY = zoomState.cy) => {
+      const nextScale = Math.max(0.65, Math.min(4.5, zoomState.scale * factor));
+      const ratio = zoomState.scale / nextScale;
+      zoomState.cx = focusX + (zoomState.cx - focusX) * ratio;
+      zoomState.cy = focusY + (zoomState.cy - focusY) * ratio;
+      zoomState.scale = nextScale;
+    };
+
     const drawGraph = (evaluated, links) => {
       const width = 960, height = 680, cx = 480, cy = 340;
+      const vw = width / zoomState.scale;
+      const vh = height / zoomState.scale;
+      zoomState.cx = Math.max(80, Math.min(width - 80, zoomState.cx));
+      zoomState.cy = Math.max(60, Math.min(height - 60, zoomState.cy));
+      const vx = zoomState.cx - vw / 2;
+      const vy = zoomState.cy - vh / 2;
+
+      zoomToolbar.textContent = "";
+      const zoomReadout = el("span", { class: "vt-badge", text: `${Math.round(zoomState.scale * 100)}%` });
+      zoomToolbar.append(
+        el("button", { type: "button", class: "vt-chipbtn", text: "Zoom −", onclick: () => { applyZoomStep(1 / 1.25); drawGraph(evaluated, links); } }),
+        zoomReadout,
+        el("button", { type: "button", class: "vt-chipbtn", text: "Zoom +", onclick: () => { applyZoomStep(1.25); drawGraph(evaluated, links); } }),
+        el("button", { type: "button", class: "vt-chipbtn", text: "Reset view", onclick: () => { zoomState = { scale: 1, cx: 480, cy: 340 }; drawGraph(evaluated, links); } }),
+        el("span", { class: "vt-empty", text: "Scroll to zoom · Drag background to pan · Hover any person for 2×2 Human Quality + 3-radar tooltip" }),
+      );
+
+      const defs = svg("defs", {},
+        svg("marker", { id: "vt-arrow-pos", viewBox: "0 0 10 10", refX: "8.5", refY: "5", markerWidth: "6.5", markerHeight: "6.5", orient: "auto" },
+          svg("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#8fe0a8" })),
+        svg("marker", { id: "vt-arrow-neg", viewBox: "0 0 10 10", refX: "8.5", refY: "5", markerWidth: "6.5", markerHeight: "6.5", orient: "auto" },
+          svg("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#ff8f8f" })),
+        svg("marker", { id: "vt-arrow-neu", viewBox: "0 0 10 10", refX: "8.5", refY: "5", markerWidth: "6.5", markerHeight: "6.5", orient: "auto" },
+          svg("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#c9cddc" })));
+
       const root = svg("svg", {
-        viewBox: `0 0 ${width} ${height}`, class: "vt-graph", role: "img",
-        "aria-label": "Web of connections: me in the centre, proportional hubs per group, and each person sized by ±50 decayed tie strength.",
+        viewBox: `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`,
+        class: "vt-graph", role: "img",
+        "aria-label": "Web of connections: me in the centre, proportional hubs per group, ranked ties, and directed inter-person edges.",
+      }, defs);
+
+      // Interactive wheel zoom & background drag pan
+      root.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        const rect = root.getBoundingClientRect();
+        const fx = vx + ((ev.clientX - rect.left) / (rect.width || 1)) * vw;
+        const fy = vy + ((ev.clientY - rect.top) / (rect.height || 1)) * vh;
+        applyZoomStep(ev.deltaY < 0 ? 1.16 : 1 / 1.16, fx, fy);
+        drawGraph(evaluated, links);
+      }, { passive: false });
+
+      let dragStart = null;
+      root.addEventListener("pointerdown", (ev) => {
+        if (ev.target.closest && ev.target.closest(".vt-node")) return;
+        dragStart = { x: ev.clientX, y: ev.clientY, cx: zoomState.cx, cy: zoomState.cy };
+        root.classList.add("is-panning");
+        if (root.setPointerCapture) root.setPointerCapture(ev.pointerId);
       });
+      root.addEventListener("pointermove", (ev) => {
+        if (!dragStart) return;
+        const rect = root.getBoundingClientRect();
+        const dx = ((ev.clientX - dragStart.x) / (rect.width || 1)) * vw;
+        const dy = ((ev.clientY - dragStart.y) / (rect.height || 1)) * vh;
+        zoomState.cx = Math.max(80, Math.min(width - 80, dragStart.cx - dx));
+        zoomState.cy = Math.max(60, Math.min(height - 60, dragStart.cy - dy));
+        const nx = zoomState.cx - vw / 2;
+        const ny = zoomState.cy - vh / 2;
+        root.setAttribute("viewBox", `${nx.toFixed(1)} ${ny.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+      });
+      const endPan = () => { dragStart = null; root.classList.remove("is-panning"); };
+      root.addEventListener("pointerup", endPan);
+      root.addEventListener("pointercancel", endPan);
+
       const allGroups = groupsNow();
       const nonEmpty = allGroups.filter((g) => evaluated.some((e) => e.person.group === g));
       const groups = nonEmpty.length ? nonEmpty : allGroups.slice(0, 4);
@@ -457,6 +790,7 @@
       const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
 
       const spot = new Map();
+      const nodeRadius = new Map();
       const edges = svg("g");
       const nodes = svg("g");
       let cursorAngle = -Math.PI / 2;
@@ -469,13 +803,14 @@
         const colour = COLOURS[index % COLOURS.length];
         const members = evaluated
           .filter((e) => e.person.group === groupName)
-          .sort((a, b) => b.state.current - a.state.current || a.person.name.localeCompare(b.person.name));
+          .sort((a, b) => a.rank - b.rank);
         edges.append(svg("line", { x1: cx, y1: cy, x2: gx, y2: gy, stroke: colour, "stroke-width": 1.6, opacity: members.length ? 0.65 : 0.2 }));
 
         const usableSpan = Math.min(sector * 0.84, 0.24 * Math.max(1, members.length - 1));
         const rings = members.length > 8 ? [0.74, 0.89, 1.03] : members.length > 4 ? [0.80, 0.98] : [0.92];
 
-        members.forEach(({ person, state }, i) => {
+        members.forEach((entry, i) => {
+          const { person, state, rank, quality } = entry;
           const offset = members.length === 1 ? 0 : -usableSpan / 2 + (usableSpan * i) / (members.length - 1);
           const theta = angle + offset;
           const ring = rings[i % rings.length];
@@ -486,6 +821,7 @@
           const isNeg = s < -0.05;
           const nodeCol = isNeg ? "#ff8f8f" : colour;
           const r = 5.5 + mag * 0.28;
+          nodeRadius.set(person.key, r);
           edges.append(svg("line", {
             x1: gx, y1: gy, x2: px, y2: py,
             stroke: nodeCol,
@@ -493,29 +829,38 @@
             "stroke-dasharray": isNeg ? "5 4" : null,
             opacity: (0.24 + Math.min(0.72, mag * 0.025)).toFixed(2),
           }));
-          const pick = () => { selected = person.key; draw(); };
+          const pick = (ev) => {
+            selected = person.key;
+            if (ev && typeof ev.clientX === "number") showHumanTooltip(entry, ev.clientX, ev.clientY, true);
+            draw();
+          };
           const cosT = Math.cos(theta);
           const anchor = cosT > 0.32 ? "start" : cosT < -0.32 ? "end" : "middle";
           const tx = anchor === "start" ? px + r + 5 : anchor === "end" ? px - r - 5 : px;
           const ty = anchor === "middle" ? py + r + 13 : py + 4;
-          const elpStr = `E:${state.appeals.E} L:${state.appeals.L} P:${state.appeals.P}`;
-          const tip = `${person.name} (${groupName})\nScore: ${fmtSigned(s, 2)} / 50 · Anchor: ${fmtSigned(state.anchor, 2)} (${state.idleDays}d idle)\nBaseline: ${fmtSigned(state.baseline, 1)} · Rhetoric: ${elpStr}`;
-          nodes.append(svg("g", {
+          const rankPrefix = rank <= 5 ? `#${rank} ` : "";
+          const hqSuffix = quality.imdb != null ? ` ★${quality.imdb.toFixed(1)}` : "";
+          const gNode = svg("g", {
             class: `vt-node${selected === person.key ? " is-selected" : ""}`, tabindex: 0, role: "button",
-            "aria-label": `${person.name}, ${groupName}, score ${fmtSigned(s)} of 50`, onclick: pick,
-            onkeydown: (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(); } },
+            "aria-label": `Rank ${rank}, ${person.name}, ${groupName}, score ${fmtSigned(s)} of 50`,
+            onclick: pick,
+            onmouseenter: (ev) => { if (!pinnedTooltipKey || pinnedTooltipKey === person.key) showHumanTooltip(entry, ev.clientX, ev.clientY, false); },
+            onmousemove: (ev) => { if (!pinnedTooltipKey) positionTooltip(ev.clientX, ev.clientY); },
+            onmouseleave: hideHumanTooltip,
+            onkeydown: (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(event); } },
           },
-          svg("title", { text: tip }),
           svg("circle", {
             cx: px.toFixed(1), cy: py.toFixed(1), r: r.toFixed(1),
-            fill: nodeCol, opacity: state.active ? 0.9 : 0.35,
-            stroke: s >= 15 ? "#eef0f8" : "#0d101b", "stroke-width": s >= 15 ? 2.0 : 1.5,
+            fill: nodeCol, opacity: state.active ? 0.92 : 0.35,
+            stroke: quality.score != null ? quality.bg : (s >= 15 ? "#eef0f8" : "#0d101b"),
+            "stroke-width": quality.score != null ? 2.6 : (s >= 15 ? 2.0 : 1.5),
           }),
           svg("text", {
             x: tx.toFixed(1), y: ty.toFixed(1), "text-anchor": anchor,
             fill: isNeg ? "#ffb3b3" : "#dfe3f2",
-            text: `${members.length > 6 ? shortPersonLabel(person.name) : person.name} (${fmtSigned(s)})`,
-          })));
+            text: `${rankPrefix}${members.length > 6 ? shortPersonLabel(person.name) : person.name} (${fmtSigned(s)})${hqSuffix}`,
+          }));
+          nodes.append(gNode);
         });
 
         nodes.append(
@@ -527,12 +872,52 @@
       links.forEach((link) => {
         const a = spot.get(link.a), b = spot.get(link.b);
         if (!a || !b) return;
-        const w = Math.max(1, Math.min(10, Number(link.weight) || 1));
-        edges.append(svg("path", {
-          d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${cx} ${cy} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`,
-          fill: "none", stroke: "#ffffff", "stroke-dasharray": "5 4",
-          "stroke-width": (0.5 + w * 0.28).toFixed(2), opacity: (0.12 + w * 0.04).toFixed(2),
-        }));
+        const w = Number(link.weight) || 0;
+        if (link.directed) {
+          const dx = b[0] - a[0], dy = b[1] - a[1];
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist, uy = dy / dist;
+          const nx = -uy, ny = ux;
+          const ra = (nodeRadius.get(link.a) || 7) + 3;
+          const rb = (nodeRadius.get(link.b) || 7) + 7;
+          const sx = a[0] + ux * ra + nx * 3.5;
+          const sy = a[1] + uy * ra + ny * 3.5;
+          const ex = b[0] - ux * rb + nx * 3.5;
+          const ey = b[1] - uy * rb + ny * 3.5;
+          const curveBulge = Math.min(42, Math.max(18, dist * 0.18));
+          const qx = (sx + ex) / 2 + nx * curveBulge;
+          const qy = (sy + ey) / 2 + ny * curveBulge;
+          const lx = 0.25 * sx + 0.5 * qx + 0.25 * ex;
+          const ly = 0.25 * sy + 0.5 * qy + 0.25 * ey;
+          const strokeCol = w < 0 ? "#ff8f8f" : w > 0 ? "#8fe0a8" : "#c9cddc";
+          const markerId = w < 0 ? "url(#vt-arrow-neg)" : w > 0 ? "url(#vt-arrow-pos)" : "url(#vt-arrow-neu)";
+          const magW = Math.min(20, Math.abs(w));
+          edges.append(
+            svg("path", {
+              d: `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+              fill: "none", stroke: strokeCol,
+              "stroke-dasharray": w < 0 ? "5 3" : null,
+              "stroke-width": (1.3 + magW * 0.12).toFixed(2),
+              opacity: "0.86",
+              "marker-end": markerId,
+            }, svg("title", { text: `Directed edge (${fmtSigned(w, 0)})${link.note ? `: ${link.note}` : ""}` })),
+            svg("rect", {
+              x: (lx - 13).toFixed(1), y: (ly - 8).toFixed(1), width: "26", height: "15", rx: "7",
+              fill: "#0d1220e8", stroke: strokeCol, "stroke-width": "1",
+            }),
+            svg("text", {
+              x: lx.toFixed(1), y: (ly + 3).toFixed(1), "text-anchor": "middle",
+              fill: strokeCol, "font-size": "9.5", "font-weight": "700", text: fmtSigned(w, 0),
+            }),
+          );
+        } else {
+          const magW = Math.max(1, Math.min(10, Math.abs(w) || 1));
+          edges.append(svg("path", {
+            d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${cx} ${cy} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`,
+            fill: "none", stroke: "#ffffff", "stroke-dasharray": "5 4",
+            "stroke-width": (0.5 + magW * 0.28).toFixed(2), opacity: (0.12 + magW * 0.04).toFixed(2),
+          }));
+        }
       });
 
       nodes.append(
@@ -552,7 +937,7 @@
         return;
       }
       selected = entry.person.key;
-      const { person, state, notes } = entry;
+      const { person, state, notes, rank, traits, quality } = entry;
 
       const series = dailySeriesForPerson(person, notes, viewDate);
       const vals = series.map((p) => p.value).concat([0, state.baseline]);
@@ -612,11 +997,13 @@
           missedDays: p.missed, vBefore: Number(p.vBefore.toFixed(3)), vDecayed: Number(p.vNow.toFixed(3)),
           bounce: Number(p.bounce.toFixed(3)), strength: Number(p.vAfter.toFixed(3)), text: noteText.value.trim(),
         });
-        await records.put("web.person", person.key, {
+        const nextPerson = {
+          ...person,
           name: person.name, group: person.group,
           baseline: state.baseline, baselineDate: state.baselineDate,
           strength: Number(p.vAfter.toFixed(3)), anchorDate: dIso, groupLocked: Boolean(person.groupLocked),
-        });
+        };
+        await records.put("web.person", person.key, nextPerson);
         noteText.value = "";
         if (viewDate < dIso) viewDate = dIso;
       };
@@ -624,14 +1011,54 @@
       const moveTo = el("select");
       options(moveTo, groupsNow(), person.group);
 
+      const paramInputs = PARAM_SPECS.map((spec, idx) => {
+        const inp = el("input", { type: "number", min: "0", max: "100", step: "1", value: String(traits[idx]) });
+        return { spec, inp };
+      });
+      const paramEditor = el("details", { class: "vt-param-details", style: "margin-top:12px" },
+        el("summary", {
+          text: `21 Human Parameters (${quality.measured}/21 measured · ${quality.imdb != null ? `★ ${quality.imdb.toFixed(1)} ${quality.tier}` : "70○ default"})`,
+        }),
+        el("div", { class: "vt-param-grid" }, paramInputs.map(({ spec, inp }) => el("label", {},
+          el("span", { style: `color:${spec[3]}`, text: spec[0] }), inp))),
+        el("div", { class: "vt-actions", style: "margin-top:10px" },
+          el("button", {
+            class: "button primary", type: "button", text: "Save 21 parameters",
+            onclick: async () => {
+              const updated = paramInputs.map(({ inp }) => Math.max(0, Math.min(100, Math.round(Number(inp.value) || DEFAULT_PARAM))));
+              await records.put("web.person", person.key, { ...person, traits: updated, traitsLocked: true });
+            },
+          }),
+          el("button", {
+            class: "vt-chipbtn", type: "button", text: "Open 2×2 radar card",
+            onclick: (ev) => showHumanTooltip(entry, ev.clientX || 320, ev.clientY || 220, true),
+          }),
+          el("button", {
+            class: "vt-chipbtn", type: "button", text: "Reset all to 70○",
+            onclick: async () => {
+              const clone = { ...person };
+              delete clone.traits;
+              delete clone.traitsLocked;
+              await records.put("web.person", person.key, clone);
+            },
+          })));
+
+      const hqInline = el("span", {
+        class: "vt-imdb-pill",
+        style: `background:${quality.bg};color:${quality.fg};border-color:${quality.border};cursor:pointer`,
+        text: quality.imdb != null ? `★ ${quality.imdb.toFixed(1)} · ${quality.tier}` : "70○ Unscored",
+        onclick: (ev) => showHumanTooltip(entry, ev.clientX || 320, ev.clientY || 220, true),
+      });
+
       detail.append(
-        el("h3", { text: `${person.name} · ${fmtSigned(state.current, 2)} / 50` }),
+        el("h3", { text: `#${rank} ${person.name} · ${fmtSigned(state.current, 2)} / 50 ` }, hqInline),
         el("p", { class: "vt-empty", text: `${person.group} · Baseline ${fmtSigned(state.baseline, 1)} (${dayLabel(state.baselineDate)}) · Last anchor ${fmtSigned(state.anchor, 2)} (${state.idleDays}d idle)` }),
         el("div", { style: "margin-bottom:8px" },
           el("span", { class: "vt-badge", text: `Ethos (E): ${state.appeals.E}` }),
           el("span", { class: "vt-badge", text: `Logos (L): ${state.appeals.L}` }),
           el("span", { class: "vt-badge", text: `Pathos (P): ${state.appeals.P}` })),
         spark,
+        paramEditor,
         el("div", { class: "vt-form", style: "margin-top:10px" },
           field("Note / Context", noteText, true),
           field("Date", noteDate),
@@ -675,8 +1102,16 @@
       const names = new Map(list.map((p) => [p.key, p.name]));
       const evaluated = list.map((person) => {
         const notes = notesFor(person.key);
-        return { person, notes, state: evaluatePerson(person, notes, viewDate) };
+        const traits = getPersonTraits(person);
+        return { person, notes, traits, quality: computeHumanQuality(traits), state: evaluatePerson(person, notes, viewDate), rank: 0 };
       });
+      evaluated.sort((a, b) => (
+        b.state.current - a.state.current
+        || ((b.quality.score ?? -1) - (a.quality.score ?? -1))
+        || a.person.name.localeCompare(b.person.name)
+      ));
+      evaluated.forEach((entry, idx) => { entry.rank = idx + 1; });
+
       const earliest = evaluated.reduce((acc, e) => (e.state.baselineDate < acc ? e.state.baselineDate : acc), "2026-11-30");
       options(group, groupsNow(), group.value || GROUPS[0]);
       [linkA, linkB].forEach((select) => {
@@ -693,12 +1128,25 @@
         tableWrap.append(el("p", { class: "vt-empty", text: "Nobody yet. Add the first person below." }));
       } else {
         const body = el("tbody");
-        [...evaluated].sort((a, b) => b.state.current - a.state.current || a.person.name.localeCompare(b.person.name)).forEach(({ person: p, state: st }) => {
+        evaluated.forEach((entry) => {
+          const { person: p, state: st, rank, quality } = entry;
           const latest = st.steps[st.steps.length - 1];
           const elp = `E:${st.appeals.E} L:${st.appeals.L} P:${st.appeals.P}`;
+          const rankClass = rank === 1 ? "is-gold" : rank === 2 ? "is-silver" : rank === 3 ? "is-bronze" : "";
+          const hqCell = el("span", {
+            class: "vt-imdb-pill",
+            style: `background:${quality.bg};color:${quality.fg};border-color:${quality.border};cursor:pointer`,
+            text: quality.imdb != null ? `★ ${quality.imdb.toFixed(1)} (${quality.score.toFixed(0)})` : "70○",
+            onmouseenter: (ev) => { if (!pinnedTooltipKey) showHumanTooltip(entry, ev.clientX, ev.clientY, false); },
+            onmousemove: (ev) => { if (!pinnedTooltipKey) positionTooltip(ev.clientX, ev.clientY); },
+            onmouseleave: hideHumanTooltip,
+            onclick: (ev) => showHumanTooltip(entry, ev.clientX, ev.clientY, true),
+          });
           body.append(el("tr", {},
+            el("td", { class: "vt-num" }, el("span", { class: `vt-rank-pill ${rankClass}`, text: `#${rank}` })),
             el("td", {}, el("button", { type: "button", text: p.name, style: "padding:0", onclick: () => { selected = p.key; draw(); } })),
             el("td", { text: p.group }),
+            el("td", { class: "vt-num" }, hqCell),
             el("td", { class: "vt-num", text: fmtSigned(st.baseline, 1) }),
             el("td", { class: "vt-num", text: fmtSigned(st.anchor, 2) }),
             el("td", { class: "vt-num", text: `${st.idleDays}d` }),
@@ -707,9 +1155,11 @@
             el("td", { text: latest ? dayLabel(latest.date) : dayLabel(st.baselineDate) }),
             el("td", { class: "vt-num", text: String(st.steps.length) })));
         });
-        tableWrap.append(el("table", { class: "vt-table" }, el("caption", { text: `${evaluated.length} people as of ${dayLabel(viewDate)} (−50 to +50, 0.98^N decay & 0.33 bounceback).` }),
+        tableWrap.append(el("table", { class: "vt-table" }, el("caption", { text: `Power rankings across ${evaluated.length} people as of ${dayLabel(viewDate)} (−50 to +50, 0.98^N decay, 0.33 bounceback & IMDb Human Quality).` }),
           el("thead", {}, el("tr", {},
+            el("th", { class: "vt-num", text: "Rank" }),
             el("th", { text: "Person" }), el("th", { text: "Group" }),
+            el("th", { class: "vt-num", text: "Human Quality" }),
             el("th", { class: "vt-num", text: "Base" }), el("th", { class: "vt-num", text: "Last Anchor" }),
             el("th", { class: "vt-num", text: "Idle" }), el("th", { class: "vt-num", text: "Live Score" }),
             el("th", { text: "ELP" }), el("th", { text: "Last Contact" }), el("th", { class: "vt-num", text: "Logs" }))), body));
@@ -718,10 +1168,18 @@
       const shown = links.filter((l) => names.has(l.a) && names.has(l.b));
       if (shown.length) {
         const body = el("tbody");
-        shown.forEach((l) => body.append(el("tr", {}, el("td", { text: names.get(l.a) }), el("td", { text: names.get(l.b) }), el("td", { class: "vt-num", text: `${l.weight} / 10` }),
-          el("td", {}, el("button", { type: "button", text: "Remove", onclick: () => records.remove("web.link", linkKey(l.a, l.b)) })))));
-        linksWrap.append(el("table", { class: "vt-table" }, el("caption", { text: "Who knows whom." }),
-          el("thead", {}, el("tr", {}, el("th", { text: "Person" }), el("th", { text: "Knows" }), el("th", { class: "vt-num", text: "Strength" }), el("th", { text: "" }))), body));
+        shown.forEach((l) => {
+          const isDir = Boolean(l.directed);
+          const wText = isDir ? fmtSigned(l.weight, 0) : `${l.weight} / 10`;
+          body.append(el("tr", {},
+            el("td", { text: names.get(l.a) }),
+            el("td", { text: isDir ? `→ ${names.get(l.b)}` : `↔ ${names.get(l.b)}` }),
+            el("td", { class: "vt-num" }, el("span", { class: `vt-badge ${l.weight < 0 ? "is-neg" : "is-pos"}`, text: wText })),
+            el("td", { text: l.note || (isDir ? "Directed attitude" : "Mutual link") }),
+            el("td", {}, el("button", { type: "button", text: "Remove", onclick: () => records.remove("web.link", l.key || linkKey(l.a, l.b, isDir)) }))));
+        });
+        linksWrap.append(el("table", { class: "vt-table" }, el("caption", { text: "Inter-person edges (directed A → B attitudes & mutual ties)." }),
+          el("thead", {}, el("tr", {}, el("th", { text: "From" }), el("th", { text: "To / Relation" }), el("th", { class: "vt-num", text: "Weight" }), el("th", { text: "Context" }), el("th", { text: "" }))), body));
       }
     };
     records.onChange(draw);
@@ -729,10 +1187,11 @@
       statusBar(),
       kpiStrip,
       scrubberWrap,
-      el("div", { class: "vt-two" }, el("section", { class: "vt-card" }, el("h3", { text: "The web (−50 to +50)" }), graph), detail),
-      el("section", { class: "vt-card" }, el("h3", { text: "Everyone" }), tableWrap),
+      el("div", { class: "vt-two" }, el("section", { class: "vt-card" }, el("h3", { text: "The web (−50 to +50 · Ranked & Zoomable)" }), zoomToolbar, graph), detail),
+      el("section", { class: "vt-card" }, el("h3", { text: "Network Rankings" }), tableWrap),
       el("section", { class: "vt-card" }, el("h3", { text: "Add a person" }), addForm),
-      el("section", { class: "vt-card" }, el("h3", { text: "Connect two people" }), linkForm, linksWrap)));
+      el("section", { class: "vt-card" }, el("h3", { text: "Inter-person edges (A → B)" }), linkForm, linksWrap),
+      tooltipEl));
     draw();
   };
 

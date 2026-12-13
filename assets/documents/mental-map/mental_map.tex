@@ -451,7 +451,12 @@ I have written notes for this, might just wanna copy em over directly this time.
 
 % atlas: Science-and-Engineering/Mathematics/Set-Theory
 \subsubsection{Set Theory}\label{sec:set-theory}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+\textit{From the earlier heading ``Formal Sciences (Basically Math, Computer Science)''.}
+
+The study of \textit{formal systems}; used to infer theorems from axioms according to a set of rules. It includes mathematics, systems theory, and theoretical computer science. This form of science relies on deductive reasoning rather than empirical evidence, which leads to disagreements as to whether or not this is considered a \textit{true} form of science. Formal sciences do however play an important role in other forms of science; mathematical physics, computational physics, mathematical chemistry, computational chemistry, mathematical biology, computational biology, mathematical finance, computational finance, mathematical economics, computational economics. 
+
+\subsubsubsection{Mathematics}
 
 % atlas: Science-and-Engineering/Mathematics/Abstract-Algebra
 \subsubsection{Abstract Algebra}\label{sec:abstract-algebra}
@@ -3490,7 +3495,19 @@ Dopamine pathways (groups of cells) form a dopamine system which is neuromodulat
 
 % atlas: Science-and-Engineering/Biology/Evolutionary-Biology
 \subsubsection{Evolutionary Biology}\label{sec:evolutionary-biology}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+\textit{From the earlier heading ``Natural Sciences''.}
+
+The description, prediction and understanding of natural phenomenon based on empirical evidence from observation and experimentation. Is subdivided into physical and life sciences. 
+
+\subsubsubsection{Physical Sciences}
+Can be subdivided into physics, chemistry, astronomy and earth sciences. 
+
+\subsubsubsection{Life Sciences}
+Involves the study of microorganisms, plants, and animals including human beings.
+
+\subsubsubsection{Things I understand at a High Level, but I don't understand at a Low enough Level}
+Just gonna outline here some stuff I don't fully understand.
 
 % atlas: Science-and-Engineering/Psychology
 \subsection{Psychology}\label{sec:psychology}
@@ -3580,7 +3597,29 @@ Human ability to discriminate among living things such as plants and animals, an
 
 % atlas: Science-and-Engineering/Psychology/Social-Psychology
 \subsubsection{Social Psychology}\label{sec:social-psychology}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+\textit{From the earlier heading ``Social Sciences''.}
+
+Concerned with the \textit{relationship among individuals} in a society. This branch of science itself has many branches; anthropology, archaeology, communication studies, economics, history, human geography, jurisprudence, linguistics, political science, psychology, public health, and sociology.
+Various philosophical theories are used as models to better understand individuals and society. Various methods are used to study social phenomenon; positivism, antipositivism, qualitative, quantitative, etc, and they are used eclectically (meaning use a bucket of models to approach a problem). 
+
+\subsubsubsection{Methods}
+
+\subparagraph{Positivism}
+A philosophical theory that posits that "positive" knowledge is based on natural phenomenon and their properties and relations. Information obtained from sensory experience, interpreted through reasons and logic, forms the exclusive source of all certain knowledge. Positivism holds that society, like the physical world operates based on a set of laws. Introspective, intuitive knowledge, metaphysics and theology are all rejected because metaphysical and theological claims cannot be verified by sense experience.
+
+\subparagraph{Antipositivism and Critical Theory}
+
+\subparagraph{Comte's Positivism}
+
+\subparagraph{Proletarian Positivism}
+
+\subparagraph{Durkheim's Positivism}
+
+\subparagraph{Contemporary Positivism}
+
+\subsubsubsection{Sociology}
+Outline retained from the earlier Mental Map; no original prose was supplied for this heading.
 
 % atlas: Science-and-Engineering/Computer-Science
 \subsection{Computer Science}\label{sec:computer-science}
@@ -3588,6 +3627,15 @@ Human ability to discriminate among living things such as plants and animals, an
 
 % atlas: Science-and-Engineering/Computer-Science/Artificial-Intelligence
 \subsubsection{Artificial Intelligence}\label{sec:computer-science-artificial-intelligence}
+
+\subsubsubsection{Modern Transformer, Self-Attention and LLM Foundations}
+Modern frontier language and multimodal models map discrete BPE token sequences $x_{1:T}$ into dense embeddings $X \in \mathbb{R}^{T \times d_{\text{model}}}$ and route contextual information across causal heads via scaled dot-product attention:
+\begin{equation}
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}} + M_{\text{causal}}\right)V, \qquad
+\mathcal{L}_{\text{NLL}}(\theta) = -\sum_{t=1}^{T} \log P_{\theta}(x_t \mid x_{<t}).
+\label{eq:mm-transformer-attention}
+\end{equation}
+Pre-training minimizes next-token cross-entropy (equivalently KL divergence against the empirical data distribution), while post-training aligns model behavior via Supervised Fine-Tuning (SFT), Direct Preference Optimization / RLHF, and verifiable Reinforcement Learning (GRPO) for multi-step reasoning and tool-calling agents.
 
 \textit{Retained from the earlier Mental Map.}
 
@@ -4700,7 +4748,10 @@ Across Statistics Canada DHEA, SHS, Census Commuting, CTNS Nicotine, and CIHI He
 
 % atlas: Business-and-Economics/Macroeconomics/International-Trade
 \subsubsection{International Trade}\label{sec:international-trade}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+\textit{From the earlier heading ``History''.}
+
+Outline retained from the earlier Mental Map; no original prose was supplied for this heading.
 
 % atlas: Business-and-Economics/Macroeconomics/Business-Cycles
 \subsubsection{Business Cycles}\label{sec:business-cycles}
@@ -7135,7 +7186,16 @@ Outline retained from the earlier Mental Map; no original prose was supplied for
 
 % atlas: Overall-Performance/Memory/Information-Theory
 \subsubsection{Information Theory}\label{sec:information-theory}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+\subsubsubsection{Shannon Surprisal, Entropy, KL Divergence and Channel Capacity}
+Claude Shannon's 1948 formalization separates the statistical bandwidth of a signal from its subjective meaning. Given a discrete random variable $X$ with alphabet $\mathcal{X}$ and distribution $P(x)$, the surprisal of observing $x$ is $I(x) = -\log_2 P(x)$ bits, and the expected surprisal is the Shannon entropy:
+\begin{equation}
+H(X) = -\sum_{x \in \mathcal{X}} P(x)\log_2 P(x), \qquad
+I(X;Y) = H(X) - H(X \mid Y) = D_{\text{KL}}\!\bigl(P_{XY} \parallel P_X P_Y\bigr), \qquad
+C = B\log_2\!\left(1 + \frac{S}{N}\right).
+\label{eq:mm-shannon-core}
+\end{equation}
+In biological and cognitive systems, cellular respiration expends metabolic free energy (ATP) to maintain low-entropy ionic gradients and structured memory representations, while effective human communication maximizes mutual information $I(X;Y)$ per spoken token under finite listener attention bandwidth.
 
 % atlas: Overall-Performance/Health
 \subsection{Health}\label{sec:health}
@@ -7219,18 +7279,22 @@ I made an album about this stuff. Its short term gratification, expedience. Its 
 
 % atlas: Language-and-Programming/Linguistics
 \subsection{Linguistics}\label{sec:linguistics}
-\textit{How language means, changes and is learned.}
+\textit{How language means, encodes information and functions at its core.}
 
 % atlas: Language-and-Programming/Linguistics/Semantics
 \subsubsection{Semantics}\label{sec:semantics}
 \textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
 
-% atlas: Language-and-Programming/Linguistics/Etymology
-\subsubsection{Etymology}\label{sec:etymology}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+% atlas: Language-and-Programming/Linguistics/Pragmatics
+\subsubsection{Pragmatics}\label{sec:pragmatics}
+Pragmatics studies how context, speaker intent, implicature (Grice's cooperative maxims), and speech acts bridge literal syntax and social action. A rhetorical question (\textit{erotema}) exploits a deliberate mismatch between interrogative syntax and declarative or directive illocutionary force, compelling the listener to supply the unstated premise internally.
 
 % atlas: Language-and-Programming/Linguistics/Morphology
 \subsubsection{Morphology}\label{sec:morphology}
+\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+
+% atlas: Language-and-Programming/Linguistics/Etymology
+\subsubsection{Etymology}\label{sec:etymology}
 \textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
 
 % atlas: Language-and-Programming/Linguistics/Mathematical-Linguistics
@@ -7312,13 +7376,41 @@ NLP focuses on optimizing a machine learning algorithm so it can spit out an opt
 \subsubsubsection{Coreference Resolution}
 \newpage 
 
-% atlas: Language-and-Programming/Linguistics/Applied-Linguistics
-\subsubsection{Applied Linguistics}\label{sec:applied-linguistics}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+% atlas: Language-and-Programming/Linguistics/Channel-Entropy
+\subsubsection{Channel Entropy}\label{sec:channel-entropy}
+Natural language balances compression efficiency against noise resilience: English prose carries roughly $1.0\text{--}1.5\text{ bits/character}$ of asymptotic entropy ($R \approx 70\%$ redundancy relative to $\log_2 27 \approx 4.75\text{ bits}$), allowing listeners to reconstruct intent across acoustic noise, coarticulation, and shared conversational priors. Related notes: Section~\ref{sec:information-theory}.
 
-% atlas: Language-and-Programming/Linguistics/Second-Language-Acquisition
-\subsubsection{Second Language Acquisition}\label{sec:second-language-acquisition}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
+% atlas: Language-and-Programming/Rhetoric
+\subsection{Rhetoric}\label{sec:rhetoric}
+\textit{Persuasion, framing, status dynamics and how language moves minds.}
+
+% atlas: Language-and-Programming/Rhetoric/Classical-Appeals
+\subsubsection{Classical Appeals}\label{sec:classical-appeals}
+Aristotle defines rhetoric as \textit{the faculty of observing in any given case the available means of persuasion}. Four pillars govern persuasive transmission: \textbf{Ethos} (demonstrated competence and character), \textbf{Logos} (coherent causal structure and evidence), \textbf{Pathos} (alignment with the audience's pain points, values, and aspirations), and \textbf{Kairos} (the right room, timing, and \textit{genba} context where bandwidth is open).
+
+% atlas: Language-and-Programming/Rhetoric/Devices-and-Fallacies
+\subsubsection{Devices and Fallacies}\label{sec:devices-and-fallacies}
+Rhetorical devices (\textit{erotema}, antithesis, anaphora, tricolon, strategic framing) optimize delivery, salience, and memorability, whereas logical fallacies (straw man, \textit{ad hominem}, false dichotomy, \textit{post hoc}, motte-and-bailey) represent structural defects where conclusions fail to follow from premises under Toulmin's claim--data--warrant model.
+
+% atlas: Language-and-Programming/Rhetoric/Frame-Control
+\subsubsection{Frame Control}\label{sec:frame-control}
+A conversational \textbf{frame} sets the implicit premise and scope before any argument begins. Four canonical moves govern premise negotiation: (1) \textit{Frame Acceptance} (arguing defensively inside an opponent's premise), (2) \textit{Reframing} (mapping identical facts onto a stronger causal premise), (3) \textit{Meta-Framing} (explicitly naming the underlying frame), and (4) \textit{Frame Absorption} (translating and bridging a speaker's struggling thesis for the room without threatening their status).
+
+% atlas: Language-and-Programming/Rhetoric/Dramaturgy-and-Ego-States
+\subsubsection{Dramaturgy and Ego States}\label{sec:dramaturgy-and-ego-states}
+Erving Goffman's \textbf{Dramaturgy} separates the composed \textit{Front Stage} interface (Ethos management) from the unfiltered \textit{Back Stage} sanctuary (Pathos restoration). Eric Berne's \textbf{Transactional Analysis} models interactions across \textit{Parent} (Critical/Nurturing), \textit{Adult} (objective, autonomous), and \textit{Child} (Adapted/Rebellious) ego states, breaking Karpman Drama Triangle dependency loops via calm Adult-to-Adult crossed transactions.
+
+% atlas: Language-and-Programming/Rhetoric/Signaling-and-Status
+\subsubsection{Signaling and Status}\label{sec:signaling-and-status}
+Under Spence and Zahavi's \textbf{Signaling Theory}, a status or competence signal is credible only in proportion to how costly it is to fake. Calm stillness, shipping working prototypes, and openly teaching workflows broadcast high-surplus capability, whereas frantic over-explaining and name-dropping register as low-cost cheap talk.
+
+% atlas: Language-and-Programming/Rhetoric/Iterated-Social-Strategy
+\subsubsection{Iterated Social Strategy}\label{sec:iterated-social-strategy}
+In repeated organizational and personal networks, Robert Axelrod's \textbf{Iterated Tit-for-Tat with Forgiveness} (start cooperative, mirror defection proportionally without blood-feud over-escalation, and restore cooperation upon repair) dominates both naive over-agreeableness and destructive Machiavellianism:
+\begin{equation}
+V_{t} = \operatorname{clip}_{[-50,\,50]}\!\Bigl(V_{\text{prev}}\cdot 0.98^{\Delta d} + \Delta s + 0.33\,\bigl(V_{\text{prev}} - V_{\text{prev}}\cdot 0.98^{\Delta d}\bigr)\,\mathbb{I}[\Delta s \cdot V_{\text{prev}} > 0]\Bigr).
+\label{eq:mm-bond-dynamics}
+\end{equation}
 
 % atlas: Language-and-Programming/Text-Analysis
 \subsection{Text Analysis}\label{sec:text-analysis}
@@ -7378,80 +7470,6 @@ NLP focuses on optimizing a machine learning algorithm so it can spit out an opt
 
 % atlas: Language-and-Programming/LeetCode/Hard-Problems
 \subsubsection{Hard Problems}\label{sec:hard-problems}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
-
-% atlas: Language-and-Programming/Learning-Progress
-\subsection{Learning Progress}\label{sec:learning-progress}
-\textit{A record of what I am studying and why.}
-
-% atlas: Language-and-Programming/Learning-Progress/Formal-Sciences
-\subsubsection{Formal Sciences}\label{sec:formal-sciences}
-
-The study of \textit{formal systems}; used to infer theorems from axioms according to a set of rules. It includes mathematics, systems theory, and theoretical computer science. This form of science relies on deductive reasoning rather than empirical evidence, which leads to disagreements as to whether or not this is considered a \textit{true} form of science. Formal sciences do however play an important role in other forms of science; mathematical physics, computational physics, mathematical chemistry, computational chemistry, mathematical biology, computational biology, mathematical finance, computational finance, mathematical economics, computational economics. 
-
-\newpage
-
-\subsubsubsection{Mathematics}
-\newpage
-
-% atlas: Language-and-Programming/Learning-Progress/Natural-Sciences
-\subsubsection{Natural Sciences}\label{sec:natural-sciences}
-
-The description, prediction and understanding of natural phenomenon based on empirical evidence from observation and experimentation. Is subdivided into physical and life sciences. 
-
-\newpage
-
-\subsubsubsection{Physical Sciences}
-Can be subdivided into physics, chemistry, astronomy and earth sciences. 
-
-\newpage
-
-\subsubsubsection{Life Sciences}
-Involves the study of microorganisms, plants, and animals including human beings.
-
-\newpage
-
-\subsubsubsection{Things I understand at a High Level, but I don't understand at a Low enough Level}
-Just gonna outline here some stuff I don't fully understand.
-
-% atlas: Language-and-Programming/Learning-Progress/Social-Sciences
-\subsubsection{Social Sciences}\label{sec:social-sciences}
-
-Concerned with the \textit{relationship among individuals} in a society. This branch of science itself has many branches; anthropology, archaeology, communication studies, economics, history, human geography, jurisprudence, linguistics, political science, psychology, public health, and sociology.
-Various philosophical theories are used as models to better understand individuals and society. Various methods are used to study social phenomenon; positivism, antipositivism, qualitative, quantitative, etc, and they are used eclectically (meaning use a bucket of models to approach a problem). 
-
-\newpage
-
-\subsubsubsection{Methods}
-
-\subparagraph{Positivism}
-A philosophical theory that posits that "positive" knowledge is based on natural phenomenon and their properties and relations. Information obtained from sensory experience, interpreted through reasons and logic, forms the exclusive source of all certain knowledge. Positivism holds that society, like the physical world operates based on a set of laws. Introspective, intuitive knowledge, metaphysics and theology are all rejected because metaphysical and theological claims cannot be verified by sense experience.
-
-\subparagraph{Antipositivism and Critical Theory}
-
-\subparagraph{Comte's Positivism}
-
-\subparagraph{Proletarian Positivism}
-
-\subparagraph{Durkheim's Positivism}
-
-\subparagraph{Contemporary Positivism}
-\newpage
-
-\subsubsubsection{Sociology}
-Outline retained from the earlier Mental Map; no original prose was supplied for this heading.
-
-% atlas: Language-and-Programming/Learning-Progress/Business-and-Finance
-\subsubsection{Business \& Finance}\label{sec:business-and-finance}
-\textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
-
-% atlas: Language-and-Programming/Learning-Progress/Economics-and-History
-\subsubsection{Economics \& History}\label{sec:economics-and-history}
-
-Outline retained from the earlier Mental Map; no original prose was supplied for this heading.
-
-% atlas: Language-and-Programming/Learning-Progress/Coursera-and-LeetCode
-\subsubsection{Coursera \& LeetCode}\label{sec:coursera-and-leetcode}
 \textit{Open for notes: this destination is outlined on the website and ready for its first entry.}
 
 % atlas: Language-and-Programming/Coding-Projects

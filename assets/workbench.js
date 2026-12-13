@@ -4383,10 +4383,12 @@
       [["battery", "electrochemistry", "sodium", "lithium"], "Science-and-Engineering/Chemistry/Electrochemistry"],
       [["fiscal", "generational", "public debt"], "Business-and-Economics/Macroeconomics/Fiscal-Policy"],
       [["oligopoly", "bertrand", "collusion", "game theory"], "Business-and-Economics/Microeconomics/Game-Theory"],
+      [["rhetoric", "ethos", "logos", "pathos", "kairos", "frame control"], "Language-and-Programming/Rhetoric/Classical-Appeals"],
+      [["shannon", "mutual information", "channel capacity", "kl divergence"], "Language-and-Programming/Linguistics/Channel-Entropy"],
       [["leetcode", "dynamic programming", "memoization"], "Language-and-Programming/LeetCode/Dynamic-Programming"],
       [["rap", "rhyme", "verse", "bars"], "Language-and-Programming/Rap/Future-Projects"],
     ];
-    let bestPath = "Language-and-Programming/Learning-Progress/Natural-Sciences";
+    let bestPath = "Language-and-Programming/Rhetoric/Classical-Appeals";
     let bestScore = 0;
     const leaves = getAllValidAtlasLeaves();
     const toks = (hay.match(/[a-z0-9]{3,}/g) || []);

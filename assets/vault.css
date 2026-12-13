@@ -63,4 +63,36 @@
 .vt-scrubber { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:14px; padding:10px 12px; border-radius:8px; background:#0a0e1a; border:1px solid #ffffff17; font-size:12.5px; }
 .vt-scrubber input[type=range] { flex:1 1 180px; min-width:140px; }
 .vt-elp-pills { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-@media (max-width:760px) { .vt-two { grid-template-columns:1fr; } .vault-locked { padding:26px 16px; } }
+.vt-zoom-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+.vt-graph-stage { position:relative; overflow:hidden; border-radius:8px; }
+.vt-graph { cursor:grab; touch-action:none; }
+.vt-graph.is-panning { cursor:grabbing; }
+.vt-rank-pill { display:inline-block; min-width:28px; text-align:center; padding:1px 6px; border-radius:999px; font-size:11px; font-weight:700; background:#1a2138; color:#c9cddc; border:1px solid #ffffff24; }
+.vt-rank-pill.is-gold { background:#F5C5182b; color:#FFD95A; border-color:#F5C51888; }
+.vt-rank-pill.is-silver { background:#d8dee926; color:#eef2f7; border-color:#d8dee977; }
+.vt-rank-pill.is-bronze { background:#e67e2229; color:#f6b26b; border-color:#e67e2277; }
+.vt-imdb-pill { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11.5px; font-weight:800; letter-spacing:.02em; border:1px solid transparent; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.vt-human-tooltip { position:fixed; z-index:95; width:min(94vw,544px); padding:12px 14px; border-radius:12px; background:#0b101ef7; border:1px solid #ffffff30; box-shadow:0 18px 44px #000000b3; color:#eef0f8; backdrop-filter:blur(8px); }
+.vt-human-tooltip[hidden] { display:none !important; }
+.vt-tip-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:7px; border-bottom:1px solid #ffffff1a; font-size:12.5px; }
+.vt-tip-sub { color:#a9adbd; font-size:11.5px; }
+.vt-tip-hint { font-size:11px; color:#8d93a5; }
+.vt-tip-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch; }
+.vt-hq-card { padding:11px 12px; border-radius:9px; background:#12182b; border:1px solid #ffffff1c; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+.vt-hq-eyebrow { font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#F5C518; }
+.vt-hq-imdb-badge { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 8px; padding:8px 10px; border-radius:8px; border:1.5px solid transparent; }
+.vt-hq-star { font-size:1.35rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1; }
+.vt-hq-scale { font-size:11.5px; font-weight:700; opacity:.9; }
+.vt-hq-tier { margin-left:auto; font-size:10.5px; font-weight:900; letter-spacing:.06em; padding:2px 6px; border-radius:4px; background:#00000029; }
+.vt-hq-subs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.vt-hq-sub { padding:5px 6px; border-radius:6px; background:#0a0e1a; border:1px solid #ffffff14; text-align:center; }
+.vt-hq-sub span { display:block; font-size:9.5px; color:#a9adbd; }
+.vt-hq-sub strong { font-size:11.5px; color:#eef0f8; font-variant-numeric:tabular-nums; }
+.vt-hq-meta { margin:0; font-size:10px; line-height:1.4; color:#98a0b8; }
+.vt-radar-cell { padding:4px; border-radius:9px; background:#12182b; border:1px solid #ffffff17; display:flex; align-items:center; justify-content:center; }
+.vt-radar-svg { width:100%; height:auto; display:block; }
+.vt-param-details summary { cursor:pointer; font-size:12.5px; font-weight:700; color:#d2c2ff; padding:6px 0; }
+.vt-param-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:8px; margin-top:8px; }
+.vt-param-grid label { display:grid; gap:3px; font-size:11px; font-weight:600; }
+.vt-param-grid input { padding:5px 7px; border-radius:6px; border:1px solid #ffffff26; background:#0a0e1a; color:#eef0f8; font-size:12.5px; }
+@media (max-width:760px) { .vt-two { grid-template-columns:1fr; } .vt-tip-grid { grid-template-columns:1fr; } .vault-locked { padding:26px 16px; } }
