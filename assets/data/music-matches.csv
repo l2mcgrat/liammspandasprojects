@@ -470,6 +470,13 @@ wise-ones-54726166616c6761722f576973655f4f6e65732e747874,Trafalgar/Wise_Ones.txt
 wise-ones-54726166616c6761722f576973655f4f6e65732e747874,Trafalgar/Wise_Ones.txt,40,Trusting,Safe,1,trust,Trust,0,5,0,1,False,1
 wise-ones-54726166616c6761722f576973655f4f6e65732e747874,Trafalgar/Wise_Ones.txt,41,Trusting,Hopeful,1,faith,Faith,0,5,0,1,False,1
 wise-ones-54726166616c6761722f576973655f4f6e65732e747874,Trafalgar/Wise_Ones.txt,45,Proud,Confident,1,confidence,confidence,6,16,1,2,False,1
+4life-56616761626f6e642f344c6966652e747874,Vagabond/4Life.txt,12,Joyful,Happy,1,happy,happy,20,25,5,6,False,1
+4life-56616761626f6e642f344c6966652e747874,Vagabond/4Life.txt,51,Joyful,Excited,1,excited,excited,15,22,3,4,False,1
+album-order-56616761626f6e642f416c62756d204f726465722e747874,Vagabond/Album Order.txt,15,Trusting,Hopeful,1,faith,Faith,0,5,0,1,False,1
+album-order-56616761626f6e642f416c62756d204f726465722e747874,Vagabond/Album Order.txt,21,Sad,Lonely,1,lonely,Lonely,0,6,0,1,False,1
+album-order-56616761626f6e642f416c62756d204f726465722e747874,Vagabond/Album Order.txt,39,Trusting,Hopeful,1,faith,Faith,60,65,10,11,False,1
+album-order-56616761626f6e642f416c62756d204f726465722e747874,Vagabond/Album Order.txt,41,Intrigued,Inspired,1,inspired,inspired,41,49,7,8,False,1
+album-order-56616761626f6e642f416c62756d204f726465722e747874,Vagabond/Album Order.txt,41,Sad,Lonely,1,lonely,Lonely,62,68,10,11,False,1
 alien-56616761626f6e642f416c69656e2e747874,Vagabond/Alien.txt,3,Trusting,Hopeful,0,faith,faith,11,16,2,3,True,0
 alien-56616761626f6e642f416c69656e2e747874,Vagabond/Alien.txt,4,Loving,Affectionate,1,love,love,27,31,5,6,False,1
 alien-56616761626f6e642f416c69656e2e747874,Vagabond/Alien.txt,13,Sad,Hurt,1,hurt,hurt,47,51,9,10,False,1
@@ -502,26 +509,26 @@ dashboard-56616761626f6e642f44617368626f6172642e747874,Vagabond/Dashboard.txt,69
 dashboard-56616761626f6e642f44617368626f6172642e747874,Vagabond/Dashboard.txt,72,Loving,Connected,1,close,close,18,23,4,5,False,1
 dashboard-56616761626f6e642f44617368626f6172642e747874,Vagabond/Dashboard.txt,73,Proud,Respected,1,respected,respected,19,28,4,5,False,1
 dashboard-56616761626f6e642f44617368626f6172642e747874,Vagabond/Dashboard.txt,73,Loving,Affectionate,1,adored,adored,3,9,1,2,False,1
-dragon-fruit-56616761626f6e642f447261676f6e5f46727569742e747874,Vagabond/Dragon_Fruit.txt,37,Loving,Compassionate,1,kindness,Kindness,0,8,0,1,False,1
+dragonfruit-56616761626f6e642f447261676f6e66727569742e747874,Vagabond/Dragonfruit.txt,37,Loving,Compassionate,1,kindness,Kindness,0,8,0,1,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,1,Trusting,Hopeful,1,faith,Faith,0,5,0,1,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,3,Trusting,Hopeful,1,faith,faith,17,22,4,5,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,4,Surprised,Amazed,1,surprise,surprise,26,34,5,6,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,31,Joyful,Playful,1,fun,fun,9,12,2,3,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,41,Joyful,Playful,1,fun,fun,18,21,4,5,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,43,Loving,Affectionate,1,love,Love,0,4,0,1,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,50,Loving,Affectionate,1,love,love,17,21,4,5,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,51,Trusting,Hopeful,1,hope,Hope,0,4,0,1,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,51,Loving,Affectionate,1,love,love,19,23,4,5,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,52,Loving,Affectionate,1,love,love,44,48,10,11,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,55,Sad,Hurt,1,hurt,hurt,19,23,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,51,Loving,Affectionate,1,love,love,17,21,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,52,Trusting,Hopeful,1,hope,Hope,0,4,0,1,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,52,Loving,Affectionate,1,love,love,19,23,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,53,Loving,Affectionate,1,love,love,44,48,10,11,False,1
 faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,56,Sad,Hurt,1,hurt,hurt,19,23,4,5,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,57,Afraid,Scared,1,fear,fear,49,53,8,9,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,63,Surprised,Amazed,1,in awe,in awe,46,52,9,11,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,64,Proud,Worthy,1,strong,strong,36,42,6,7,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,76,Loving,Affectionate,1,love,love,39,43,8,9,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,81,Loving,Affectionate,1,love,love,2,6,1,2,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,82,Trusting,Hopeful,1,hope,hope,14,18,4,5,False,1
-faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,89,Loving,Affectionate,1,love,love,16,20,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,57,Sad,Hurt,1,hurt,hurt,19,23,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,58,Afraid,Scared,1,fear,fear,49,53,8,9,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,64,Surprised,Amazed,1,in awe,in awe,46,52,9,11,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,65,Proud,Worthy,1,strong,strong,36,42,6,7,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,78,Loving,Affectionate,1,love,love,39,43,8,9,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,83,Loving,Affectionate,1,love,love,2,6,1,2,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,84,Trusting,Hopeful,1,hope,hope,14,18,4,5,False,1
+faith-56616761626f6e642f46616974682e747874,Vagabond/Faith.txt,91,Loving,Affectionate,1,love,love,16,20,4,5,False,1
 freedom-56616761626f6e642f46726565646f6d2e747874,Vagabond/Freedom.txt,7,Joyful,Happy,1,happy,happy,9,14,3,4,False,1
 freedom-56616761626f6e642f46726565646f6d2e747874,Vagabond/Freedom.txt,10,Surprised,Confused,1,confused,confused,10,18,3,4,False,1
 freedom-56616761626f6e642f46726565646f6d2e747874,Vagabond/Freedom.txt,13,Angry,Resentful,1,bitter,bitter,38,44,7,8,False,1
@@ -551,14 +558,15 @@ lonely-56616761626f6e642f4c6f6e656c792e747874,Vagabond/Lonely.txt,22,Afraid,Scar
 lonely-56616761626f6e642f4c6f6e656c792e747874,Vagabond/Lonely.txt,25,Angry,Resentful,1,bitter,bitter,28,34,7,8,False,1
 lonely-56616761626f6e642f4c6f6e656c792e747874,Vagabond/Lonely.txt,43,Trusting,Safe,1,safe,safe,24,28,6,7,False,1
 lonely-56616761626f6e642f4c6f6e656c792e747874,Vagabond/Lonely.txt,48,Sad,Lonely,1,lonely,lonely,25,31,5,6,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,26,Loving,Affectionate,1,loved,loved,19,24,3,4,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,32,Intrigued,Curious,1,wondering,Wondering,0,9,0,1,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,54,Afraid,Scared,1,fear,fear,30,34,8,9,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,55,Afraid,Scared,1,scared,Scared,0,6,0,1,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,58,Intrigued,Inspired,1,inspired,inspired,10,18,3,4,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,59,Loving,Compassionate,1,empathy,empathy,19,26,4,5,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,62,Trusting,Hopeful,1,hope,hope,28,32,6,7,False,1
-lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,63,Intrigued,Inspired,1,inspired,inspired,50,58,10,11,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,27,Loving,Affectionate,1,loved,loved,19,24,3,4,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,33,Intrigued,Curious,1,wondering,Wondering,0,9,0,1,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,55,Afraid,Scared,1,fear,fear,30,34,8,9,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,56,Afraid,Scared,1,scared,Scared,0,6,0,1,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,59,Intrigued,Inspired,1,inspired,inspired,10,18,3,4,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,60,Loving,Compassionate,1,empathy,empathy,19,26,4,5,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,63,Trusting,Hopeful,1,hope,hope,28,32,6,7,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,64,Intrigued,Inspired,1,inspired,inspired,50,58,10,11,False,1
+lost-my-mind-56616761626f6e642f4c6f73745f6d795f4d696e642e747874,Vagabond/Lost_my_Mind.txt,68,Depressed,Empty,1,empty,empty,16,21,2,3,False,1
 obsession-56616761626f6e642f4f6273657373696f6e2e747874,Vagabond/Obsession.txt,6,Trusting,Secure,1,steady,steady,23,29,5,6,False,1
 obsession-56616761626f6e642f4f6273657373696f6e2e747874,Vagabond/Obsession.txt,41,Trusting,Safe,1,safety,safety,10,16,2,3,False,1
 obsession-56616761626f6e642f4f6273657373696f6e2e747874,Vagabond/Obsession.txt,49,Proud,Confident,1,fearless,fearless,8,16,1,2,False,1
@@ -594,7 +602,6 @@ synced-up-56616761626f6e642f53796e6365645f55702e747874,Vagabond/Synced_Up.txt,30
 synced-up-56616761626f6e642f53796e6365645f55702e747874,Vagabond/Synced_Up.txt,51,Loving,Affectionate,1,love,love,2,6,1,2,False,1
 synced-up-56616761626f6e642f53796e6365645f55702e747874,Vagabond/Synced_Up.txt,59,Loving,Affectionate,1,love,love,42,46,7,8,False,1
 synced-up-56616761626f6e642f53796e6365645f55702e747874,Vagabond/Synced_Up.txt,62,Loving,Affectionate,1,love,love,44,48,10,11,False,1
-synced-up-56616761626f6e642f53796e6365645f55702e747874,Vagabond/Synced_Up.txt,63,Joyful,Happy,1,happiness,happiness,26,35,5,6,False,1
 target-56616761626f6e642f5461726765742e747874,Vagabond/Target.txt,15,Intrigued,Curious,1,wondering,wondering,30,39,7,8,False,1
 target-56616761626f6e642f5461726765742e747874,Vagabond/Target.txt,65,Sad,Lonely,0,lonely,lonely,20,26,4,5,True,0
 type-shit-56616761626f6e642f547970655f536869742e747874,Vagabond/Type_Shit.txt,9,Depressed,Unworthy,1,powerless,Powerless,0,9,0,1,False,1

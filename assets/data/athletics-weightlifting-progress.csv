@@ -50,6 +50,7 @@ Lat Pulldowns,loaded,2026-11-03,145.0,6,130.0,115.0,40,174.0
 Lat Pulldowns,loaded,2026-11-18,125.0,10,125.0,115.0,45,166.7
 Lat Pulldowns,loaded,2026-11-22,140.0,7,130.0,130.0,55,182.0
 Lat Pulldowns,loaded,2026-11-25,130.0,12,130.0,130.0,51,182.0
+Lat Pulldowns,loaded,2026-12-14,115.0,8,100.0,100.0,28,145.7
 Seated Cable Rows,loaded,2026-09-15,58.0,12,58.0,58.0,49,81.2
 Seated Cable Rows,loaded,2026-09-23,65.0,12,65.0,65.0,51,91.0
 Seated Cable Rows,loaded,2026-09-30,65.0,12,65.0,65.0,51,91.0
@@ -69,6 +70,7 @@ Machine Crunches,loaded,2026-11-10,25.0,20,25.0,25.0,76,41.7
 Machine Crunches,loaded,2026-11-18,25.0,15,25.0,25.0,45,37.5
 Machine Crunches,loaded,2026-11-24,25.0,20,25.0,25.0,100,41.7
 Machine Crunches,loaded,2026-12-02,25.0,17,25.0,25.0,107,39.2
+Machine Crunches,loaded,2026-12-14,30.0,15,30.0,30.0,78,45.0
 Dumbbell Shoulder Press,loaded,2026-09-16,45.0,7,38.0,38.0,40,55.5
 Dumbbell Shoulder Press,loaded,2026-09-25,52.0,7,42.0,42.0,40,64.1
 Dumbbell Shoulder Press,loaded,2026-10-01,52.0,7,42.0,42.0,40,64.1
@@ -104,6 +106,7 @@ Assisted Dips,assisted,2026-11-10,0.0,8,40.0,40.0,53,
 Assisted Dips,assisted,2026-11-21,25.0,15,25.0,25.0,60,
 Assisted Dips,assisted,2026-11-28,0.0,12,0.0,0.0,74,
 Assisted Dips,assisted,2026-12-02,25.0,10,25.0,40.0,63,
+Assisted Dips,assisted,2026-12-15,50.0,12,50.0,50.0,47,
 Cable Rope Extensions,loaded,2026-09-25,45.0,10,45.0,38.0,46,60.0
 Cable Rope Extensions,loaded,2026-10-01,45.0,10,45.0,38.0,46,60.0
 Cable Rope Extensions,loaded,2026-10-08,52.0,9,48.0,48.0,55,67.6
@@ -118,6 +121,7 @@ Incline Dumbbell Press,loaded,2026-10-05,52.0,4,42.0,42.0,31,59.2
 Incline Dumbbell Press,loaded,2026-10-21,50.0,7,45.0,,35,61.7
 Incline Dumbbell Press,loaded,2026-10-27,48.0,8,40.0,,37,60.8
 Incline Dumbbell Press,loaded,2026-11-10,52.0,5,40.0,40.0,40,60.7
+Incline Dumbbell Press,loaded,2026-12-15,52.0,6,35.0,35.0,40,62.4
 Cable Shoulder Raises,loaded,2026-10-01,8.0,12,8.0,8.0,36,11.2
 Cable Shoulder Raises,loaded,2026-10-08,8.0,12,8.0,8.0,36,11.2
 Cable Shoulder Raises,loaded,2026-10-30,5.0,15,5.0,5.0,45,7.5
@@ -133,6 +137,7 @@ Assisted Pull-ups,assisted,2026-11-18,0.0,5,55.0,55.0,56,
 Assisted Pull-ups,assisted,2026-11-22,0.0,6,50.0,50.0,51,
 Assisted Pull-ups,assisted,2026-11-25,0.0,6,50.0,50.0,47,
 Assisted Pull-ups,assisted,2026-12-01,0.0,6,70.0,70.0,45,
+Assisted Pull-ups,assisted,2026-12-14,50.0,7,90.0,90.0,37,
 Bent Over Rows Transposed,loaded,2026-10-04,145.0,10,145.0,120.0,49,193.3
 Back Extensions,loaded,2026-10-04,25.0,9,10.0,10.0,69,32.5
 Back Extensions,loaded,2026-10-25,25.0,12,25.0,25.0,59,35.0
@@ -150,6 +155,7 @@ Incline Flys,loaded,2026-10-05,22.0,12,22.0,22.0,34,30.8
 Decline Chest Press,loaded,2026-10-05,35.0,10,35.0,25.0,25,46.7
 Diverging Seated Row,loaded,2026-10-07,130.0,8,115.0,100.0,42,164.7
 Diverging Seated Row,loaded,2026-10-29,130.0,6,115.0,100.0,56,157.2
+Diverging Seated Row,loaded,2026-12-14,115.0,12,115.0,115.0,54,161.0
 Lat Pull Downs,loaded,2026-10-07,130.0,10,130.0,115.0,57,173.3
 Lat Pull Downs,loaded,2026-10-14,145.0,5,130.0,115.0,62,173.3
 Shoulder Press,loaded,2026-10-08,55.0,4,50.0,42.0,42,66.7
@@ -198,6 +204,7 @@ Cable Tricep Extensions,loaded,2026-11-10,50.0,10,50.0,42.0,50,66.7
 Cable Tricep Extensions,loaded,2026-11-21,42.0,12,42.0,42.0,59,58.8
 Cable Tricep Extensions,loaded,2026-11-28,50.0,12,50.0,50.0,59,70.0
 Cable Tricep Extensions,loaded,2026-12-02,48.0,10,48.0,42.0,57,64.0
+Cable Tricep Extensions,loaded,2026-12-15,42.0,12,42.0,42.0,45,58.8
 Overhead Tricep Extensions,loaded,2026-10-24,18.0,10,18.0,15.0,40,24.0
 Overhead Tricep Extensions,loaded,2026-10-30,18.0,10,18.0,15.0,40,24.0
 Lat Compressions,loaded,2026-10-25,65.0,12,65.0,65.0,46,91.0
@@ -206,6 +213,7 @@ Wide Grip Seated Row,loaded,2026-10-29,65.0,12,65.0,65.0,51,91.0
 Machine Bicep Curls,loaded,2026-10-29,65.0,10,65.0,50.0,50,86.7
 Front Pulldown,loaded,2026-11-08,70.0,12,70.0,70.0,69,98.0
 Front Pulldown,loaded,2026-12-01,70.0,12,70.0,70.0,108,98.0
+Front Pulldown,loaded,2026-12-14,70.0,13,70.0,70.0,73,100.3
 Row,loaded,2026-11-08,65.0,12,65.0,65.0,54,91.0
 Row,loaded,2026-11-18,100.0,12,100.0,100.0,62,140.0
 Shoulder Shrugs,loaded,2026-11-08,50.0,12,50.0,50.0,82,70.0
@@ -215,6 +223,7 @@ Machine Curls,loaded,2026-12-01,80.0,12,80.0,80.0,44,112.0
 Dumbbell Flys,loaded,2026-11-10,25.0,10,25.0,22.0,49,33.3
 Dumbbell Flys,loaded,2026-11-24,22.0,15,22.0,22.0,60,33.0
 Dumbbell Flys,loaded,2026-12-02,22.0,10,22.0,20.0,47,29.3
+Dumbbell Flys,loaded,2026-12-15,22.0,12,22.0,22.0,34,30.8
 Cable Machine Flys,loaded,2026-11-10,145.0,10,145.0,130.0,37,195.0
 Iso-Lateral Row,loaded,2026-11-18,80.0,10,80.0,65.0,66,106.7
 Rear Delt Cable Flys,loaded,2026-11-21,100.0,12,100.0,100.0,42,140.0
@@ -223,8 +232,11 @@ Decline Sit-ups,loaded,2026-11-22,25.0,25,25.0,25.0,115,45.8
 Decline Sit-ups,loaded,2026-11-25,25.0,25,25.0,25.0,85,45.8
 Decline Sit-ups,loaded,2026-12-01,25.0,25,25.0,25.0,110,45.8
 Dual Cable Cross,loaded,2026-11-24,23.0,15,23.0,23.0,55,34.5
+Dual Cable Cross,loaded,2026-12-15,23.0,11,23.0,20.0,56,31.4
 Cable Row,loaded,2026-12-01,65.0,10,65.0,58.0,59,86.7
 Lat Pulldown,loaded,2026-12-01,115.0,10,115.0,100.0,59,153.3
 Incline Bench Press,loaded,2026-12-02,135.0,7,115.0,115.0,79,172.5
 Machine Tricep Extensions,loaded,2026-12-02,60.0,15,60.0,60.0,60,90.0
 Rear Cable Flys,loaded,2026-12-10,115.0,12,115.0,115.0,42,161.0
+Seated Row,loaded,2026-12-14,140.0,11,140.0,125.0,66,191.3
+Bench Press,loaded,2026-12-15,145.0,10,145.0,95.0,53,193.3

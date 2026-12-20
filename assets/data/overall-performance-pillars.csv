@@ -1,7 +1,7 @@
 order,pillar,atlasPath,scorePts,maturity,primaryKpi,secondaryKpi
 01,Finances,Overall-Performance/Finances,,Locked · six dashboards in the vault,Locked,Unlock the vault to see the score and readouts
-02,Stability,Overall-Performance/Stability,69,Hybrid Telemetry + Placeholders,7.3 / 10 composure,±1.61 h sleep σ · 8 coin-flip checks
-03,Time,Overall-Performance/Time,78,Hybrid Telemetry + Placeholders,7.5 / 10 focus,124 of 168 h/wk captured · 94 training blocks
-04,Athletics,Overall-Performance/Athletics,96,Live Telemetry,94 logged workouts,"582,021 lb lifted · 24.2 km tempo · 84,161 m swim"
+02,Stability,Overall-Performance/Stability,69,Hybrid Telemetry + Placeholders,7.3 / 10 composure,±1.57 h sleep σ · 8 coin-flip checks
+03,Time,Overall-Performance/Time,78,Hybrid Telemetry + Placeholders,7.5 / 10 focus,122 of 168 h/wk captured · 100 training blocks
+04,Athletics,Overall-Performance/Athletics,96,Live Telemetry,100 logged workouts,"613,874 lb lifted · 24.2 km tempo · 89,235 m swim"
 05,Memory,Overall-Performance/Memory,75,Hybrid Telemetry + Output,7.0 / 10 pattern · 6.9 / 10 bandwidth,8 live studies · 3 Gemini notes mapped
-06,Health,Overall-Performance/Health,84,Live Telemetry,7.75 h/night · 528 kcal/day deficit,67 nights (72 dreams) · 70 diet days
+06,Health,Overall-Performance/Health,84,Live Telemetry,7.70 h/night · 470 kcal/day deficit,73 nights (81 dreams) · 75 diet days
