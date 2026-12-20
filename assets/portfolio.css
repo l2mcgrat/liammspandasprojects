@@ -428,6 +428,23 @@ caption { text-align:left; font-size:11px; color:#969db5; padding:14px; }
   .contents-panel { background:#161b2a; border:1px solid #ffffff1a; padding:16px; border-radius:8px; }
 }
 @media(min-width:1600px) { .home-stage { min-height:calc(100svh - 87px); } }
+@media (min-width:1051px) {
+  .atlas-page:not(.atlas-leaf) { padding-top:clamp(8px,2svh,22px); }
+  .atlas-stage { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); min-height:0; gap:3vw; padding-block:8px 22px; }
+  .atlas-stage .hex-map { max-width:min(100%,640px,clamp(412px,calc(100svh - 164px),640px)); }
+  .atlas-copy h1 { font-size:clamp(2.2rem,min(4vw,7svh),3.9rem); text-wrap:balance; }
+  .atlas-copy .lede { font-size:clamp(1rem,1.2vw,1.15rem); line-height:1.45; }
+  .atlas-children { margin-top:clamp(14px,2.7svh,26px); }
+  .atlas-children a { background:linear-gradient(115deg,#ffffff08,transparent); }
+  .atlas-stage .hex-inner { gap:4px; }
+}
+@media (min-width:1051px) and (max-height:760px) {
+  .atlas-copy .eyebrow,.atlas-copy h1 { margin-bottom:9px; }
+  .atlas-copy .home-actions { margin-top:14px; }
+  .atlas-copy .button { min-height:40px; padding:9px 15px; }
+  .atlas-children a { padding:7px 10px; gap:9px; }
+  .atlas-children .atlas-icon { width:25px; height:25px; }
+}
 @media(max-width:1050px) {
   .home-stage { width:calc(100% - 48px); gap:0; min-height:620px; grid-template-columns:.8fr 1.2fr; }
   .home-copy h1 { font-size:clamp(40px,5.7vw,62px); }
