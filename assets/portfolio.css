@@ -752,6 +752,24 @@ a.wb-theory-leaf-pill:hover {
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation:none!important; transition:none!important; }
 }
+.bridge-hub,.bridge-detail { width:min(1120px,86%); margin:auto; padding:clamp(28px,6vh,80px) 0; }
+.bridge-hub { display:flex; flex-direction:column; justify-content:center; }
+.bridge-hub h2,.bridge-detail h1 { font-size:clamp(2rem,4.5vw,4.5rem); line-height:1.06; letter-spacing:-.045em; margin:0; }
+.bridge-hub nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:14px; margin-top:20px; }
+.bridge-hub nav a { display:flex; align-items:center; padding:18px; gap:16px; min-height:140px; border-radius:18px; border:1px solid #ffffff20; background:radial-gradient(circle at left,color-mix(in srgb,var(--facet) 13%,transparent),#ffffff03); color:var(--text); }
+.bridge-hub nav a:is(:hover,:focus-visible) { border-color:var(--facet); }
+.bridge-hub small { display:block; font-size:.78rem; line-height:1.5; color:var(--facet); margin-bottom:7px; }
+.bridge-hub strong { font-size:1.1rem; line-height:1.22; }
+.bridge-solid { color:var(--facet); width:clamp(55px,6vw,86px); flex:none; filter:drop-shadow(0 0 12px color-mix(in srgb,currentColor 25%,transparent)); }
+.bridge-detail .bridge-solid { display:block; margin:36px 0 18px; }
+.bridge-detail p:not(.eyebrow) { max-width:68ch; line-height:1.7; color:#c9cbe0; }
+.bridge-detail .toolbar { display:flex; flex-wrap:wrap; gap:16px; margin-block:28px; }
+.bridge-detail .eyebrow { color:var(--facet); }
+#weekly-learning article { scroll-margin-top:120px; }
+@media (min-width:1051px) and (max-height:650px) {
+  .bridge-hub { padding-block:14px; }
+  .bridge-hub nav a { min-height:116px; padding:12px; }
+}
 @media print {
   :root { color-scheme:light; }
   body { background:white; color:#222; }
