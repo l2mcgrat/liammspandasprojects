@@ -61,7 +61,7 @@ p { overflow-wrap:anywhere; }
 .home-stage { width:min(1240px,calc(100% - clamp(48px,10vw,180px))); max-width:1240px; min-height:calc(100svh - 87px); margin:auto; display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(16px,3vw,48px); padding:16px 0 12px; align-items:center; }
 .home-copy { z-index:1; }
 .home-copy>.eyebrow { margin:0 0 10px; }
-.home-copy h1 { margin:10px 0 14px; max-width:none; font-size:clamp(2.7rem,4.6vw,5.2rem); font-weight:500; line-height:1.04; letter-spacing:-.065em; }
+.home-copy h1 { margin:8px 0 12px; max-width:none; font-size:clamp(2.2rem,min(4.3vw,6.8svh),4.5rem); font-weight:500; line-height:1.02; letter-spacing:-.065em; }
 .home-copy h1 em { font-family:Georgia,"Times New Roman",serif; font-weight:400; color:#c2b3ef; letter-spacing:-.065em; }
 .home-description { font-size:clamp(14.5px,1.15vw,18px); max-width:48ch; margin:0; color:var(--muted); line-height:1.65; }
 .home-actions { margin-top:18px; gap:10px; }
