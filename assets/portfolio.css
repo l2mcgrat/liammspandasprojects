@@ -785,6 +785,21 @@ a.wb-theory-leaf-pill:hover {
 
 /* Notebook edition: a shared frame, with field colours and diagram plates inside. */
 .site-menu-toggle { display:none; }
+.header-explore,.home-leaf-tour { color:#acf0de; font-weight:600; font-size:.86rem; display:inline-flex; align-items:center; min-height:44px; }
+.header-explore { margin-inline-start:auto; border:1px solid #436e6f; border-radius:7px; padding:.4rem .8rem; }
+.header-explore:hover,.home-leaf-tour:hover { text-decoration:underline; text-underline-offset:.24em; }
+.home-copy .home-leaf-tour + .home-actions { margin-top:0; }
+.edition-desk [hidden] { display:none!important; }
+@media screen and (min-width:1021px) and (max-width:1310px) {
+  .site-header:has(.header-explore) { padding-inline:2%; gap:8px; }
+  .site-header:has(.header-explore) nav.top-symbol-bar { gap:2px; }
+  .site-header:has(.header-explore) nav .top-sym-tile { min-width:55px; padding-inline:5px; }
+}
+@media screen and (max-width:520px) {
+  .site-header:has(.header-explore) .brand span:not(.brand-mark) { display:none; }
+  .header-explore { margin-inline:auto 4px; font-size:.8rem; padding:.4rem .55rem; }
+}
+@media print { .header-explore { display:none; } }
 @media screen {
   :root { --bg:#0b1219; --panel:#13202c; --line:#334656; --text:#f3f0e9; --muted:#b5c1ce; --link:#a4e1db; }
   body { background:radial-gradient(ellipse at 90% 0,#172b39,transparent min(58rem,80vh)),var(--bg); }

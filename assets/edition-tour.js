@@ -5,7 +5,14 @@
   const url = new URL(location.href);
   const byId = id => document.getElementById(`edition-${id}`);
   const first = releases[0], latest = releases.at(-1);
-  const selected = releases.find(r => r.id === url.searchParams.get("edition"));
+  // A second path through a single edition, never another release in a date range.
+  const entries = [...releases];
+  const studies = entries.find(r => r.id === "leaf-studies");
+  if (studies) entries.splice(entries.indexOf(studies), 0, {
+    ...studies, id: "leaf-route", title: "Only the 216 destination studies",
+    pages: studies.pages.filter(p => p.path.split("/").length === 4).map(p => ({...p, fragment: "#study"})),
+  });
+  const selected = entries.find(r => r.id === url.searchParams.get("edition"));
   const start = url.searchParams.get("from"), end = url.searchParams.get("through");
   const time = "Overall-Performance/Time/index.html";
   const tag = (name, text) => {
@@ -14,7 +21,7 @@
     return n;
   };
   function selection(id, from, through) {
-    const edition = releases.find(r => r.id === id);
+    const edition = entries.find(r => r.id === id);
     const included = edition ? [edition] : releases.filter(r => from <= r.date && r.date <= through);
     const stops = included.flatMap(r => r.pages.map(p => ({...p, release: r})));
     const query = new URLSearchParams(edition ? {edition: id} : {from, through});
@@ -33,7 +40,7 @@
 
   function index() {
     const choose = byId("choice"), from = byId("from"), to = byId("to");
-    for (const r of [...releases].reverse()) {
+    for (const r of [...entries].reverse()) {
       choose.add(new Option(`${r.date} · ${r.title}`, r.id));
     }
     choose.add(new Option("Custom date range", "range"));
@@ -42,7 +49,7 @@
       input.max = latest.date;
     }
     function show(updateURL) {
-      const r = releases.find(item => item.id === choose.value);
+      const r = entries.find(item => item.id === choose.value);
       if (r) from.value = to.value = r.date;
       const invalid = !from.value || !to.value || !from.validity.valid || !to.validity.valid || from.value > to.value;
       const tour = selection(choose.value, from.value, to.value);

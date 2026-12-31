@@ -1,0 +1,53 @@
+.court-study { --ink:#ffca90; --court:#8fddd7; font-variant-numeric:tabular-nums; }
+.court-study .leaf-label { color:var(--ink); }
+.court-study h2 { max-width:27ch; font-weight:640; }
+.court-study .court-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.7rem; margin:1.2rem 0; }
+.court-controls label { flex:1 1 14rem; }
+.court-controls label:has(input[type=range]) { grid-template-columns:1fr auto; }
+.court-controls input[type=range] { grid-column:1/-1; padding:0; accent-color:var(--ink); cursor:pointer; }
+.court-controls output { color:var(--ink); font-size:1rem; font-weight:600; }
+.court-controls select:disabled { opacity:.6; }
+.court-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; margin:1.5rem 0; }
+.court-totals>div { color:#edf2ef; border-block:1px solid #456576; padding:1.15rem 0; }
+.court-totals b { color:var(--ink); display:block; font-size:clamp(1.35rem,2.65vw,2rem); letter-spacing:-.04em; line-height:1.25; margin-bottom:.45rem; }
+.court-totals>div:nth-child(2) b,.court-study .court-chalk strong { color:var(--court); }
+.court-totals>div:last-child b { color:#c7d6de; }
+.court-study small,.court-study .court-note { display:block; color:#aebfcc; line-height:1.5; font-size:.89rem; font-weight:400; }
+.court-interactive { margin:1.6rem 0; border-top:1px solid #365162; }
+.court-chalk,.court-sketch { padding:clamp(1rem,2vw,1.6rem); background:#102a32; border-radius:9px; margin:1.5rem 0; }
+.court-chalk h3,.court-interactive h3 { margin-top:.5rem; }
+.court-sketch { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center; }
+.court-sketch svg { width:100%; display:block; }
+.court-sketch strong { display:block; margin-bottom:.6rem; }
+.court-study .court-scroll { overflow:auto; max-height:26rem; max-width:100%; margin:1rem 0; overscroll-behavior-inline:contain; }
+.court-study .court-scroll table { display:table; width:100%; border-collapse:separate; border-spacing:0; text-align:right; margin:0; font-size:.92rem; }
+.court-scroll :is(th,td) { padding:.7rem; color:#d8e3eb; text-align:right; white-space:nowrap; border-bottom:1px solid #354c59; font-weight:400; }
+.court-scroll :is(th,td):first-child { text-align:left; }
+.court-scroll thead th { background:#182e3e; color:#b9dedf; position:sticky; top:0; z-index:1; }
+.court-scroll tr:hover td { background:#1e3343; }
+.court-scroll caption { text-align:left; padding:.7rem 0; line-height:1.5; color:var(--ink); font-size:.9rem; }
+.court-scroll button { border:0; font-size:.91rem; background:transparent; padding:.25rem; min-height:35px; }
+.court-scroll:has(button) tbody th { padding-block:.25rem; }
+.court-study details { margin-top:1rem; }
+#jump-result { padding-top:.8rem; border-top:1px solid #41727b; }
+#match-plot { margin:1.2rem 0; }
+.player-ruler,.match-band { display:grid; grid-template-columns:minmax(5.6rem,.43fr) minmax(0,2fr) minmax(10rem,.95fr); gap:1rem; align-items:center; margin:.95rem 0; }
+.match-band { font-weight:600; color:#ecf2f5; }
+.match-band small { font-size:.8rem; }
+.court-track { position:relative; background:repeating-linear-gradient(to right,#233947 0 calc(10% - 1px),#405365 calc(10% - 1px) 10%); height:1rem; border-radius:3px; }
+.court-track span { position:absolute; left:0; top:16%; height:68%; background:var(--ink); border-radius:2px; }
+.court-track i { position:absolute; border-inline:2px solid white; height:1.3rem; top:-.15rem; background:linear-gradient(transparent 45%,white 45% 55%,transparent 55%); filter:drop-shadow(0 1px 1px #04151a); }
+.player-ruler+.player-ruler .court-track span,.match-band:last-child span { background:var(--court); }
+.match-band:nth-child(2) span { background:#adc1d5; }
+@media (max-width:800px) {
+  .court-totals,.court-sketch { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .court-totals>div { border-bottom:0; padding:.65rem 0; }
+  .court-sketch svg { max-width:400px; margin:auto; }
+  .court-study .court-controls label { flex:1 1 100%; }
+  .player-ruler,.match-band { grid-template-columns:minmax(0,1fr) auto; gap:.6rem; }
+  .court-track { grid-column:1/-1; grid-row:2; }
+}
+@media (max-width:460px) {
+  .player-ruler,.match-band { grid-template-columns:minmax(0,1fr); }
+  .match-band { margin-bottom:1.6rem; }
+}

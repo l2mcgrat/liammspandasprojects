@@ -2,6 +2,11 @@
   "use strict";
   const primary = document.querySelector(".site-header .top-symbol-bar");
   if (primary) {
+    const explore = document.createElement("a");
+    explore.className = "header-explore";
+    explore.href = new URL("../Overall-Performance/Time/index.html#editions", document.currentScript.src).href;
+    explore.textContent = "Explore changes";
+    primary.before(explore);
     const toggle = document.createElement("button");
     toggle.className = "site-menu-toggle";
     toggle.type = "button";
