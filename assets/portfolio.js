@@ -1,5 +1,50 @@
 (() => {
   "use strict";
+  const primary = document.querySelector(".site-header .top-symbol-bar");
+  if (primary) {
+    const toggle = document.createElement("button");
+    toggle.className = "site-menu-toggle";
+    toggle.type = "button";
+    primary.id ||= "site-primary-nav";
+    toggle.setAttribute("aria-controls", primary.id);
+    const menu = open => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close ×" : "Menu ☰";
+    };
+    menu(false);
+    primary.before(toggle);
+    toggle.addEventListener("click", () => menu(toggle.getAttribute("aria-expanded") === "false"));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        menu(false);
+        toggle.focus();
+      }
+    });
+    const closeOutside = event => {
+      if (toggle.getAttribute("aria-expanded") === "true" && event.target !== toggle &&
+          (event.type === "click" || !primary.contains(event.target))) menu(false);
+    };
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("click", closeOutside);
+    matchMedia("(max-width:1020px)").addEventListener("change", () => menu(false));
+  }
+
+  if (document.getElementById("editions") || new URLSearchParams(location.search).has("stop")) {
+    const assets = new URL(".", document.currentScript.src);
+    function load(name, onload) {
+      const extra = document.createElement("script");
+      extra.src = new URL(name, assets).href;
+      if (onload) extra.onload = onload;
+      extra.onerror = () => {
+        const warning = document.createElement("p");
+        warning.setAttribute("role", "alert");
+        warning.textContent = "Could not load the tour. Reload to retry or follow the ordinary page links.";
+        (document.getElementById("editions") || document.body).prepend(warning);
+      };
+      document.head.append(extra);
+    }
+    load("data/editions.js", () => load("edition-tour.js"));
+  }
   const map = document.querySelector('.hex-map');
   const hint = document.getElementById('map-hint');
   if (map) {

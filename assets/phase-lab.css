@@ -1,0 +1,72 @@
+.phase-lab {
+  --orange:#ffc088; --ice:#98e6d7;
+  margin:3rem 0; padding:clamp(16px,3vw,40px);
+  background:radial-gradient(ellipse at top right,#592c1f55,transparent 57%),#101d25;
+  border-block:2px solid var(--orange); color:#f3f0e7;
+}
+.phase-lab h2 { font-size:clamp(1.85rem,4vw,3.8rem); margin:.35em 0; }
+.phase-lab p { color:#d1d9da; max-width:75ch; }
+.phase-lab a { color:var(--ice); text-decoration:underline; text-underline-offset:.25em; }
+.phase-lab button,.phase-lab summary,.phase-controls select { cursor:pointer; }
+.phase-lab .plate-label { font:600 .76rem/1.6 Consolas,monospace; text-transform:uppercase; color:var(--orange); letter-spacing:.08em; }
+.phase-controls { display:flex; flex-wrap:wrap; align-items:end; gap:1rem; margin:2rem 0; }
+.phase-controls label { display:grid; gap:.3rem; font-size:.85rem; color:#cbdfdf; }
+.phase-controls select { max-width:100%; background:#0d161e; color:#fff; border:1px solid #647a82; padding:.45rem; min-height:44px; border-radius:6px; }
+.phase-display { display:grid; grid-template-columns:1.5fr 1fr; align-items:start; gap:clamp(20px,3vw,48px); margin:2rem 0; }
+.phase-display > * { min-width:0; }
+#phase-selection { display:block; min-height:3em; color:var(--ice); font-weight:600; line-height:1.45; }
+#phase-chart,.phase-zones { --steady:#142831; --high:#19433f; --low:#0b161e; --lift:#312724; }
+#phase-chart {
+  position:relative; margin:2rem 1.35rem 2.7rem 3.2rem;
+  height:clamp(310px,38vw,520px); border:1px solid #547480;
+  background:linear-gradient(to right,transparent 49.8%,#87a8ac99 49.8% 50.2%,transparent 50.2%),
+    linear-gradient(transparent 39.8%,#87a8ac99 39.8% 40.2%,transparent 40.2%),
+    linear-gradient(var(--steady) 40%,var(--low) 40%) left/50% 100% no-repeat,
+    linear-gradient(var(--high) 40%,var(--lift) 40%);
+}
+#phase-chart > * { position:absolute; transform:translate(-50%,-50%); }
+.phase-zones { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem auto; gap:2px; font-size:.85rem; }
+.phase-zones span { padding:.5rem .75rem; background:var(--steady); color:#c7d7db; }
+.phase-zones span:nth-child(2) { background:var(--high); }
+.phase-zones span:nth-child(3) { background:var(--low); }
+.phase-zones span:last-child { background:var(--lift); }
+.phase-zones span:nth-child(even) { text-align:right; }
+.phase-zones span.selected { outline:1px solid var(--orange); color:white; font-weight:600; }
+#phase-chart .tick { font:12px Consolas,monospace; color:#d4e4e9; }
+#phase-chart .tick.vertical { left:-.35rem!important; transform:translate(-100%,-50%); }
+.phase-dot { z-index:1; background:transparent; border:0; padding:0; width:26px; height:26px; display:grid; place-items:center; }
+.phase-dot::before { content:""; display:block; width:12px; height:12px; border:2px solid #14191d; border-radius:50%; background:var(--orange); }
+.phase-dot.benchmark::before { background:var(--ice); border-radius:0; transform:rotate(45deg); }
+.phase-dot:is(:hover,:focus-visible,[aria-pressed=true]) { z-index:2; }
+.phase-dot[aria-pressed=true]::before { outline:2px solid white; outline-offset:2px; }
+.phase-axis,.phase-key { font-size:.85rem; text-align:center; text-wrap:balance; }
+.phase-display .plate-label { display:block; text-wrap:balance; }
+#phase-player-card { background:#0b151c; padding:clamp(12px,1.6vw,26px); border-radius:8px; font-size:.88rem; }
+#phase-player-card h3 { margin:.3em 0; font-size:clamp(1.4rem,2.1vw,2rem); }
+#phase-player-card strong { color:var(--ice); font:600 1rem Consolas,monospace; }
+.phase-trace { display:flex; gap:4px; height:74px; background:linear-gradient(transparent 49%,#557779 49% 51%,transparent 51%); }
+.phase-trace span { flex:1; position:relative; top:50%; }
+.phase-trace .above { transform:translateY(-100%); background:var(--ice); }
+.phase-trace .below { background:var(--orange); }
+.phase-lab details { border-top:1px solid #3d5259; padding:1rem 0; }
+.phase-lab summary { font-weight:600; color:var(--orange); }
+.phase-lab table { width:100%; font-variant-numeric:tabular-nums; font-size:clamp(.76rem,1.15vw,1rem); margin-block:1rem; border-collapse:collapse; }
+.phase-lab :is(th,td) { padding:.35rem .24rem; text-align:right; border-bottom:1px solid #293e46; }
+.phase-lab th:first-child { text-align:left; }
+#phase-table button { font:inherit; padding:.4rem 0; text-align:left; border:none; color:#e6f4f5; background:transparent; }
+#phase-table button:is(:hover,[aria-pressed=true]) { color:var(--orange); text-decoration:underline; }
+.phase-film { border-left:3px solid var(--ice); padding:.8rem 1.25rem; margin-top:1.5rem; background:#132b31; }
+.phase-film h3 { margin:.35rem 0; }
+@media (max-width:860px) { .phase-display { grid-template-columns:100%; } }
+@media (max-width:440px) {
+  .phase-zones span { padding:.45rem; font-size:.76rem; }
+  #phase-selection { min-height:4.4em; }
+  #phase-player-card h3 { overflow-wrap:anywhere; }
+  .phase-lab table { font-size:.73rem; }
+  .phase-lab :is(th,td) { padding-inline:2px; overflow-wrap:anywhere; }
+  .phase-lab td { white-space:nowrap; }
+  #phase-player-card details td { white-space:normal; }
+  .phase-lab summary { font-size:.9rem; }
+  .phase-controls { gap:.6rem; }
+  .phase-controls label { max-width:100%; }
+}
