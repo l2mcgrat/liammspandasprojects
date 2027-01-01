@@ -1696,12 +1696,22 @@
     /* ignore storage quota */
   }
 
+  // Two MathJax passes over the same text corrupt each other: the second finds every formula again while the
+  // first is still waiting for an extension, and the page is left half typeset. Queue every request behind
+  // MathJax's own promise so that a pass only starts once the previous one has finished.
+  const typesetQueued = (nodes) => {
+    const mj = window.MathJax;
+    if (!mj || typeof mj.typesetPromise !== "function") return;
+    const run = () => mj.typesetPromise(nodes).catch(() => {});
+    if (mj.startup && mj.startup.promise && typeof mj.startup.promise.then === "function") {
+      mj.startup.promise = mj.startup.promise.then(run, run);
+    } else {
+      run();
+    }
+  };
+
   const ensureMathJaxLoadedAndTypeset = (rootEl) => {
-    const runTypeset = () => {
-      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-        window.MathJax.typesetPromise(rootEl ? [rootEl] : undefined).catch(() => {});
-      }
-    };
+    const runTypeset = () => typesetQueued(rootEl ? [rootEl] : undefined);
     if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
       runTypeset();
       return;
@@ -5156,9 +5166,7 @@
       });
 
       slot.hidden = false;
-      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-        window.MathJax.typesetPromise([slot]).catch(() => {});
-      }
+      typesetQueued([slot]);
     });
   };
   hydrateTheoryAppAtlasSlots();

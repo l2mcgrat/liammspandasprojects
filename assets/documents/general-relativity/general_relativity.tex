@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\usepackage{amsmath,amssymb,enumitem}
+\usepackage[hidelinks]{hyperref}
+\title{From the Equivalence Principle to the Field Equations: A Derivation of General Relativity}
+\author{Liam McGrath}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Conventions and the plan}
+\label{sec:gr-conventions}
+This is a study derivation. It follows the conventions of Misner, Thorne and Wheeler (\emph{Gravitation}, 1973) and of Carroll (\emph{Spacetime and Geometry}, 2004), so every sign can be checked against either book.
+\begin{itemize}
+\item The metric signature is $(-,+,+,+)$. Greek indices run over $0,1,2,3$ and Latin indices over $1,2,3$. The time coordinate is $x^0 = ct$, and $c$ is kept explicit.
+\item Repeated upper and lower indices are summed. Partial derivatives are written $\partial_\mu = \partial/\partial x^\mu$.
+\item The Riemann tensor is defined in equation \eqref{eq:gr-riemann}, the Ricci tensor is $R_{\mu\nu} = R^\lambda{}_{\mu\lambda\nu}$, and the field equations read $G_{\mu\nu} + \Lambda g_{\mu\nu} = (8\pi G/c^4)\,T_{\mu\nu}$.
+\end{itemize}
+The route has five stages. The equivalence principle says free fall is locally indistinguishable from inertial motion. Expressing that statement in arbitrary coordinates produces the geodesic equation and, with it, the Christoffel symbols. Comparing neighbouring geodesics produces curvature. Conservation of energy and momentum then selects one combination of curvature, the Einstein tensor, and the Newtonian limit fixes the one remaining constant.
+
+\section{Why gravity had to become geometry}
+\label{sec:gr-why}
+Newtonian gravity is the statement that a mass density $\rho$ sources a potential $\Phi$, and that the potential accelerates every test body in the same way:
+\begin{equation}
+\nabla^2 \Phi = 4\pi G \rho, \qquad \frac{d^2 \mathbf{x}}{dt^2} = -\nabla \Phi .
+\label{eq:gr-newton}
+\end{equation}
+Two features clash with special relativity. The first equation contains no time derivative, so a change in $\rho$ alters $\Phi$ everywhere at once, faster than light. And the source is mass density alone, although relativity treats mass as one form of energy and energy density as one component of a tensor that changes from frame to frame.
+
+The second equation hides the clue. The mass that resists acceleration (inertial mass) and the mass that responds to gravity (gravitational mass) cancel, so all bodies fall identically. This is the \textbf{weak equivalence principle}. Einstein's 1907 thought experiment takes it seriously: inside a small freely falling elevator, released objects float. No local mechanical experiment distinguishes free fall in a gravitational field from rest in empty space. The \textbf{Einstein equivalence principle} extends the claim to all non-gravitational physics: in a small enough freely falling laboratory, the laws are those of special relativity.
+
+Two consequences follow before any field equation is written.
+\begin{itemize}
+\item Gravity can be removed at a point, but not over a region. Two elevators on opposite sides of the Earth fall in opposite directions. The relative acceleration of neighbouring free-fall paths (the tide) is what cannot be transformed away. It will become curvature.
+\item A light ray crossing an accelerating elevator appears bent, and light climbing a height $h$ against an acceleration $g$ arrives redshifted by $\Delta\nu/\nu \simeq -gh/c^2$. By equivalence, the same happens in a gravitational field, so clocks at different heights tick at different rates. A geometry in which clock rates vary from place to place is not the flat geometry of Minkowski.
+\end{itemize}
+The programme is therefore: replace the force law by the statement that freely falling bodies follow the straightest possible paths of a curved spacetime, and replace Poisson's equation by a law telling matter how to curve it.
+
+\section{Special relativity in index notation}
+\label{sec:gr-sr}
+In an inertial frame the invariant interval between nearby events is
+\begin{equation}
+ds^2 = \eta_{\mu\nu}\,dx^\mu dx^\nu = -c^2 dt^2 + dx^2 + dy^2 + dz^2, \qquad \eta_{\mu\nu} = \mathrm{diag}(-1,1,1,1).
+\label{eq:gr-minkowski}
+\end{equation}
+Along the path of a massive particle $ds^2 < 0$, and the proper time read by a clock carried along the path is $d\tau^2 = -ds^2/c^2$. The four-velocity and four-momentum are
+\begin{equation}
+u^\mu = \frac{dx^\mu}{d\tau} = \gamma\,(c, \mathbf{v}), \qquad \eta_{\mu\nu}u^\mu u^\nu = -c^2, \qquad p^\mu = m u^\mu = (E/c, \mathbf{p}),
+\label{eq:gr-fourvelocity}
+\end{equation}
+with $\gamma = (1 - v^2/c^2)^{-1/2}$. A free particle moves on a straight line:
+\begin{equation}
+\frac{d^2 x^\mu}{d\tau^2} = 0 .
+\label{eq:gr-free}
+\end{equation}
+Equation \eqref{eq:gr-free} is the law the equivalence principle hands to every freely falling laboratory. Everything below comes from asking what it looks like in coordinates that are not inertial.
+
+\section{The metric tensor}
+\label{sec:gr-metric}
+\subsection{Line element and transformation law}
+\label{sec:gr-metric-law}
+In arbitrary coordinates $x^\mu$ the interval is a general quadratic form,
+\begin{equation}
+ds^2 = g_{\mu\nu}(x)\,dx^\mu dx^\nu, \qquad g_{\mu\nu} = g_{\nu\mu}.
+\label{eq:gr-lineelement}
+\end{equation}
+The symmetric matrix $g_{\mu\nu}$ has ten independent components in four dimensions. Because $ds^2$ is the same number in every coordinate system, and $dx^\alpha = (\partial x^\alpha/\partial x'^\mu)\,dx'^\mu$, the components must transform as
+\begin{equation}
+g'_{\mu\nu} = \frac{\partial x^\alpha}{\partial x'^\mu}\frac{\partial x^\beta}{\partial x'^\nu}\, g_{\alpha\beta}.
+\label{eq:gr-metric-transform}
+\end{equation}
+This is the definition of a tensor with two lower indices. Components with upper indices transform with the inverse matrix, $V'^\mu = (\partial x'^\mu/\partial x^\nu)\,V^\nu$. The inverse metric $g^{\mu\nu}$ is defined by $g^{\mu\lambda}g_{\lambda\nu} = \delta^\mu_\nu$, and indices are lowered and raised with the metric: $V_\mu = g_{\mu\nu}V^\nu$, $V^\mu = g^{\mu\nu}V_\nu$.
+
+\subsection{Two warm-up metrics}
+\label{sec:gr-metric-examples}
+\textbf{The flat plane in polar coordinates.} With $x = r\cos\theta$, $y = r\sin\theta$ we have $dx = \cos\theta\,dr - r\sin\theta\,d\theta$ and $dy = \sin\theta\,dr + r\cos\theta\,d\theta$. Squaring and adding,
+\begin{equation}
+ds^2 = dr^2 + r^2 d\theta^2, \qquad g_{ab} = \begin{pmatrix} 1 & 0 \\ 0 & r^2 \end{pmatrix}, \qquad g^{ab} = \begin{pmatrix} 1 & 0 \\ 0 & r^{-2} \end{pmatrix}.
+\label{eq:gr-polar}
+\end{equation}
+The components depend on position although the plane is flat. A non-constant metric does not by itself signal curvature.
+
+\textbf{The sphere of radius $a$.} Embedding the sphere in three-dimensional space and using polar angle $\theta$ and azimuth $\phi$,
+\begin{equation}
+ds^2 = a^2\left(d\theta^2 + \sin^2\theta\, d\phi^2\right), \qquad g_{ab} = \begin{pmatrix} a^2 & 0 \\ 0 & a^2\sin^2\theta \end{pmatrix}.
+\label{eq:gr-sphere}
+\end{equation}
+No change of coordinates turns \eqref{eq:gr-sphere} into $dx^2 + dy^2$ over a finite region. Section \ref{sec:gr-curvature} makes that statement computable.
+
+\subsection{Local flatness}
+\label{sec:gr-local-flatness}
+At any chosen event one can always find coordinates in which $g_{\mu\nu} = \eta_{\mu\nu}$ and $\partial_\lambda g_{\mu\nu} = 0$. A count shows why. A coordinate change has $16$ first derivatives $\partial x^\alpha/\partial x'^\mu$ at the point, enough to set the ten $g_{\mu\nu}$ to $\eta_{\mu\nu}$ with six left over (the Lorentz group). It has $4 \times 10 = 40$ second derivatives, exactly the number of first derivatives $\partial_\lambda g_{\mu\nu}$, so those can all be removed. It has $4 \times 20 = 80$ third derivatives against $10 \times 10 = 100$ second derivatives of the metric. Twenty second derivatives survive. These coordinates are the freely falling elevator, and the twenty numbers that cannot be removed are the curvature.
+
+\section{The geodesic equation}
+\label{sec:gr-geodesic}
+\subsection{From the equivalence principle}
+\label{sec:gr-geodesic-ep}
+Let $\xi^\alpha$ be the coordinates of a freely falling frame, in which a free particle obeys $d^2\xi^\alpha/d\tau^2 = 0$. Let $x^\mu$ be any other coordinates, so that $\xi^\alpha = \xi^\alpha(x)$. By the chain rule,
+\begin{equation}
+0 = \frac{d}{d\tau}\left(\frac{\partial \xi^\alpha}{\partial x^\mu}\frac{dx^\mu}{d\tau}\right)
+= \frac{\partial \xi^\alpha}{\partial x^\mu}\frac{d^2x^\mu}{d\tau^2} + \frac{\partial^2 \xi^\alpha}{\partial x^\mu \partial x^\nu}\frac{dx^\mu}{d\tau}\frac{dx^\nu}{d\tau}.
+\label{eq:gr-chain}
+\end{equation}
+Multiply by $\partial x^\lambda/\partial \xi^\alpha$ and use $(\partial x^\lambda/\partial \xi^\alpha)(\partial \xi^\alpha/\partial x^\mu) = \delta^\lambda_\mu$:
+\begin{equation}
+\frac{d^2x^\lambda}{d\tau^2} + \Gamma^\lambda_{\mu\nu}\frac{dx^\mu}{d\tau}\frac{dx^\nu}{d\tau} = 0, \qquad
+\Gamma^\lambda_{\mu\nu} = \frac{\partial x^\lambda}{\partial \xi^\alpha}\frac{\partial^2 \xi^\alpha}{\partial x^\mu \partial x^\nu}.
+\label{eq:gr-geodesic}
+\end{equation}
+This is the \textbf{geodesic equation}. The coefficients $\Gamma^\lambda_{\mu\nu}$ are symmetric in $\mu\nu$, and they play the role of the gravitational force per unit mass: they are what is left of ``acceleration'' when the coordinates are not freely falling. The mass of the particle never appears, which is the equivalence principle restated.
+
+\subsection{From an action}
+\label{sec:gr-geodesic-action}
+The same equation follows from demanding that the proper time between two events be stationary. It is simplest to vary
+\begin{equation}
+S = \int L\, d\lambda, \qquad L = \tfrac12\, g_{\mu\nu}(x)\,\dot{x}^\mu \dot{x}^\nu, \qquad \dot{x}^\mu = \frac{dx^\mu}{d\lambda},
+\label{eq:gr-lagrangian}
+\end{equation}
+whose extremals are the extremals of $\int d\tau$ parametrized by an affine parameter $\lambda$. The Euler-Lagrange equations $\frac{d}{d\lambda}(\partial L/\partial \dot{x}^\lambda) = \partial L/\partial x^\lambda$ give
+\begin{equation}
+g_{\lambda\nu}\ddot{x}^\nu + \partial_\mu g_{\lambda\nu}\,\dot{x}^\mu\dot{x}^\nu - \tfrac12\,\partial_\lambda g_{\mu\nu}\,\dot{x}^\mu\dot{x}^\nu = 0 .
+\label{eq:gr-el}
+\end{equation}
+Since $\dot{x}^\mu\dot{x}^\nu$ is symmetric, the middle term may be written $\tfrac12(\partial_\mu g_{\lambda\nu} + \partial_\nu g_{\lambda\mu})\dot{x}^\mu\dot{x}^\nu$. Multiplying by $g^{\sigma\lambda}$,
+\begin{equation}
+\ddot{x}^\sigma + \tfrac12\, g^{\sigma\lambda}\left(\partial_\mu g_{\lambda\nu} + \partial_\nu g_{\lambda\mu} - \partial_\lambda g_{\mu\nu}\right)\dot{x}^\mu\dot{x}^\nu = 0 .
+\label{eq:gr-geodesic-metric}
+\end{equation}
+Comparing with \eqref{eq:gr-geodesic} identifies the coefficients in terms of the metric alone. The next section derives the same formula a third way and explains its name.
+
+\section{Christoffel symbols}
+\label{sec:gr-christoffel}
+\subsection{Derivation from the metric}
+\label{sec:gr-christoffel-derivation}
+Ask for a rule of differentiation $\nabla$ (section \ref{sec:gr-covariant}) with two properties: its coefficients are symmetric, $\Gamma^\lambda_{\mu\nu} = \Gamma^\lambda_{\nu\mu}$, and the metric is constant with respect to it,
+\begin{equation}
+\nabla_\sigma g_{\mu\nu} = \partial_\sigma g_{\mu\nu} - \Gamma^\lambda_{\sigma\mu}\,g_{\lambda\nu} - \Gamma^\lambda_{\sigma\nu}\,g_{\mu\lambda} = 0 .
+\label{eq:gr-compat}
+\end{equation}
+Write this equation three times with the indices cyclically permuted:
+\begin{equation}
+\begin{aligned}
+\partial_\sigma g_{\mu\nu} &= \Gamma^\lambda_{\sigma\mu}\,g_{\lambda\nu} + \Gamma^\lambda_{\sigma\nu}\,g_{\mu\lambda}, \\
+\partial_\mu g_{\nu\sigma} &= \Gamma^\lambda_{\mu\nu}\,g_{\lambda\sigma} + \Gamma^\lambda_{\mu\sigma}\,g_{\nu\lambda}, \\
+\partial_\nu g_{\sigma\mu} &= \Gamma^\lambda_{\nu\sigma}\,g_{\lambda\mu} + \Gamma^\lambda_{\nu\mu}\,g_{\sigma\lambda}.
+\end{aligned}
+\label{eq:gr-cyclic}
+\end{equation}
+Add the second and third lines and subtract the first. By the symmetry of $\Gamma$ in its lower indices and of $g$, the term $\Gamma^\lambda_{\mu\sigma}g_{\nu\lambda}$ cancels $\Gamma^\lambda_{\sigma\mu}g_{\lambda\nu}$, and $\Gamma^\lambda_{\nu\sigma}g_{\lambda\mu}$ cancels $\Gamma^\lambda_{\sigma\nu}g_{\mu\lambda}$. What remains is
+\begin{equation}
+\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\sigma\mu} - \partial_\sigma g_{\mu\nu} = 2\,\Gamma^\lambda_{\mu\nu}\,g_{\lambda\sigma}.
+\label{eq:gr-firstkind-step}
+\end{equation}
+The left side divided by two is the \textbf{Christoffel symbol of the first kind},
+\begin{equation}
+\Gamma_{\sigma\mu\nu} = [\mu\nu,\sigma] = \tfrac12\left(\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\sigma\mu} - \partial_\sigma g_{\mu\nu}\right),
+\label{eq:gr-firstkind}
+\end{equation}
+and contracting with the inverse metric gives the \textbf{symbol of the second kind},
+\begin{equation}
+\Gamma^\rho_{\mu\nu} = \tfrac12\, g^{\rho\sigma}\left(\partial_\mu g_{\sigma\nu} + \partial_\nu g_{\sigma\mu} - \partial_\sigma g_{\mu\nu}\right).
+\label{eq:gr-christoffel}
+\end{equation}
+This agrees with \eqref{eq:gr-geodesic-metric}. In four dimensions the symmetry in $\mu\nu$ leaves $4 \times 10 = 40$ independent components, the same forty first derivatives of the metric counted in section \ref{sec:gr-local-flatness}. The metric determines the connection completely: this is the fundamental theorem of Riemannian geometry.
+
+\subsection{They are not tensors}
+\label{sec:gr-christoffel-law}
+Transforming \eqref{eq:gr-christoffel} to new coordinates $x'$ gives
+\begin{equation}
+\Gamma'^\lambda_{\mu\nu} = \frac{\partial x'^\lambda}{\partial x^\rho}\frac{\partial x^\sigma}{\partial x'^\mu}\frac{\partial x^\tau}{\partial x'^\nu}\,\Gamma^\rho_{\sigma\tau}
++ \frac{\partial x'^\lambda}{\partial x^\rho}\frac{\partial^2 x^\rho}{\partial x'^\mu \partial x'^\nu}.
+\label{eq:gr-christoffel-transform}
+\end{equation}
+The first term is how a tensor would transform. The second term does not contain $\Gamma$ at all. It is why the symbols can vanish at a point in freely falling coordinates and be non-zero at the same point in others: the gravitational ``force'' has no coordinate-independent meaning at a single event. The difference of two connections does transform as a tensor, because the inhomogeneous term cancels.
+
+\subsection{Where the name comes from}
+\label{sec:gr-christoffel-history}
+The symbols are named after the German mathematician Elwin Bruno Christoffel (1829--1900). In 1869 he published \emph{Ueber die Transformation der homogenen Differentialausdr\"ucke zweiten Grades} (``On the transformation of homogeneous differential expressions of the second degree'') in the \emph{Journal f\"ur die reine und angewandte Mathematik}, volume 70. Riemann's 1854 lecture on the foundations of geometry had been published the year before. Christoffel asked a precise question that it raised: given two quadratic differential forms, $\sum g_{ik}\,dx_i\,dx_k$ in one set of variables and $\sum g'_{ik}\,dx'_i\,dx'_k$ in another, when does a change of variables carry one into the other?
+
+To answer it he needed to know how the second derivatives of the old variables with respect to the new ones are constrained, and he found that they are controlled by particular combinations of first derivatives of the coefficients. He wrote these as three-index brackets: a square bracket for the combination in \eqref{eq:gr-firstkind} and a curly bracket for the combination in \eqref{eq:gr-christoffel}. These became known as Christoffel's three-index symbols of the first and second kind. In the same paper, eliminating the second derivatives led him to four-index quantities, which is why the curvature tensor is often called the Riemann-Christoffel tensor.
+
+Gregorio Ricci-Curbastro and his student Tullio Levi-Civita built the symbols into a systematic ``absolute differential calculus'', summarized in their memoir \emph{M\'ethodes de calcul diff\'erentiel absolu et leurs applications} (\emph{Mathematische Annalen} 54, 1901). Marcel Grossmann introduced Einstein to this calculus, and their 1913 \emph{Entwurf} paper used it to describe gravitation. In his 1916 review of the finished theory Einstein called the symbols the components of the gravitational field and wrote them with the letter $\Gamma$. The geometric meaning came last: in 1917 Levi-Civita showed that the symbols describe the parallel transport of a vector along a curve, and the word ``connection'' followed from that picture.
+
+\subsection{Worked example: polar coordinates}
+\label{sec:gr-christoffel-polar}
+For the metric \eqref{eq:gr-polar} the only non-zero derivative is $\partial_r g_{\theta\theta} = 2r$. From \eqref{eq:gr-christoffel},
+\begin{equation}
+\Gamma^r_{\theta\theta} = \tfrac12\, g^{rr}\left(-\partial_r g_{\theta\theta}\right) = -r, \qquad
+\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \tfrac12\, g^{\theta\theta}\,\partial_r g_{\theta\theta} = \frac{1}{r},
+\label{eq:gr-polar-gamma}
+\end{equation}
+and every other symbol vanishes. The geodesic equations are
+\begin{equation}
+\ddot{r} - r\,\dot\theta^2 = 0, \qquad \ddot\theta + \frac{2}{r}\,\dot{r}\,\dot\theta = 0 .
+\label{eq:gr-polar-geodesic}
+\end{equation}
+These are straight lines written in polar coordinates. The second equation is conservation of $r^2\dot\theta$. The terms involving $\Gamma$ are the centrifugal and Coriolis terms of mechanics: apparent forces, proportional to mass, created by the choice of coordinates. General relativity says gravity belongs on that list.
+
+\subsection{Worked example: the sphere}
+\label{sec:gr-christoffel-sphere}
+For the metric \eqref{eq:gr-sphere} the only non-zero derivative is $\partial_\theta g_{\phi\phi} = 2a^2\sin\theta\cos\theta$, so
+\begin{equation}
+\Gamma^\theta_{\phi\phi} = -\sin\theta\cos\theta, \qquad \Gamma^\phi_{\theta\phi} = \Gamma^\phi_{\phi\theta} = \cot\theta .
+\label{eq:gr-sphere-gamma}
+\end{equation}
+The geodesic equations $\ddot\theta - \sin\theta\cos\theta\,\dot\phi^2 = 0$ and $\ddot\phi + 2\cot\theta\,\dot\theta\,\dot\phi = 0$ are solved by the equator $\theta = \pi/2$, $\phi = \lambda$, and by symmetry by every great circle.
+
+\section{Covariant differentiation and parallel transport}
+\label{sec:gr-covariant}
+The partial derivative of a vector field is not a tensor: differentiating $V'^\mu = (\partial x'^\mu/\partial x^\nu)V^\nu$ produces an extra term containing second derivatives of the coordinate change. The inhomogeneous term in \eqref{eq:gr-christoffel-transform} is exactly what is needed to cancel it. The \textbf{covariant derivative} is
+\begin{equation}
+\nabla_\mu V^\nu = \partial_\mu V^\nu + \Gamma^\nu_{\mu\lambda}V^\lambda, \qquad
+\nabla_\mu \omega_\nu = \partial_\mu \omega_\nu - \Gamma^\lambda_{\mu\nu}\,\omega_\lambda,
+\label{eq:gr-covariant}
+\end{equation}
+with one $+\Gamma$ term for each upper index and one $-\Gamma$ term for each lower index of a general tensor, and $\nabla_\mu f = \partial_\mu f$ for a scalar. In freely falling coordinates at a point, $\Gamma = 0$ and $\nabla$ reduces to $\partial$. This gives the working rule of the theory: write a law of special relativity in tensor form, replace $\eta_{\mu\nu}$ by $g_{\mu\nu}$ and $\partial$ by $\nabla$, and the result holds in any coordinates and reduces to the known law in free fall.
+
+A vector is \textbf{parallel transported} along a curve $x^\mu(\lambda)$ when its covariant derivative along the curve vanishes:
+\begin{equation}
+\frac{dV^\mu}{d\lambda} + \Gamma^\mu_{\nu\lambda}\,\frac{dx^\nu}{d\lambda}\,V^\lambda = 0 .
+\label{eq:gr-parallel}
+\end{equation}
+A geodesic is a curve that parallel transports its own tangent vector, $u^\nu\nabla_\nu u^\mu = 0$, which is \eqref{eq:gr-geodesic} again. Because $\nabla_\sigma g_{\mu\nu} = 0$, parallel transport preserves lengths and angles, and raising or lowering an index commutes with differentiation.
+
+One contraction is used constantly. Setting $\rho = \mu$ in \eqref{eq:gr-christoffel}, two of the three terms cancel, leaving $\Gamma^\mu_{\mu\lambda} = \tfrac12 g^{\mu\sigma}\partial_\lambda g_{\mu\sigma}$. With the identity $\partial_\lambda g = g\,g^{\mu\sigma}\partial_\lambda g_{\mu\sigma}$ for the determinant $g$,
+\begin{equation}
+\Gamma^\mu_{\mu\lambda} = \partial_\lambda \ln\sqrt{|g|}, \qquad \nabla_\mu V^\mu = \frac{1}{\sqrt{|g|}}\,\partial_\mu\!\left(\sqrt{|g|}\,V^\mu\right).
+\label{eq:gr-divergence}
+\end{equation}
+
+\section{Curvature}
+\label{sec:gr-curvature}
+\subsection{The Riemann tensor}
+\label{sec:gr-riemann-section}
+Partial derivatives commute. Covariant derivatives do not, and the failure measures curvature. Apply \eqref{eq:gr-covariant} twice:
+\begin{equation}
+\nabla_\mu\nabla_\nu V^\rho = \partial_\mu\partial_\nu V^\rho + (\partial_\mu\Gamma^\rho_{\nu\sigma})V^\sigma + \Gamma^\rho_{\nu\sigma}\partial_\mu V^\sigma + \Gamma^\rho_{\mu\lambda}\partial_\nu V^\lambda + \Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}V^\sigma - \Gamma^\lambda_{\mu\nu}\nabla_\lambda V^\rho .
+\label{eq:gr-second-derivative}
+\end{equation}
+Subtract the same expression with $\mu$ and $\nu$ exchanged. The first term, the last term, and the pair of terms with one derivative of $V$ are symmetric in $\mu\nu$ and cancel. What survives contains no derivative of $V$:
+\begin{equation}
+[\nabla_\mu, \nabla_\nu]V^\rho = R^\rho{}_{\sigma\mu\nu}V^\sigma, \qquad
+R^\rho{}_{\sigma\mu\nu} = \partial_\mu\Gamma^\rho_{\nu\sigma} - \partial_\nu\Gamma^\rho_{\mu\sigma} + \Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma} - \Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}.
+\label{eq:gr-riemann}
+\end{equation}
+Although built from non-tensorial symbols, $R^\rho{}_{\sigma\mu\nu}$ is a tensor, because the left side is. It vanishes everywhere if and only if coordinates exist in which the metric is constant. Geometrically, a vector carried by parallel transport around a small closed loop returns rotated by an amount proportional to the Riemann tensor times the area of the loop.
+
+With the first index lowered, $R_{\rho\sigma\mu\nu} = g_{\rho\lambda}R^\lambda{}_{\sigma\mu\nu}$, the symmetries are
+\begin{equation}
+R_{\rho\sigma\mu\nu} = -R_{\rho\sigma\nu\mu} = -R_{\sigma\rho\mu\nu} = R_{\mu\nu\rho\sigma}, \qquad R_{\rho\sigma\mu\nu} + R_{\rho\mu\nu\sigma} + R_{\rho\nu\sigma\mu} = 0 .
+\label{eq:gr-riemann-symmetries}
+\end{equation}
+They reduce the $n^4$ components to $n^2(n^2-1)/12$ independent ones: one in two dimensions, six in three, and twenty in four. These are the twenty second derivatives of the metric that section \ref{sec:gr-local-flatness} could not remove.
+
+\subsection{Geodesic deviation}
+\label{sec:gr-deviation}
+Let $\xi^\mu$ be the small separation between two neighbouring geodesics with four-velocity $u^\mu$. Differentiating the geodesic equation with respect to the label that distinguishes the two curves gives the \textbf{equation of geodesic deviation},
+\begin{equation}
+\frac{D^2\xi^\mu}{d\tau^2} = -R^\mu{}_{\nu\rho\sigma}\,u^\nu\,\xi^\rho\,u^\sigma ,
+\label{eq:gr-deviation}
+\end{equation}
+where $D/d\tau = u^\nu\nabla_\nu$. For slow motion in a weak field, $u^\mu \simeq (c,0,0,0)$ and $R^i{}_{0j0} \simeq \partial_i\partial_j\Phi/c^2$, so $d^2\xi^i/dt^2 = -(\partial_i\partial_j\Phi)\,\xi^j$: the Newtonian tidal acceleration. Curvature is the relativistic name for tides.
+
+\subsection{Ricci tensor, Ricci scalar and a worked example}
+\label{sec:gr-ricci}
+Contracting the first and third indices gives the symmetric \textbf{Ricci tensor}, and contracting again the \textbf{Ricci scalar}:
+\begin{equation}
+R_{\mu\nu} = R^\lambda{}_{\mu\lambda\nu}, \qquad R = g^{\mu\nu}R_{\mu\nu}.
+\label{eq:gr-ricci}
+\end{equation}
+For the sphere, use \eqref{eq:gr-sphere-gamma} in \eqref{eq:gr-riemann}. The one independent component is
+\begin{equation}
+R^\theta{}_{\phi\theta\phi} = \partial_\theta\Gamma^\theta_{\phi\phi} - \Gamma^\theta_{\phi\phi}\Gamma^\phi_{\theta\phi}
+= \left(\sin^2\theta - \cos^2\theta\right) + \sin\theta\cos\theta\,\cot\theta = \sin^2\theta ,
+\label{eq:gr-sphere-riemann}
+\end{equation}
+because $\partial_\phi\Gamma^\theta_{\theta\phi}$ and $\Gamma^\theta_{\theta\lambda}\Gamma^\lambda_{\phi\phi}$ vanish. Then $R_{\phi\phi} = \sin^2\theta$. Lowering and raising with the metric, $R_{\theta\phi\theta\phi} = a^2\sin^2\theta$ and $R^\phi{}_{\theta\phi\theta} = g^{\phi\phi}R_{\phi\theta\phi\theta} = 1$, so $R_{\theta\theta} = 1$. Finally
+\begin{equation}
+R = g^{\theta\theta}R_{\theta\theta} + g^{\phi\phi}R_{\phi\phi} = \frac{1}{a^2} + \frac{\sin^2\theta}{a^2\sin^2\theta} = \frac{2}{a^2}.
+\label{eq:gr-sphere-scalar}
+\end{equation}
+The curvature is constant and positive, and it falls as the sphere grows. The same calculation for the polar-coordinate plane, using \eqref{eq:gr-polar-gamma}, gives $R^r{}_{\theta r\theta} = \partial_r(-r) - \Gamma^r_{\theta\theta}\Gamma^\theta_{r\theta} = -1 + 1 = 0$: flat, as it must be.
+
+\section{The Bianchi identity and the Einstein tensor}
+\label{sec:gr-einstein-tensor}
+In freely falling coordinates at a point, $\Gamma = 0$ and \eqref{eq:gr-riemann} reduces to derivatives of $\Gamma$. Differentiating once more and summing over cyclic permutations, the terms cancel in pairs. Since the result is a tensor equation, it holds in all coordinates:
+\begin{equation}
+\nabla_\lambda R_{\rho\sigma\mu\nu} + \nabla_\mu R_{\rho\sigma\nu\lambda} + \nabla_\nu R_{\rho\sigma\lambda\mu} = 0 .
+\label{eq:gr-bianchi}
+\end{equation}
+Contract with $g^{\rho\mu}g^{\sigma\nu}$. In the first term $g^{\rho\mu}R_{\rho\sigma\mu\nu} = R_{\sigma\nu}$, and the second contraction gives $\nabla_\lambda R$. In the second term, antisymmetry in the first pair gives $g^{\sigma\nu}R_{\rho\sigma\nu\lambda} = -R_{\rho\lambda}$, so the term is $-\nabla^\rho R_{\rho\lambda}$. In the third, antisymmetry in the last pair gives $g^{\rho\mu}R_{\rho\sigma\lambda\mu} = -R_{\sigma\lambda}$, so the term is $-\nabla^\sigma R_{\sigma\lambda}$. Therefore
+\begin{equation}
+\nabla_\lambda R - 2\,\nabla^\mu R_{\mu\lambda} = 0 \quad\Longrightarrow\quad \nabla^\mu G_{\mu\nu} = 0, \qquad G_{\mu\nu} = R_{\mu\nu} - \tfrac12\, g_{\mu\nu}R .
+\label{eq:gr-einstein-tensor}
+\end{equation}
+The \textbf{Einstein tensor} $G_{\mu\nu}$ is symmetric, is built from the metric and its first two derivatives, and has vanishing covariant divergence as a matter of geometry, whatever the metric is.
+
+\section{The stress-energy tensor}
+\label{sec:gr-stress-energy}
+\subsection{Meaning and conservation}
+\label{sec:gr-stress-meaning}
+Mass density is not a scalar: both the mass-energy and the volume it occupies change under a boost. The object that transforms properly is the symmetric \textbf{stress-energy tensor} $T^{\mu\nu}$, the flux of the $\mu$ component of four-momentum across a surface of constant $x^\nu$:
+\begin{itemize}
+\item $T^{00}$ is the energy density.
+\item $T^{0i}$ is the energy flux in the $i$ direction divided by $c$, equal to $c$ times the momentum density.
+\item $T^{ij}$ is the flux of $i$ momentum in the $j$ direction: pressure on the diagonal, shear stress off it.
+\end{itemize}
+In special relativity, conservation of energy and momentum is $\partial_\mu T^{\mu\nu} = 0$. By the rule of section \ref{sec:gr-covariant}, in a gravitational field it becomes
+\begin{equation}
+\nabla_\mu T^{\mu\nu} = 0 .
+\label{eq:gr-conservation}
+\end{equation}
+
+\subsection{Examples}
+\label{sec:gr-stress-examples}
+\textbf{Dust.} Non-interacting particles with rest-mass density $\rho$ and four-velocity $u^\mu$ have $T^{\mu\nu} = \rho\,u^\mu u^\nu$. In the rest frame the only non-zero component is $T^{00} = \rho c^2$.
+
+\textbf{Perfect fluid.} A fluid with no viscosity or heat conduction is described by its energy density $\rho c^2$ and pressure $p$, both measured in the rest frame:
+\begin{equation}
+T^{\mu\nu} = \left(\rho + \frac{p}{c^2}\right)u^\mu u^\nu + p\,g^{\mu\nu}, \qquad
+T^{\mu\nu}\big|_{\text{rest}} = \begin{pmatrix} \rho c^2 & 0 & 0 & 0 \\ 0 & p & 0 & 0 \\ 0 & 0 & p & 0 \\ 0 & 0 & 0 & p \end{pmatrix}.
+\label{eq:gr-perfect-fluid}
+\end{equation}
+The check is direct: with $u^\mu = (c,0,0,0)$ and $g^{00} = -1$, $T^{00} = (\rho + p/c^2)c^2 - p = \rho c^2$. The trace is $T = g_{\mu\nu}T^{\mu\nu} = -\rho c^2 + 3p$. Pressure gravitates, which matters in stars and in cosmology. Applied to \eqref{eq:gr-perfect-fluid}, equation \eqref{eq:gr-conservation} reproduces the continuity and Euler equations in the Newtonian limit.
+
+\textbf{Electromagnetic field.} In SI units, with field tensor $F_{\mu\nu}$,
+\begin{equation}
+T^{\mu\nu} = \frac{1}{\mu_0}\left(F^{\mu\alpha}F^{\nu}{}_{\alpha} - \tfrac14\, g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right), \qquad
+T^{00} = \tfrac12\,\epsilon_0 E^2 + \frac{B^2}{2\mu_0}, \qquad T^{0i} = \frac{(\mathbf{E}\times\mathbf{B})^i}{\mu_0 c}.
+\label{eq:gr-em}
+\end{equation}
+$T^{00}$ is the familiar field energy density and $cT^{0i}$ the Poynting vector. The trace vanishes, $g_{\mu\nu}T^{\mu\nu} = 0$, because $g_{\mu\nu}g^{\mu\nu} = 4$. Radiation therefore has pressure $p = \rho c^2/3$.
+
+\textbf{Scalar field.} A real field $\varphi$ with potential $V(\varphi)$ has
+\begin{equation}
+T_{\mu\nu} = \partial_\mu\varphi\,\partial_\nu\varphi - g_{\mu\nu}\left(\tfrac12\, g^{\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi + V(\varphi)\right).
+\label{eq:gr-scalar}
+\end{equation}
+For a field that depends only on time, in units with $c = 1$, the energy density is $\tfrac12\dot\varphi^2 + V$ and the pressure is $\tfrac12\dot\varphi^2 - V$. A slowly changing field has $p \simeq -\rho$, the ingredient of inflation.
+
+\textbf{Vacuum energy.} The only stress-energy that looks the same to every observer is proportional to the metric, $T_{\mu\nu} = -\rho_{\mathrm{vac}}c^2\,g_{\mu\nu}$. It has energy density $\rho_{\mathrm{vac}}c^2$ and pressure $p = -\rho_{\mathrm{vac}}c^2$. Section \ref{sec:gr-field-equations} shows it is indistinguishable from a cosmological constant $\Lambda = 8\pi G\rho_{\mathrm{vac}}/c^2$.
+
+\section{The field equations}
+\label{sec:gr-field-equations}
+\subsection{What the Newtonian limit demands}
+\label{sec:gr-newtonian-limit}
+Take a weak, static field, $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ with $|h_{\mu\nu}| \ll 1$, and a slowly moving particle, so that $dx^0/d\tau \simeq c$ dominates the geodesic equation \eqref{eq:gr-geodesic}:
+\begin{equation}
+\frac{d^2x^i}{dt^2} \simeq -c^2\,\Gamma^i_{00}, \qquad \Gamma^i_{00} = \tfrac12\, g^{i\sigma}\left(2\,\partial_0 g_{\sigma 0} - \partial_\sigma g_{00}\right) \simeq -\tfrac12\,\partial_i h_{00}.
+\label{eq:gr-weak-geodesic}
+\end{equation}
+Matching $d^2x^i/dt^2 = \tfrac12 c^2\,\partial_i h_{00}$ to Newton's $-\partial_i\Phi$ gives $h_{00} = -2\Phi/c^2$:
+\begin{equation}
+g_{00} = -\left(1 + \frac{2\Phi}{c^2}\right).
+\label{eq:gr-g00}
+\end{equation}
+The Newtonian potential is the time-time component of the metric. Poisson's equation \eqref{eq:gr-newton} then reads $\nabla^2 g_{00} = -(8\pi G/c^4)\,T_{00}$ with $T_{00} = \rho c^2$. The relativistic law must be a tensor equation of the form (second derivatives of the metric)$_{\mu\nu}$ = constant $\times\, T_{\mu\nu}$ that reduces to this.
+
+\subsection{The guess that fails and the tensor that works}
+\label{sec:gr-guess}
+The natural first guess is $R_{\mu\nu} = \kappa\,T_{\mu\nu}$, and Einstein tried it in November 1915. It is inconsistent. The right side has zero divergence by \eqref{eq:gr-conservation}. The left side does not: by \eqref{eq:gr-einstein-tensor}, $\nabla^\mu R_{\mu\nu} = \tfrac12\nabla_\nu R$. The guess would force the trace $T$ to be constant throughout spacetime, which is false inside any star.
+
+The Einstein tensor has zero divergence identically, so
+\begin{equation}
+G_{\mu\nu} = R_{\mu\nu} - \tfrac12\, g_{\mu\nu}R = \kappa\,T_{\mu\nu}
+\label{eq:gr-field-kappa}
+\end{equation}
+is consistent with conservation automatically. By a theorem of Lovelock (1971), in four dimensions the only symmetric, divergence-free tensors built from the metric and its first two derivatives are $G_{\mu\nu}$ and $g_{\mu\nu}$ itself, so the only freedom is a term $\Lambda g_{\mu\nu}$.
+
+To find $\kappa$, take the trace of \eqref{eq:gr-field-kappa}. Since $g^{\mu\nu}g_{\mu\nu} = 4$, it gives $-R = \kappa T$, and substituting back yields the trace-reversed form
+\begin{equation}
+R_{\mu\nu} = \kappa\left(T_{\mu\nu} - \tfrac12\, g_{\mu\nu}T\right).
+\label{eq:gr-trace-reversed}
+\end{equation}
+For slowly moving dust $T_{00} = \rho c^2$ and $T = g^{00}T_{00} = -\rho c^2$, so the right side of the $00$ component is $\kappa(\rho c^2 - \tfrac12\rho c^2) = \tfrac12\kappa\rho c^2$. On the left, to first order in $h$ and for a static field, only one term of \eqref{eq:gr-riemann} survives:
+\begin{equation}
+R_{00} \simeq \partial_i\Gamma^i_{00} = -\tfrac12\,\nabla^2 h_{00} = \frac{\nabla^2\Phi}{c^2}.
+\label{eq:gr-r00}
+\end{equation}
+Hence $\nabla^2\Phi = \tfrac12\kappa c^4\rho$, and agreement with Poisson's equation requires $\kappa = 8\pi G/c^4$. The \textbf{Einstein field equations} are
+\begin{equation}
+R_{\mu\nu} - \tfrac12\, g_{\mu\nu}R + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu}.
+\label{eq:gr-field-equations}
+\end{equation}
+They are ten coupled, non-linear, second-order equations for the ten components of the metric. The four identities $\nabla^\mu G_{\mu\nu} = 0$ leave six independent equations, matching the ten components less the four functions that a free choice of coordinates can fix. Moving the $\Lambda$ term to the right shows it acts as the vacuum stress-energy of section \ref{sec:gr-stress-examples} with $\rho_{\mathrm{vac}} = \Lambda c^2/(8\pi G)$.
+
+\subsection{The same equations from an action}
+\label{sec:gr-action}
+David Hilbert obtained the equations in November 1915, within days of Einstein, from a variational principle. The simplest scalar built from the metric is $R$, and the action is
+\begin{equation}
+S = \frac{1}{2\kappa}\int \left(R - 2\Lambda\right)\sqrt{-g}\;d^4x + S_{\mathrm{matter}}, \qquad
+T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{matter}}}{\delta g^{\mu\nu}}.
+\label{eq:gr-action}
+\end{equation}
+Vary with respect to the inverse metric. Three pieces are needed.
+\begin{itemize}
+\item The volume element. From $\delta g = g\,g^{\mu\nu}\delta g_{\mu\nu} = -g\,g_{\mu\nu}\delta g^{\mu\nu}$ it follows that $\delta\sqrt{-g} = -\tfrac12\sqrt{-g}\;g_{\mu\nu}\,\delta g^{\mu\nu}$.
+\item The Ricci scalar. $\delta R = R_{\mu\nu}\,\delta g^{\mu\nu} + g^{\mu\nu}\,\delta R_{\mu\nu}$.
+\item The Palatini identity. The variation $\delta\Gamma^\lambda_{\mu\nu}$ is the difference of two connections and therefore a tensor, and $\delta R_{\mu\nu} = \nabla_\lambda\delta\Gamma^\lambda_{\mu\nu} - \nabla_\nu\delta\Gamma^\lambda_{\lambda\mu}$. So $g^{\mu\nu}\delta R_{\mu\nu}$ is a total divergence. By \eqref{eq:gr-divergence} it integrates to a boundary term, which vanishes for variations that vanish on the boundary together with their first derivatives.
+\end{itemize}
+Collecting terms,
+\begin{equation}
+\delta S = \int \left[\frac{1}{2\kappa}\left(R_{\mu\nu} - \tfrac12\, g_{\mu\nu}R + \Lambda g_{\mu\nu}\right) - \tfrac12\, T_{\mu\nu}\right]\delta g^{\mu\nu}\,\sqrt{-g}\;d^4x = 0 ,
+\label{eq:gr-variation}
+\end{equation}
+which is \eqref{eq:gr-field-equations} again. The action route also explains conservation: $\nabla^\mu T_{\mu\nu} = 0$ is the statement that the matter action does not depend on the choice of coordinates.
+
+\section{Solutions: a metric and its source}
+\label{sec:gr-solutions}
+\subsection{Minkowski spacetime}
+\label{sec:gr-sol-minkowski}
+With $T_{\mu\nu} = 0$ and $\Lambda = 0$, the metric \eqref{eq:gr-minkowski} is a solution: every $\Gamma$ vanishes in Cartesian coordinates. In spherical coordinates the symbols do not vanish, but the Riemann tensor still does. Flatness is a statement about curvature, not about Christoffel symbols.
+
+\subsection{Schwarzschild: the field outside a spherical mass}
+\label{sec:gr-sol-schwarzschild}
+Outside a static, spherically symmetric body $T_{\mu\nu} = 0$, and \eqref{eq:gr-trace-reversed} reduces to $R_{\mu\nu} = 0$. The most general static, spherically symmetric line element is
+\begin{equation}
+ds^2 = -e^{2\alpha(r)}c^2dt^2 + e^{2\beta(r)}dr^2 + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right).
+\label{eq:gr-schw-ansatz}
+\end{equation}
+With primes for $d/dr$, the non-zero Christoffel symbols from \eqref{eq:gr-christoffel} are
+\begin{equation}
+\begin{aligned}
+&\Gamma^t_{tr} = \alpha', \quad \Gamma^r_{tt} = \alpha' e^{2(\alpha-\beta)}, \quad \Gamma^r_{rr} = \beta', \quad \Gamma^r_{\theta\theta} = -r e^{-2\beta}, \quad \Gamma^r_{\phi\phi} = -r\sin^2\theta\, e^{-2\beta}, \\
+&\Gamma^\theta_{r\theta} = \Gamma^\phi_{r\phi} = \frac1r, \quad \Gamma^\theta_{\phi\phi} = -\sin\theta\cos\theta, \quad \Gamma^\phi_{\theta\phi} = \cot\theta ,
+\end{aligned}
+\label{eq:gr-schw-gamma}
+\end{equation}
+and the Ricci tensor has four non-zero components:
+\begin{equation}
+\begin{aligned}
+R_{tt} &= e^{2(\alpha-\beta)}\left[\alpha'' + \alpha'^2 - \alpha'\beta' + \frac{2\alpha'}{r}\right], \\
+R_{rr} &= -\alpha'' - \alpha'^2 + \alpha'\beta' + \frac{2\beta'}{r}, \\
+R_{\theta\theta} &= e^{-2\beta}\left[r(\beta' - \alpha') - 1\right] + 1, \qquad R_{\phi\phi} = \sin^2\theta\,R_{\theta\theta}.
+\end{aligned}
+\label{eq:gr-schw-ricci}
+\end{equation}
+Setting these to zero, the combination $e^{2(\beta-\alpha)}R_{tt} + R_{rr} = (2/r)(\alpha' + \beta') = 0$ gives $\beta = -\alpha$ after a constant is absorbed into $t$. Then $R_{\theta\theta} = 0$ becomes $e^{2\alpha}(2r\alpha' + 1) = 1$, which is $(r\,e^{2\alpha})' = 1$, so $e^{2\alpha} = 1 - R_s/r$ with $R_s$ a constant of integration:
+\begin{equation}
+ds^2 = -\left(1 - \frac{R_s}{r}\right)c^2dt^2 + \left(1 - \frac{R_s}{r}\right)^{-1}dr^2 + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right), \qquad R_s = \frac{2GM}{c^2}.
+\label{eq:gr-schwarzschild}
+\end{equation}
+The constant is fixed by the weak-field limit \eqref{eq:gr-g00} with $\Phi = -GM/r$. Karl Schwarzschild found the solution in 1916. Birkhoff's theorem adds that it is the unique spherically symmetric vacuum solution, even for a pulsating source. The Schwarzschild radius is about $2.95$ km for the Sun and $8.9$ mm for the Earth. At $r = R_s$ the coordinates fail but the curvature is finite (an event horizon); at $r = 0$ the invariant $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 12R_s^2/r^6$ diverges.
+
+\subsection{Reissner-Nordstr\"om: adding charge}
+\label{sec:gr-sol-rn}
+A mass $M$ with charge $Q$ is surrounded by the radial field $E = Q/(4\pi\epsilon_0 r^2)$, whose stress-energy \eqref{eq:gr-em} is the source. Because that tensor is traceless, $R = 0$, and the solution keeps the form \eqref{eq:gr-schwarzschild} with
+\begin{equation}
+1 - \frac{R_s}{r} \;\longrightarrow\; 1 - \frac{R_s}{r} + \frac{R_Q^2}{r^2}, \qquad R_Q^2 = \frac{GQ^2}{4\pi\epsilon_0 c^4}.
+\label{eq:gr-rn}
+\end{equation}
+There are horizons at $r_\pm = \tfrac12\left(R_s \pm \sqrt{R_s^2 - 4R_Q^2}\right)$. The field's energy gravitates: the $1/r^2$ term is the metric's record of it.
+
+\subsection{Kerr: adding rotation}
+\label{sec:gr-sol-kerr}
+Roy Kerr found the vacuum solution for a rotating mass in 1963. It is stated here, not derived. In Boyer-Lindquist coordinates, with $a = J/(Mc)$ for angular momentum $J$, $\Sigma = r^2 + a^2\cos^2\theta$ and $\Delta = r^2 - R_s r + a^2$,
+\begin{equation}
+ds^2 = -\left(1 - \frac{R_s r}{\Sigma}\right)c^2dt^2 - \frac{2R_s r a\sin^2\theta}{\Sigma}\,c\,dt\,d\phi + \frac{\Sigma}{\Delta}\,dr^2 + \Sigma\,d\theta^2 + \left(r^2 + a^2 + \frac{R_s r a^2\sin^2\theta}{\Sigma}\right)\sin^2\theta\,d\phi^2 .
+\label{eq:gr-kerr}
+\end{equation}
+Setting $a = 0$ recovers Schwarzschild. The off-diagonal $dt\,d\phi$ term is frame dragging: freely falling observers are carried around with the rotation. The horizons sit where $\Delta = 0$, and between the outer horizon and the surface $g_{tt} = 0$ lies the ergosphere, where nothing can remain at rest relative to infinity.
+
+\subsection{Friedmann-Lema\^itre-Robertson-Walker: a uniform universe}
+\label{sec:gr-sol-flrw}
+A universe that is the same at every point and in every direction has
+\begin{equation}
+ds^2 = -c^2dt^2 + a(t)^2\left[\frac{dr^2}{1 - kr^2} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right],
+\label{eq:gr-flrw}
+\end{equation}
+with scale factor $a(t)$ and spatial curvature constant $k$. The source is the perfect fluid \eqref{eq:gr-perfect-fluid} at rest in these coordinates. For $k = 0$ in Cartesian comoving coordinates, $g_{ij} = a^2\delta_{ij}$ and the only non-zero symbols are
+\begin{equation}
+\Gamma^0_{ij} = \frac{a\dot{a}}{c}\,\delta_{ij}, \qquad \Gamma^i_{0j} = \frac{\dot{a}}{ac}\,\delta^i_j ,
+\label{eq:gr-flrw-gamma}
+\end{equation}
+from which $R_{00} = -3\ddot{a}/(ac^2)$, $R_{ij} = (a\ddot{a} + 2\dot{a}^2)\,\delta_{ij}/c^2$ and $R = 6(\ddot{a}/a + \dot{a}^2/a^2)/c^2$. The $00$ component of \eqref{eq:gr-field-equations} is $G_{00} = 3\dot{a}^2/(a^2c^2) = (8\pi G/c^4)\rho c^2$. Restoring $k$ and $\Lambda$, the two independent equations are the \textbf{Friedmann equations}:
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}, \qquad
+\frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\left(\rho + \frac{3p}{c^2}\right) + \frac{\Lambda c^2}{3}.
+\label{eq:gr-friedmann}
+\end{equation}
+Conservation \eqref{eq:gr-conservation} gives the fluid equation $\dot\rho + 3(\dot{a}/a)(\rho + p/c^2) = 0$, which also follows from the pair above. For $k = 0$ and $\Lambda = 0$: pressureless matter has $\rho \propto a^{-3}$ and $a \propto t^{2/3}$, and radiation with $p = \rho c^2/3$ has $\rho \propto a^{-4}$ and $a \propto t^{1/2}$. The second equation shows that pressure decelerates the expansion just as density does, and that only $\Lambda$, or matter with $p < -\rho c^2/3$, can accelerate it.
+
+\subsection{De Sitter space: vacuum energy alone}
+\label{sec:gr-sol-desitter}
+With no matter and $\Lambda > 0$, the trace of \eqref{eq:gr-field-equations} gives $R = 4\Lambda$ and $R_{\mu\nu} = \Lambda g_{\mu\nu}$. In the form \eqref{eq:gr-flrw} with $k = 0$, the first Friedmann equation gives exponential expansion,
+\begin{equation}
+a(t) = e^{Ht}, \qquad H = c\sqrt{\Lambda/3} .
+\label{eq:gr-desitter}
+\end{equation}
+In static coordinates the same spacetime reads like \eqref{eq:gr-schwarzschild} with $1 - R_s/r$ replaced by $1 - \Lambda r^2/3$: each observer is surrounded by a horizon at $r = \sqrt{3/\Lambda}$.
+
+\subsection{Gravitational waves}
+\label{sec:gr-sol-waves}
+Write $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ and keep first order in $h$. Define the trace-reversed perturbation $\bar{h}_{\mu\nu} = h_{\mu\nu} - \tfrac12\eta_{\mu\nu}h$ and use the coordinate freedom to impose the Lorenz gauge $\partial^\mu\bar{h}_{\mu\nu} = 0$. The field equations become a wave equation,
+\begin{equation}
+\Box\,\bar{h}_{\mu\nu} = -\frac{16\pi G}{c^4}\,T_{\mu\nu}, \qquad \Box = -\frac{1}{c^2}\frac{\partial^2}{\partial t^2} + \nabla^2 .
+\label{eq:gr-wave}
+\end{equation}
+In vacuum the solutions are waves travelling at speed $c$. The remaining gauge freedom removes all but two components. For a wave moving along $z$ in the transverse-traceless gauge,
+\begin{equation}
+h^{TT}_{\mu\nu} = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & h_+ & h_\times & 0 \\ 0 & h_\times & -h_+ & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}\cos\left(\omega(t - z/c)\right).
+\label{eq:gr-tt}
+\end{equation}
+The two polarizations stretch and squeeze proper distances transverse to the direction of travel, with fractional change $\delta L/L \simeq \tfrac12 h$. Far from a slowly moving source of mass quadrupole $I_{ij}$, $\bar{h}_{ij} = (2G/c^4r)\,\ddot{I}_{ij}$ evaluated at the retarded time. The first direct detection, by LIGO in September 2015, had $h \sim 10^{-21}$.
+
+\section{The classic tests}
+\label{sec:gr-tests}
+\textbf{Clocks and redshift.} A clock at rest at radius $r$ in \eqref{eq:gr-schwarzschild} has $d\tau = \sqrt{1 - R_s/r}\;dt$. Light emitted at $r_1$ with frequency $\nu_1$ is received at $r_2$ with
+\begin{equation}
+\frac{\nu_2}{\nu_1} = \sqrt{\frac{1 - R_s/r_1}{1 - R_s/r_2}} \simeq 1 - \frac{gh}{c^2}
+\label{eq:gr-redshift}
+\end{equation}
+for a climb of height $h$ near the Earth's surface. Pound and Rebka measured this shift over $22.5$ m in 1960. Satellite navigation depends on it: orbiting clocks gain about $45$ microseconds per day from the weaker gravity and lose about $7$ from their speed.
+
+\textbf{Perihelion precession.} For a particle in the plane $\theta = \pi/2$ the metric has conserved energy and angular momentum per unit mass, $L = r^2\,d\phi/d\tau$. With $g_{\mu\nu}u^\mu u^\nu = -c^2$ the radial motion obeys $\tfrac12\dot{r}^2 + V(r) = \text{constant}$, where
+\begin{equation}
+V(r) = -\frac{GM}{r} + \frac{L^2}{2r^2} - \frac{GML^2}{c^2r^3}.
+\label{eq:gr-veff}
+\end{equation}
+The first two terms are Newton's. The third is new. With $u = 1/r$, differentiating gives
+\begin{equation}
+\frac{d^2u}{d\phi^2} + u = \frac{GM}{L^2} + \frac{3GM}{c^2}\,u^2 .
+\label{eq:gr-orbit}
+\end{equation}
+Without the last term the solution is the closed ellipse $u = (GM/L^2)(1 + e\cos\phi)$. Treating the last term as a perturbation, its resonant part changes the solution to $u \simeq (GM/L^2)\left[1 + e\cos\left((1-\varepsilon)\phi\right)\right]$ with $\varepsilon = 3G^2M^2/(c^2L^2)$. The orbit closes after $2\pi/(1-\varepsilon)$, so the perihelion advances each orbit by
+\begin{equation}
+\Delta\phi = 2\pi\varepsilon = \frac{6\pi GM}{c^2a(1-e^2)},
+\label{eq:gr-perihelion}
+\end{equation}
+using $L^2 = GMa(1-e^2)$ for semi-major axis $a$ and eccentricity $e$. For Mercury this is $43$ arcseconds per century, the discrepancy that Newtonian theory could not explain.
+
+\textbf{Deflection of light.} For light the constant term in \eqref{eq:gr-orbit} is absent: $u'' + u = 3GMu^2/c^2$. The straight line $u = \sin\phi/b$ with impact parameter $b$ is corrected to $u = \sin\phi/b + (GM/c^2b^2)(1 + \cos^2\phi)$. Setting $u = 0$ at each end gives a total deflection
+\begin{equation}
+\delta = \frac{4GM}{c^2b},
+\label{eq:gr-deflection}
+\end{equation}
+which is $1.75$ arcseconds for light grazing the Sun, twice the value a Newtonian corpuscle argument gives. The 1919 eclipse expeditions measured it.
+
+\textbf{Shapiro delay.} A radar signal passing a mass is delayed, relative to flat space, by approximately $(2GM/c^3)\ln(4r_1r_2/b^2)$ each way, where $r_1$ and $r_2$ are the distances of the two ends from the mass. Irwin Shapiro predicted the effect in 1964 and measured it with radar echoes from Venus and Mercury.
+
+\section{Summary}
+\label{sec:gr-summary}
+\begin{itemize}
+\item \textbf{Metric} $g_{\mu\nu}$: the line element $ds^2 = g_{\mu\nu}dx^\mu dx^\nu$. It measures proper time and distance and plays the role of the gravitational potential.
+\item \textbf{Christoffel symbols} $\Gamma^\lambda_{\mu\nu}$: first derivatives of the metric, equation \eqref{eq:gr-christoffel}. They are the gravitational field strength in a given coordinate system, they vanish in free fall, and they are not a tensor.
+\item \textbf{Geodesic equation}: free fall, equation \eqref{eq:gr-geodesic}. It replaces Newton's second law with a gravitational force.
+\item \textbf{Riemann tensor} $R^\rho{}_{\sigma\mu\nu}$: second derivatives of the metric, equation \eqref{eq:gr-riemann}. It is the tidal field and cannot be transformed away.
+\item \textbf{Einstein tensor} $G_{\mu\nu}$: the divergence-free contraction of curvature, equation \eqref{eq:gr-einstein-tensor}.
+\item \textbf{Stress-energy tensor} $T_{\mu\nu}$: density and flux of energy and momentum. Pressure and stress gravitate as well as mass.
+\item \textbf{Field equations}: $G_{\mu\nu} + \Lambda g_{\mu\nu} = (8\pi G/c^4)\,T_{\mu\nu}$. Matter tells spacetime how to curve, and the geodesic equation tells matter how to move.
+\end{itemize}
+\end{document}

@@ -924,4 +924,63 @@ a.wb-theory-leaf-pill:hover {
   body.touring { padding-bottom:6rem; }
   html:has(body.touring) { scroll-padding-bottom:6rem; }
 }
-@media print { .edition-bar,.edition-picker,#edition-start { display:none; } }
+@media print { .edition-bar,.edition-picker,#edition-start,.edition-slicer { display:none; } }
+/* Time slicer and edition ledger */
+.edition-slicer { --lo:0; --hi:1; margin:1.6rem 0 .4rem; padding:1.1rem clamp(1rem,2.5vw,1.6rem) 1rem; border:1px solid #37535f; border-radius:12px; background:linear-gradient(180deg,#0f1c26,#0c1720); }
+.slicer-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3rem 1rem; }
+.slicer-head output { color:#f3f0e9; font-weight:600; font-size:.98rem; font-variant-numeric:tabular-nums; }
+.slicer-track { position:relative; height:44px; margin:.5rem 11px 0; }
+.slicer-track::before,.slicer-fill { content:""; position:absolute; top:19px; height:6px; border-radius:3px; }
+.slicer-track::before { left:-11px; right:-11px; background:#24404c; }
+.slicer-fill { left:calc(var(--lo) * 100%); right:calc((1 - var(--hi)) * 100%); background:linear-gradient(90deg,#7fd6c2,#a7e5d3); box-shadow:0 0 14px #7fd6c255; }
+.slicer-track input { position:absolute; left:-11px; top:0; width:calc(100% + 22px); height:44px; margin:0; padding:0; border:0; background:none; pointer-events:none; appearance:none; -webkit-appearance:none; z-index:2; }
+.slicer-track input::-webkit-slider-runnable-track { background:none; height:44px; }
+.slicer-track input::-moz-range-track { background:none; height:44px; }
+.slicer-track input::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; width:22px; height:22px; margin-top:11px; border-radius:50%; border:3px solid #0c1720; background:#f3f0e9; box-shadow:0 0 0 2px #a7e5d3,0 3px 10px #000a; cursor:grab; }
+.slicer-track input::-moz-range-thumb { pointer-events:auto; width:16px; height:16px; border-radius:50%; border:3px solid #0c1720; background:#f3f0e9; box-shadow:0 0 0 2px #a7e5d3,0 3px 10px #000a; cursor:grab; }
+.slicer-track input:focus-visible { outline:none; }
+.slicer-track input:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 2px #a7e5d3,0 0 0 6px #ffffffcc; }
+.slicer-track input:focus-visible::-moz-range-thumb { box-shadow:0 0 0 2px #a7e5d3,0 0 0 6px #ffffffcc; }
+.slicer-ticks { position:relative; height:2.3rem; margin:0 11px; padding:0; list-style:none; }
+.slicer-ticks li { position:absolute; left:calc(var(--at) * 100%); top:0; transform:translateX(-50%); padding-top:12px; color:#8fa7b3; font:500 .72rem/1 Consolas,"Courier New",monospace; white-space:nowrap; }
+.slicer-ticks li::before { content:""; position:absolute; left:50%; top:0; width:2px; height:8px; margin-left:-1px; border-radius:1px; background:#4c6b78; }
+.slicer-ticks li.on { color:#cfeee6; }
+.slicer-ticks li.on::before { background:#a7e5d3; }
+.slicer-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
+.slicer-presets button { min-height:40px; padding:.35rem .95rem; border:1px solid #41606c; border-radius:999px; background:#10212c; color:#cfe3e6; font:600 .82rem system-ui,sans-serif; cursor:pointer; }
+.slicer-presets button:hover { border-color:#a7e5d3; }
+.slicer-presets button[aria-pressed=true] { background:#a7e5d3; border-color:#a7e5d3; color:#0b1920; }
+.edition-ledger { margin-top:1.6rem; border-top:1px solid #3d5565; }
+.edition-ledger summary { padding:1rem 0; font-weight:600; cursor:pointer; }
+.ledger-scroll { max-width:100%; overflow-x:auto; }
+.edition-ledger table { width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums; }
+.edition-ledger :is(th,td) { padding:.65rem .8rem; text-align:left; border-bottom:1px solid #2b414e; color:#c8d6de; font-weight:400; }
+.edition-ledger thead th { color:#9fc4c4; font:600 .72rem Consolas,"Courier New",monospace; letter-spacing:.08em; text-transform:uppercase; }
+.edition-ledger td:nth-child(n+3),.edition-ledger thead th:nth-child(n+3) { text-align:right; }
+.edition-ledger td:first-child { white-space:nowrap; color:#9fb4c0; }
+.edition-ledger tbody tr:hover :is(th,td) { background:#16283480; }
+.edition-ledger a { color:#d7f1ed; }
+.edition-ledger a:hover { text-decoration:underline; text-underline-offset:.22em; }
+#timeline li[data-source=Website]>span { color:#0b1920; background:#a7e5d3; border-radius:3px; padding:0 .35em; }
+/* Charts and dashboard panels: one quieter, sharper treatment across every study page */
+main.sports-page .sports-chart { background:linear-gradient(180deg,#121f2a,#0e1922); border:1px solid #2a404e; border-radius:12px; box-shadow:inset 0 1px 0 #ffffff08,0 18px 40px -28px #000; }
+main.sports-page .sports-chart text { font-size:12.5px; fill:#b7c6d1; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+main.sports-page .sports-chart .athletics-label { fill:#f1f5f7; font-weight:600; }
+main.sports-page .chart-grid { stroke:#9fc4d02e; stroke-dasharray:2 5; }
+main.sports-page .sports-chart rect:not([fill="none"]):not([class*="track"]):not([class*="bg"]) { rx:4px; ry:4px; stroke:#ffffff1f; stroke-width:.75; transition:filter .18s ease,opacity .18s ease; }
+main.sports-page .sports-chart rect:hover { filter:brightness(1.2) saturate(1.1); }
+main.sports-page .sports-chart-wrap { border-radius:12px; scrollbar-color:#4f7684 #0e1922; }
+main.sports-page .sports-legend { gap:.5rem .7rem; }
+main.sports-page .sports-legend span { padding:.28rem .8rem; border:1px solid #2f4856; border-radius:999px; background:#111e28; font-size:.78rem; }
+main.sports-page .sports-table-wrap { border-color:#2a404e; border-radius:10px; scrollbar-color:#4f7684 #0e1922; }
+main.sports-page .sports-section { border-top-color:#2c4352; }
+main.sports-page .sports-hero { border-bottom-color:#35505d; }
+main.sports-page .sports-metrics { border-bottom-color:#2c4352; }
+@media (prefers-reduced-motion:no-preference) {
+  main.sports-page .sports-chart rect:not([fill="none"]) { animation:chart-in .7s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes chart-in { from { opacity:0; } }
+}
+@media screen and (max-width:640px) {
+  .slicer-ticks li:not(.on) { color:transparent; }
+  .edition-ledger :is(th,td) { padding:.55rem .45rem; font-size:.84rem; }
+}
