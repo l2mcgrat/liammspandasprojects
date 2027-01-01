@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:programming-languages">Read §1.6.6 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Programming-Languages/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.6 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Syntax and semantics</dt><dd>Syntax is the set of rules for what counts as a well-formed program. Semantics is what a well-formed program means when it runs.</dd></div><div><dt>Type</dt><dd>A classification of values that determines which operations make sense on them. Checking types catches a class of errors before or during a run.</dd></div><div><dt>Binding and scope</dt><dd>A binding attaches a name to a value. Scope is the region of the program in which that name refers to that binding.</dd></div><div><dt>Mutability</dt><dd>Whether a value can be changed after it is created. Shared values that can change are a common source of surprising behaviour.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>In Python, bind the name a to a list holding 1 and 2, then write b = a. This does not copy the list; it gives the same list a second name. Appending 3 through b means a now shows 1, 2, 3 as well. Do the same with numbers: set a to 5, write b = a, then set b to 6. Now a is still 5, because the last step attached b to a different value and left the first one alone. The two cases follow one rule. A name refers to an object, and assignment moves the name, never the object.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Picturing a variable as a box that contains a value. It is tempting because that picture is taught first and works for numbers. It fails as soon as two names refer to one changeable object. Check: ask whether an operation changes the object or re-attaches the name.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Predict, then test, what happens to a list passed to a function that appends to it.</li><li>Find one error that a type checker would catch before the program runs.</li><li>Write a short function in which an inner name hides an outer one, and say which value each line sees.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Programming-Languages/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:website-changes">Read §6.6.6 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Coding-Projects/index.html#guide">Coding Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Website-Changes/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.6.6 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Build and deploy</dt><dd>A build turns source into pages. A deploy puts those pages where visitors can reach them. Either can succeed without the other.</dd></div><div><dt>Cache</dt><dd>A stored copy kept by a browser or a delivery network so pages load faster. It can serve an old version for minutes after a change.</dd></div><div><dt>Hash</dt><dd>A short fingerprint computed from a file’s contents. Two files with the same hash are, for practical purposes, identical.</dd></div><div><dt>Rollback</dt><dd>Returning the live site to a previous known version. It is only possible if that version was kept.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented release changes 36 files. The build reports success. Is the site different? Three separate things must be true. The new files were committed and pushed. The host finished publishing them. And the copy a visitor receives is the new one, not a cached one from ten minutes ago. The reliable check is to download each changed file from the live address, with something added to the address to bypass the cache, and compare its hash with the one just built. When all 36 match, the change is live, and not before.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Taking a green build as proof the site changed. It is tempting because the tool says it finished. It finished building. Check: fetch the live page and compare it, byte for byte, with what was built.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>List the steps between editing a file and a visitor seeing the change on a site you run.</li><li>Find how long your host or browser may keep an old copy of a page.</li><li>Compute the hash of a file, change one character and compute it again.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Website-Changes/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

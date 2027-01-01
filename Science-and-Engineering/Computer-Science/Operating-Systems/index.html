@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:operating-systems">Read §1.6.5 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Operating-Systems/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.5 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Process</dt><dd>A running program together with its memory and resources. The operating system keeps processes from interfering with each other.</dd></div><div><dt>Scheduling</dt><dd>Deciding which process runs next and for how long. The policy trades average waiting against fairness and responsiveness.</dd></div><div><dt>Virtual memory</dt><dd>Giving each process the appearance of its own large memory, mapped by the system onto the physical memory actually present.</dd></div><div><dt>Deadlock</dt><dd>Two or more processes each holding something the other needs, so that none can proceed.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Three jobs arrive together needing 24, 3 and 3 milliseconds of processor time. Run in that order, the first waits 0, the second 24 and the third 27: an average wait of 17 milliseconds. Run shortest first, the waits are 0, 3 and 6: an average of 3. The total work is 30 milliseconds either way and nothing ran faster. Only the order changed. The cost is that a long job may wait indefinitely if short ones keep arriving, so practical schedulers also give every job a turn.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Assuming a busy processor means work is getting done. It is tempting because the usage meter reads 100 percent. Time can go to switching between tasks or to one runaway job while the others starve. Check: look at how long jobs wait, not only at how busy the machine is.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Compute the average wait for jobs of 8, 4 and 1 milliseconds run in arrival order and shortest first.</li><li>Describe a deadlock between two people who each need the pen and the paper the other is holding.</li><li>Explain what a time slice is and what becomes worse when it is made very short.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Operating-Systems/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

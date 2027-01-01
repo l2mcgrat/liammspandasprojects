@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:miscellaneous">Read §6.6.5 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Coding-Projects/index.html#guide">Coding Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Miscellaneous/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.6.5 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Idempotence</dt><dd>An operation that has the same effect whether it is run once or several times. It makes retrying safe.</dd></div><div><dt>Backoff</dt><dd>Waiting longer after each failed attempt, so a struggling service is not hammered by its own clients.</dd></div><div><dt>Stopping rule</dt><dd>A limit on attempts or time after which an automation gives up and reports. Without one it can run forever.</dd></div><div><dt>Dry run</dt><dd>Executing a script so that it prints what it would do without doing it. It is the cheapest test there is.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented script retries a failed upload, doubling its wait each time: 1, 2, 4, 8 and 16 seconds. Five attempts take 31 seconds in all, which is reasonable. With no limit the pattern continues: the twentieth wait alone is over six days, and the total is about twelve. Meanwhile each retry sends the whole file again, and the server, which had in fact received the first, now holds five copies. Two rules fix it. Stop after five attempts and say so. And make the upload idempotent, so that sending the same file twice leaves one copy.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Automating a task before deciding how it should fail. It is tempting because the successful path is the one pictured. Unattended scripts meet every failure eventually. Check: for each step, write what happens if it fails and when the script stops trying.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Compute the total wait for seven doubling retries starting at 2 seconds.</li><li>Identify one script you run and what it would do if run twice by accident.</li><li>Add a mode to a script of yours that prints its actions without performing them.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Miscellaneous/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

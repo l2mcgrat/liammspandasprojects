@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:computer-science-artificial-intelligence">Read §1.6.1 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Artificial-Intelligence/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.1 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Training and test data</dt><dd>A model is fitted on one set of examples and judged on another it has not seen. Performance on the first says little about the second.</dd></div><div><dt>Loss function</dt><dd>A number that measures how wrong a model’s outputs are. Training is the search for settings that make it small.</dd></div><div><dt>Overfitting</dt><dd>Fitting the accidental details of the training examples so closely that performance on new cases gets worse.</dd></div><div><dt>Generalization</dt><dd>Performing well on cases that were not in the training data. It is the only property of a model that matters in use.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Ten invented points are scattered about a straight line with some noise. A straight-line fit misses each point slightly; its average squared error is 1.0 on these points and 1.1 on ten fresh ones. A curve with ten adjustable numbers passes through every training point exactly, for an error of 0. On the fresh points its error is 14, because between and beyond the original points it swings wildly. Judged on the data it was built from, the second model is perfect. Judged on data it has not seen, it is the worse by far.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Reporting accuracy on the data used for fitting. It is tempting because that number is the highest available. It measures memory, not prediction. Check: hold some data back before any fitting begins and use it once, at the end.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Explain why a model that has memorized its training examples can score perfectly and still be useless.</li><li>Describe how you would split 1,000 examples for fitting, tuning and final testing.</li><li>Name one sign, visible in two error curves, that training has continued too long.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Artificial-Intelligence/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

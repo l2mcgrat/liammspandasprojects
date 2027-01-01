@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:relational-database-development">Read §6.6.4 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Coding-Projects/index.html#guide">Coding Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Relational-Database-Development/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.6.4 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Entity</dt><dd>A kind of thing the database records, such as a player, an episode or a vote. Each gets its own table.</dd></div><div><dt>Relationship</dt><dd>How entities connect: one to many, or many to many. The second kind needs a linking table of its own.</dd></div><div><dt>Normalization</dt><dd>Storing each fact in exactly one place, so that it cannot be updated in one row and left stale in another.</dd></div><div><dt>Constraint</dt><dd>A rule the database itself enforces, such as a value being required or unique. It stops bad data at the door.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented spreadsheet records votes with one row per episode and columns named vote1, vote2 and so on. It cannot answer ‘who voted for whom most often’ without rewriting the question for each column. Redesigned, there is a table of players, a table of episodes, and a table of votes with one row per vote: the episode, the voter and the target. A rule that a voter appears once per episode prevents double entry. Now the question is one grouped count. The same facts are stored; the design decides which questions are easy.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Designing tables to look like the report you want today. It is tempting because the report is the visible goal. The next question will need a different layout. Check: store one fact per row at the finest grain, and build reports as queries.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Sketch the tables for players, games and results in a series you follow.</li><li>Name one fact you store in two places and what happens when they disagree.</li><li>Write one constraint that would have prevented an error you have made in a spreadsheet.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Relational-Database-Development/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:raspberry-pi">Read §3.4.4 in Mental Map ↗</a>
           <a href="../../../Career-and-Education/Projects/index.html#guide">Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-3">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Projects/Raspberry-Pi/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 3.4.4 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Sampling interval</dt><dd>The time between successive readings. Anything that happens faster than twice this interval cannot be reconstructed from the record.</dd></div><div><dt>Timestamp</dt><dd>The time attached to each reading. On a board with no battery-backed clock it is wrong after a restart until the time is fetched again.</dd></div><div><dt>Resolution</dt><dd>The smallest change a converter can register. A 10-bit converter divides its range into 1,024 steps.</dd></div><div><dt>Buffering</dt><dd>Holding data in memory before writing it to storage. It is faster and loses whatever was unwritten when power fails.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented logger reads a temperature every 10 seconds: 8,640 readings a day. At 40 bytes each that is about 346 kilobytes a day, or 126 megabytes a year, which any card can hold. Its 10-bit converter on a 3.3 volt range resolves about 3.2 millivolts. Then the power flickers at 02:00. The board restarts with its clock at the last saved time, the network is down, and for six hours every reading is stamped with the wrong hour. The data is all there. Without a battery-backed clock or a note of the restart, nobody can say when it happened.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Assuming a log is continuous because the file has no gaps. It is tempting because rows follow rows. A restart can leave a hole in time with no hole in the file. Check: plot the interval between consecutive timestamps and look for jumps.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Compute the daily number of readings and the storage needed at one reading a second.</li><li>Find the resolution of a 12-bit converter on a 5 volt range.</li><li>Describe how you would detect, afterwards, that a logger had restarted.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Projects/Raspberry-Pi/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:computer-science-simulations">Read §1.6.2 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Simulations/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.2 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>State</dt><dd>The set of numbers that describes a system at one moment. A simulation is a rule for producing the next state from the current one.</dd></div><div><dt>Time step</dt><dd>The interval by which a simulation advances. Smaller steps follow the true behaviour more closely and cost more computation.</dd></div><div><dt>Numerical stability</dt><dd>Whether small errors shrink or grow as steps accumulate. An unstable scheme produces nonsense however carefully it is coded.</dd></div><div><dt>Validation</dt><dd>Comparing a simulation with a case whose answer is known. Agreement there is the basis for trusting it elsewhere.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Simulate a quantity that decays at a rate equal to its own size, starting from 1, up to time 1. The exact answer is about 0.368. The simplest method multiplies by one minus the step each time. With a step of 0.5 it gives 0.5 x 0.5 = 0.25. With 0.1 it gives 0.9 multiplied ten times, about 0.349. With 0.01 it gives about 0.366. With a step of 2.5 the first multiplier is minus 1.5, and the result flips sign and grows. Halving the step roughly halves the error, and beyond a certain step the method fails completely.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Trusting a simulation because it runs and the output looks smooth. It is tempting because a plotted curve has the authority of a result. A wrong method also draws smooth curves. Check: repeat the run with half the step and see whether the answer moves.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Repeat the decay example with a step of 0.25 and compare the error with the step of 0.5.</li><li>Name a simple case with a known answer that could validate a simulation of a falling ball.</li><li>Explain why a random simulation should record its seed.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Simulations/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

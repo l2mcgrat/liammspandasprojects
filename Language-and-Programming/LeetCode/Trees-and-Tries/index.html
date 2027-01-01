@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:trees-and-tries">Read §6.5.2 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/LeetCode/index.html#guide">LeetCode guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Trees-and-Tries/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.5.2 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Binary search tree</dt><dd>A tree in which everything to the left of a node is smaller and everything to the right is larger. Searching follows one path down.</dd></div><div><dt>Depth and balance</dt><dd>Depth is the longest path from the top. A balanced tree keeps it near the logarithm of the number of items.</dd></div><div><dt>Traversal</dt><dd>An order for visiting every node. Visiting left, then the node, then right lists a search tree in sorted order.</dd></div><div><dt>Trie</dt><dd>A tree in which each step down adds one letter. Words with a common beginning share the start of their path.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Insert a million keys into a search tree in random order and a typical lookup takes under thirty comparisons; a perfectly balanced tree would need about twenty. Insert the same keys already sorted and each goes to the right of the one before. The tree is a single chain a million levels deep, and a lookup takes up to a million comparisons. The same code, the same data and the same structure give speeds that differ by a factor of tens of thousands according to the order of arrival. Self-balancing trees exist to take that accident out of the picture.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Assuming a tree is fast because trees are fast. It is tempting because the textbook figure is logarithmic. That figure belongs to balanced trees. Check: ask what the worst order of insertion would do to the shape.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Draw the search tree produced by inserting 5, 3, 8, 1, 4 in that order.</li><li>Draw a trie holding ‘car’, ‘cat’ and ‘dog’ and count its nodes.</li><li>List the nodes of your first tree in sorted order by traversing it.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Trees-and-Tries/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

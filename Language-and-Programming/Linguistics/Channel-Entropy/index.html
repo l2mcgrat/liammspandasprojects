@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:channel-entropy">Read §6.2.6 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Linguistics/index.html#guide">Linguistics guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Linguistics/Channel-Entropy/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.2.6 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Channel</dt><dd>Whatever carries a message from sender to receiver: a wire, the air, a recording. Every real channel adds noise.</dd></div><div><dt>Capacity</dt><dd>The highest rate at which information can be sent through a channel with errors made as rare as desired.</dd></div><div><dt>Redundancy</dt><dd>Predictable structure in a message. It lowers the information per symbol and is what makes errors detectable and correctable.</dd></div><div><dt>Error-correcting code</dt><dd>A deliberate, designed form of redundancy added before sending, so that the receiver can repair a limited number of errors.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Suppose a channel carries bits and flips one in ten at random. It is not true that nine tenths of the information gets through, because the receiver does not know which bits were flipped. The uncertainty added by a 10 percent flip rate is about 0.47 bits per bit sent, so the capacity is about 0.53. A little more than half survives. To send 1,000 bits reliably, about 1,900 must be transmitted. English is roughly half redundant, which is why a sentence with every tenth letter smudged can still be read, and a string of random digits treated the same way cannot.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Treating the error rate as the fraction of information lost. It is tempting because 10 percent wrong sounds like 90 percent right. Not knowing where the errors are costs far more than the errors themselves. Check: compute the capacity, not one minus the error rate.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Delete every fifth letter of a sentence and see whether a friend can read it.</li><li>Repeat each bit of a short message three times and work out how many flips per group can be corrected.</li><li>Explain why a phone number is harder to take down over a bad line than a sentence.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Linguistics/Channel-Entropy/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

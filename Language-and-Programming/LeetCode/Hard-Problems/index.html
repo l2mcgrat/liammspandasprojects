@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:hard-problems">Read §6.5.6 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/LeetCode/index.html#guide">LeetCode guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Hard-Problems/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.5.6 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Counterexample</dt><dd>A single input on which a proposed method gives the wrong answer. One is enough to reject it.</dd></div><div><dt>Invariant</dt><dd>A statement that remains true at every step of an algorithm. Finding it is usually what proves the method correct.</dd></div><div><dt>Reduction</dt><dd>Showing that a new problem is an old one in different clothes, so a known solution applies.</dd></div><div><dt>Reference solution</dt><dd>A slow, obviously correct method used to check a fast one on many small inputs.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>To make change with the fewest coins, take the largest coin that fits and repeat. With coins of 1, 5 and 10 it always works. Try coins of 1, 3 and 4 and an amount of 6. The greedy method takes 4, then 1, then 1: three coins. The best answer is 3 and 3: two coins. The shortcut was never proved; it had only never been seen to fail. The smallest failing input was found by trying every amount up to ten against a method that checks all combinations, which took less time than arguing about whether the shortcut was safe.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Trusting a method because it passed the examples given. It is tempting because the examples are the only evidence at hand. They were chosen to illustrate, not to break. Check: generate small inputs automatically and compare with a brute-force answer.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Find an amount for which greedy change fails with coins of 1, 5 and 8.</li><li>State an invariant for a loop that keeps a running maximum.</li><li>Write the slowest correct solution to a problem you found hard, and use it to test a faster one.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Hard-Problems/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

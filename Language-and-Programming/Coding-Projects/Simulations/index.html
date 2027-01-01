@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:coding-projects-simulations">Read §6.6.2 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Coding-Projects/index.html#guide">Coding Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Simulations/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.6.2 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Monte Carlo</dt><dd>Estimating a quantity by generating many random cases and averaging. It works where an exact formula is out of reach.</dd></div><div><dt>Seed</dt><dd>The starting value of a random number generator. Recording it makes a random run repeatable.</dd></div><div><dt>Standard error</dt><dd>The typical error of an estimate from a finite number of trials. It shrinks with the square root of the number of trials.</dd></div><div><dt>Known truth</dt><dd>A case whose answer was set in advance. Recovering it is the test that the method works.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Scatter random points in a square and count the share that fall inside the inscribed quarter circle; four times that share estimates pi. With 1,000 points the typical error is about 0.05. With 100,000 it is about 0.005. A hundred times the work bought one more correct digit. That square-root law governs every simulation of this kind. It also gives a test: build a virtual shooter who makes exactly 40 percent, run the analysis meant for real players, and see whether it reports 40. If it cannot recover a truth you planted, it cannot be trusted on one you do not know.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Reporting a simulated number with no indication of its error. It is tempting because the program prints many digits. Most of them are noise. Check: run it several times with different seeds and see which digits stay the same.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Estimate the number of trials needed to halve the error of a simulation.</li><li>Simulate 100 coin flips five times with different seeds and record the range of results.</li><li>Plant a known value in invented data and check that your analysis returns it.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Simulations/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

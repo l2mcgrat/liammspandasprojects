@@ -24,7 +24,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:data-structures-and-algorithms">Read §1.6.3 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Data-Structures-and-Algorithms/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.3 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Array and linked list</dt><dd>An array stores items side by side, so any position is reached at once. A linked list chains items, so inserting is cheap and finding a position is slow.</dd></div><div><dt>Hash table</dt><dd>A structure that computes where an item should be stored from the item itself, giving lookups that take about the same time however much is stored.</dd></div><div><dt>Growth rate</dt><dd>How the work an algorithm does increases as the input grows. It matters more than the speed of the machine once inputs are large.</dd></div><div><dt>Binary search</dt><dd>Finding an item in sorted data by repeatedly halving the range that could contain it.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>A sorted list holds one million names. Checking them one by one takes, on average, 500,000 comparisons. Binary search looks at the middle name, discards the half that cannot contain the target, and repeats. Because two multiplied by itself twenty times exceeds one million, at most twenty comparisons are needed. Make the list a thousand times longer, a billion names, and the count rises only to thirty. The one-by-one search would now need 500 million. The saving did not come from faster hardware. It came from the list being sorted and the method using that fact.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Optimizing the inner details of a slow method. It is tempting because small speed-ups are easy to measure. Making each step twice as fast does not rescue a method whose work grows with the square of the input. Check: count how the number of steps grows before tuning any of them.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Find how many comparisons binary search needs for 1,000 sorted items.</li><li>Explain why binary search fails on an unsorted list.</li><li>Choose between an array and a linked list for a playlist that is often reordered, and justify it.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Data-Structures-and-Algorithms/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

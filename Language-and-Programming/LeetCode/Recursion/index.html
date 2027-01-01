@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:recursion">Read §6.5.5 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/LeetCode/index.html#guide">LeetCode guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Recursion/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.5.5 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Base case</dt><dd>The smallest version of the problem, answered directly. Without it a recursive function never stops.</dd></div><div><dt>Recursive case</dt><dd>The rule that reduces a problem to one or more smaller versions of itself and combines their answers.</dd></div><div><dt>Call stack</dt><dd>The record of unfinished calls waiting for results. Each level of recursion adds to it, and it has a limit.</dd></div><div><dt>Trust</dt><dd>Assuming the function already works for smaller inputs while writing it for the current one. It is induction in practice.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>To move a tower of discs from one peg to another, move all but the largest to the spare peg, move the largest, then move the rest on top of it. That is the whole algorithm, and it calls itself twice on a tower one disc smaller. Three discs take 7 moves; ten take 1,023; in general two to the power of the number of discs, minus one. Sixty-four discs at one move a second would take about 585 billion years. Three lines of description produce a task longer than the age of the universe.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Tracing every call in your head. It is tempting because that is how loops are understood. The calls multiply faster than anyone can follow. Check: verify the base case, then verify one step assuming the smaller case works, and stop there.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Write, in words, a recursive rule for the sum of the digits of a number.</li><li>Count the moves needed for a tower of five discs.</li><li>Identify the base case in a recursive definition of a family tree.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Recursion/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

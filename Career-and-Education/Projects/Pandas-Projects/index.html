@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:pandas-projects">Read §3.4.2 in Mental Map ↗</a>
           <a href="../../../Career-and-Education/Projects/index.html#guide">Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-3">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Projects/Pandas-Projects/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 3.4.2 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Tidy data</dt><dd>A layout in which each variable is a column, each observation a row and each kind of thing a table. Most tools assume it.</dd></div><div><dt>Split-apply-combine</dt><dd>Dividing a table into groups, computing something for each, and assembling the results. Most summaries are an instance of it.</dd></div><div><dt>Join key</dt><dd>The column or columns on which two tables are matched. If a key value repeats on both sides, rows multiply.</dd></div><div><dt>Missing value</dt><dd>A cell with no data. Functions may skip it, propagate it or count it as zero, and each choice gives a different answer.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented training log has one row per athlete and a column for each of three weeks: four rows, three week columns. Asking for the average by week means naming each column by hand, and a fourth week means rewriting the code. Reshape it so each row is one athlete in one week: twelve rows with columns athlete, week and minutes. Now a single group-by on week gives the averages, a group-by on athlete gives totals, and a new week is just more rows. No number changed. The shape decided which questions were one line and which were a chore.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Trusting a merged table without counting its rows. It is tempting because the merge ran without an error. A repeated key silently duplicates rows and inflates every sum. Check: compare row counts and one grand total before and after each join.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Reshape a small wide table you have, by hand or in code, into one row per observation.</li><li>Write down what a mean does with a missing value in your tool and verify it with three numbers and a blank.</li><li>Count the rows before and after a join you use regularly.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Projects/Pandas-Projects/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

@@ -113,8 +113,29 @@
 .context-readout div { display:grid; gap:.8rem; grid-template-columns:6rem 1fr 1rem; align-items:center; }
 .context-readout meter { width:100%; }
 .leaf-feature .leaf-columns { margin:1rem 0; }
+/* Study page: four ideas, a second example, a pitfall and three exercises */
+.leaf-depth {
+  --pad:clamp(1.1rem,3.1vw,2.3rem); margin:1.4rem auto; padding:var(--pad);
+  background:linear-gradient(180deg,var(--sheet),#0d1924); border:1px solid var(--hair); border-top:2px solid var(--ink); border-radius:3px 3px 13px 13px;
+}
+.depth-ideas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin:1.2rem 0 .4rem; counter-reset:idea; }
+.depth-ideas div { position:relative; padding:1rem 1.1rem 1.05rem 3.2rem; border:1px solid color-mix(in srgb,var(--ink) 24%,#172536); border-radius:8px; background:var(--wash); counter-increment:idea; }
+.depth-ideas div::before {
+  content:counter(idea); position:absolute; left:.95rem; top:1rem; width:1.5rem; height:1.7rem; display:grid; place-items:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--ink); color:#0d1e28; font:700 .76rem Consolas,monospace;
+}
+.leaf-room .depth-ideas dt { margin-bottom:.3rem; color:#f6f3eb; font-size:1.02rem; font-weight:600; }
+.leaf-room .depth-ideas dd { font-size:.95rem; line-height:1.6; }
+.depth-columns { display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(1rem,3vw,2.2rem); align-items:start; margin-top:.5rem; }
+.leaf-room .leaf-depth h3 { margin:1.4rem 0 .6rem; font:600 .75rem/1.55 Consolas,"Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; color:var(--ink); }
+.depth-pitfall { padding:0 1.1rem 1.1rem; border-left:2px solid #ffb59a; border-radius:0 8px 8px 0; background:color-mix(in srgb,#ffb59a 6%,transparent); }
+.leaf-room .depth-pitfall h3 { color:#ffb59a; }
+.leaf-room .depth-practice { display:grid; gap:.6rem; list-style:none; counter-reset:task; }
+.leaf-room .depth-practice li { position:relative; padding:.8rem 1rem .8rem 3rem; border:1px solid var(--hair); border-radius:8px; line-height:1.55; counter-increment:task; }
+.depth-practice li::before { content:counter(task,upper-alpha); position:absolute; left:1.05rem; top:.8rem; font:700 .85rem Consolas,monospace; color:var(--ink); }
+.leaf-room .depth-note { margin-top:1.1rem; font-size:.84rem; color:#8fa7b3; }
 @media (max-width:930px) {
-  .leaf-spread,.series-spread,.map-topics { grid-template-columns:minmax(0,1fr); }
+  .leaf-spread,.series-spread,.map-topics,.depth-ideas,.depth-columns { grid-template-columns:minmax(0,1fr); }
   .map-room .map-dates { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .series-key th a { padding:.65rem .2rem; }
 }
@@ -135,5 +156,5 @@
   .leaf-room * { color:#111!important; background:none!important; }
   .leaf-room .leaf-journal,.leaf-room .map-filter,.leaf-room button,.skip-study { display:none!important; }
   .leaf-room .show-card[hidden] { display:block!important; }
-  .leaf-room .leaf-model,.leaf-room .leaf-question { break-inside:avoid; }
+  .leaf-room .leaf-model,.leaf-room .leaf-question,.leaf-room .depth-ideas div,.leaf-room .depth-practice li { break-inside:avoid; }
 }

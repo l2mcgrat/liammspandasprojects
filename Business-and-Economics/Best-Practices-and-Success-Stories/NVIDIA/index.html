@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:nvidia">Read §2.6.5 in Mental Map ↗</a>
           <a href="../../../Business-and-Economics/Best-Practices-and-Success-Stories/index.html#guide">Best Practices &amp; Success Stories guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-2">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Business-and-Economics/Best-Practices-and-Success-Stories/NVIDIA/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 2.6.5 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Parallel processing</dt><dd>Splitting a calculation into many parts done at once. Graphics and machine learning suit it because they repeat one operation over large arrays.</dd></div><div><dt>Amdahl’s law</dt><dd>The speed-up from accelerating part of a task is limited by the part that is not accelerated.</dd></div><div><dt>Software ecosystem</dt><dd>The libraries, tools and trained developers around a chip. They can hold customers more firmly than the hardware does.</dd></div><div><dt>Fabless model</dt><dd>Designing chips and contracting their manufacture to a specialist foundry. It concentrates investment on design.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented program spends 90 percent of its time in a calculation that a graphics processor can run 10 times faster. The remaining 10 percent is unchanged. The new running time is 0.10 + 0.90 / 10 = 0.19 of the old, a speed-up of about 5.3, not 10. Make the accelerated part 100 times faster and the result is about 9.2. Make it infinitely fast and the limit is 10. Past a point, all further gain has to come from the 10 percent nobody was looking at: loading data, moving it between memories, and the code that was never rewritten.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Quoting the speed-up of the accelerated kernel as the speed-up of the job. It is tempting because that is the number the benchmark reports. The whole task includes everything the accelerator does not touch. Check: time the job from start to finish, before and after.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Compute the overall speed-up when 75 percent of a task is made 20 times faster.</li><li>Find the most a task can be sped up if 5 percent of it cannot be parallelized.</li><li>Explain why a company might choose a slower chip that runs its existing software.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Business-and-Economics/Best-Practices-and-Success-Stories/NVIDIA/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

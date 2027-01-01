@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:computer-architecture">Read §1.6.4 in Mental Map ↗</a>
           <a href="../../../Science-and-Engineering/Computer-Science/index.html#guide">Computer Science guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-1">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Computer-Architecture/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 1.6.4 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Memory hierarchy</dt><dd>Layers of storage from small and fast to large and slow: processor caches, main memory, then disk. Programs run fast when what they need is in the upper layers.</dd></div><div><dt>Locality</dt><dd>Programs tend to reuse data they used recently and data stored nearby. Caches exploit this by keeping neighbours together.</dd></div><div><dt>Pipeline</dt><dd>Splitting the execution of an instruction into stages so that several instructions are in progress at once, like an assembly line.</dd></div><div><dt>Branch prediction</dt><dd>Guessing which way a decision will go so work can continue before it is known. A wrong guess discards that work.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Typical access times are about 1 nanosecond for the nearest cache, 100 nanoseconds for main memory and 100,000 nanoseconds for a fast solid-state disk. Stretch the scale so that a cache access takes one second. Then main memory takes about a minute and forty seconds, and the disk takes about 28 hours. A loop that walks through an array in storage order finds almost everything in cache. The same loop jumping about in memory pays the longer delay again and again. The two loops contain the same instructions and can differ in speed many times over.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Counting instructions to predict speed. It is tempting because instructions are what the code shows. On modern processors the cost of a step depends mostly on where its data is. Check: measure with realistic data sizes, and change the order of access before changing the arithmetic.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Convert 10 milliseconds, a slow network reply, to the stretched scale used in the example.</li><li>Explain why summing a large table row by row can be faster than column by column.</li><li>Describe what is wasted when a processor guesses a branch wrongly.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Science-and-Engineering/Computer-Science/Computer-Architecture/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

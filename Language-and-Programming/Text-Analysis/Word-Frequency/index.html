@@ -24,7 +24,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:word-frequency">Read §6.4.2 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Text-Analysis/index.html#guide">Text Analysis guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Text-Analysis/Word-Frequency/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.4.2 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Token and type</dt><dd>A token is each occurrence of a word. A type is a distinct word. ‘The cat saw the dog’ has five tokens and four types.</dd></div><div><dt>Stop word</dt><dd>A very common word, such as ‘the’ or ‘and’, that is often removed because it says little about the subject.</dd></div><div><dt>Normalization</dt><dd>Expressing counts per thousand words so texts of different lengths can be compared. A long text has more of every word.</dd></div><div><dt>Distinctiveness</dt><dd>How much more common a word is in one text than in the collection as a whole. It finds what a text is about.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>In an invented song of 500 words, ‘the’ appears 30 times and ‘river’ 10 times. By raw count ‘the’ wins. Now compare with a collection of 100 songs. ‘The’ appears in all of them, so it distinguishes none; a standard weighting gives it zero. ‘River’ appears in only two, and the weighting multiplies its frequency of 0.02 by the logarithm of 100 / 2, about 3.9, to give 0.078. The word that says what this song is about has risen to the top. Frequency finds what is repeated. Distinctiveness finds what is repeated here and not elsewhere.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Comparing raw counts between texts of different lengths. It is tempting because the counts are what the tool prints. A long text has more of everything. Check: divide by the total number of words before comparing.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Count tokens and types in one verse and compute their ratio.</li><li>Find the most frequent word in a text after removing the twenty commonest English words.</li><li>Compute the weighting for a word used 6 times in 300 words that appears in 5 of 100 texts.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Text-Analysis/Word-Frequency/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

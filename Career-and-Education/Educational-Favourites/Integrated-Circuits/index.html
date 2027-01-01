@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:integrated-circuits">Read §3.2.5 in Mental Map ↗</a>
           <a href="../../../Career-and-Education/Educational-Favourites/index.html#guide">Educational Favourites guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-3">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Educational-Favourites/Integrated-Circuits/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 3.2.5 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Transistor as a switch</dt><dd>A voltage on one terminal controls whether current can flow between the other two. Digital logic is built from millions of such switches.</dd></div><div><dt>Delay</dt><dd>A wire and the gates it drives must be charged before the voltage changes. The time needed is set by resistance times capacitance.</dd></div><div><dt>Dynamic power</dt><dd>Energy is spent each time a node is charged and discharged: capacitance times voltage squared for each switch, multiplied by how often it happens.</dd></div><div><dt>Scaling</dt><dd>Making transistors smaller lowers capacitance and allows lower voltage, so chips became faster and more efficient together for decades.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>Suppose the nodes switching in an invented chip add up to 1 nanofarad, the supply is 1 volt and they switch a billion times a second. Dynamic power is capacitance times voltage squared times frequency: 1 watt. Lower the supply to 0.8 volts and the power is 0.64 watts, a saving of 36 percent from a 20 percent change, because voltage enters squared. The gates also become slower at lower voltage, so the clock may have to drop. The art is in finding the voltage at which the work still finishes on time.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Treating a digital signal as an instant step between 0 and 1. It is tempting because that is how logic diagrams are drawn. Every edge takes time to rise, and a signal read too early gives the wrong value. Check: compare the delay of the slowest path with the clock period.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Find the dynamic power for 2 nanofarads at 0.9 volts and 500 million switches a second.</li><li>Explain why a longer wire makes a signal arrive later.</li><li>Say what happens to power when both the voltage and the frequency are cut by a tenth.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Career-and-Education/Educational-Favourites/Integrated-Circuits/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

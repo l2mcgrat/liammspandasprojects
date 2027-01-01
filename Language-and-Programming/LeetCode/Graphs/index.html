@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:graphs">Read §6.5.3 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/LeetCode/index.html#guide">LeetCode guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Graphs/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.5.3 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Vertex and edge</dt><dd>A graph is a set of points and the connections between them. Roads, friendships and web links are all graphs.</dd></div><div><dt>Breadth-first search</dt><dd>Exploring outward from a start in rings: all neighbours, then their neighbours. It finds the fewest-steps route.</dd></div><div><dt>Depth-first search</dt><dd>Following one path as far as it goes before backing up. It suits questions about reachability and cycles.</dd></div><div><dt>Weighted shortest path</dt><dd>When edges have different costs, the route with the fewest steps may not be the cheapest. A different method is needed.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented graph has edges A to B, A to C, B to D, C to D, D to E and E to F. Starting a breadth-first search at A, the first ring is B and C. The second ring is D, reached from B; it is reached again from C and ignored, because it has been seen. The third ring is E and the fourth F. So F is four steps from A, and no shorter route exists. The search touched each vertex once and each edge at most twice. Remembering what has been visited is the entire difference between a search that finishes and one that circles.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Forgetting to mark visited vertices. It is tempting because the search seems to move forward by itself. In any graph with a cycle it will revisit the same places indefinitely. Check: every search needs a record of where it has been.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Find the ring of each vertex when the example search starts from D.</li><li>Add an edge from A to E and give the new distance from A to F.</li><li>Name a problem from your week that is a shortest-path question in disguise.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Graphs/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

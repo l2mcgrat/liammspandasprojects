@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:dynamic-programming">Read §6.5.4 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/LeetCode/index.html#guide">LeetCode guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Dynamic-Programming/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.5.4 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Overlapping subproblems</dt><dd>A problem whose solution asks the same smaller questions many times. Solving each once is the whole idea.</dd></div><div><dt>State</dt><dd>The information needed to describe a subproblem completely. Choosing it well is most of the work.</dd></div><div><dt>Memoization</dt><dd>Storing the answer to each subproblem the first time it is computed and looking it up afterwards.</dd></div><div><dt>Tabulation</dt><dd>Filling a table of answers from the smallest subproblem upward, so nothing is ever recomputed.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>How many ways are there to climb ten steps taking one or two at a time? The last move was a single step from step nine or a double from step eight, so the answer for ten is the answer for nine plus the answer for eight. Computed naively, that makes 177 calls, most of them repeats. Filled in as a table it is ten additions: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. For fifty steps the naive method makes tens of billions of calls and the table needs fifty additions. Nothing clever was added; repeated work was removed.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Trying to see the whole solution at once. It is tempting because the examples in books look like insight. The method is mechanical: define the state, write how it depends on smaller states, fill the table. Check: state in one sentence what each table entry means.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Count the ways to climb six steps taking one, two or three at a time.</li><li>Define the state for finding the cheapest path across a grid.</li><li>Take a recursive function you have written and add a stored table of results.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/LeetCode/Dynamic-Programming/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>

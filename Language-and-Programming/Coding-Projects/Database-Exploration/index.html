@@ -31,7 +31,16 @@
         <div class="leaf-links"><a href="../../../Mental-Map/index.html#sec:database-exploration">Read §6.6.1 in Mental Map ↗</a>
           <a href="../../../Language-and-Programming/Coding-Projects/index.html#guide">Coding Projects guide ↑</a>
           <a href="../../../Bridges/Ontology/index.html#realm-6">From experience to meaning ↗</a></div>
-      </section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Database-Exploration/index.html" hidden>
+      </section><section class="leaf-depth" id="deeper" aria-labelledby="deeper-title">
+        <div class="leaf-bar"><span class="leaf-label">Study page · 6.6.1 / four ideas, a second case, three exercises</span>
+        <a href="#study">Back to the first question ↑</a></div>
+        <h2 id="deeper-title">One layer deeper</h2>
+        <dl class="depth-ideas"><div><dt>Schema</dt><dd>The definition of a database’s tables, columns and types. It is the first thing to read and the last thing most people do.</dd></div><div><dt>Key</dt><dd>A column that identifies a row, and the matching column in another table that refers to it. Joins follow keys.</dd></div><div><dt>Join type</dt><dd>An inner join keeps only rows with a match on both sides. An outer join keeps the unmatched ones, with blanks.</dd></div><div><dt>Missing value</dt><dd>A blank meaning unknown. It is not zero, it is skipped by averages, and two blanks are not counted as equal.</dd></div></dl>
+        <div class="depth-columns"><div><h3>A second example</h3><p>An invented table has 100 rows with a score column, 5 of which are blank. Counting rows gives 100. Counting scores gives 95. The scores present add up to 950, so the database reports an average of 10, dividing by 95. A spreadsheet export that turned blanks into zeros reports 9.5, dividing by 100. Both tools did what they were built to do. The figures differ because one treats a blank as unknown and the other as nothing. Before any chart is drawn, someone has to decide which of those the blank means.</p></div>
+        <div class="depth-pitfall"><h3>Where it goes wrong</h3><p>Assuming that a query which returns rows returned all the rows. It is tempting because the result looks complete. Inner joins and filters on columns with blanks drop rows silently. Check: compare the row count before and after every join and filter.</p></div></div>
+        <h3>Practice</h3><ol class="depth-practice"><li>Count the rows and the non-blank values in one column of a table you use.</li><li>Rewrite an inner join as an outer join and list the rows that appear.</li><li>Find out how your tool averages a column containing blanks.</li></ol>
+        <p class="depth-note">Drafted with AI assistance on 31 December 2026 as a starting page. Amounts called invented are
+        illustrations. Check it against a textbook or your own records, then replace it with your notes.</p></section><details class="leaf-journal" id="my-note" data-notebook="Language-and-Programming/Coding-Projects/Database-Exploration/index.html" hidden>
         <summary>Write a dated note · this browser only</summary>
         <p>Saved only in this browser on this site. Not published, synced or encrypted.
         Other people using this profile could read it. Leave sensitive details out. Export before clearing site data.</p>
