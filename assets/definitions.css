@@ -93,6 +93,49 @@ main ~ .defs { position:relative; width:min(1320px,calc(100% - 36px)); }
 /* Key ideas, in "One layer deeper" */
 .leaf-room .defs-list.depth-ideas { grid-template-columns:repeat(4,minmax(0,1fr)); margin:1.2rem 0 1.4rem; }
 
+/* The second layer: a chapter on every study page. Its example is a framed box in the second colour, and its uses link back to the ideas. */
+.chapter { border-top:4px double var(--mark); }
+#chapter .defs-lead { max-width:74ch; margin-bottom:1.4rem; color:#edf2f5; font:400 clamp(1.1rem,1.6vw,1.28rem)/1.55 var(--serif); }
+#chapter .defs-note { max-width:none; margin-top:1.3rem; color:#8fa7b3; font-size:.84rem; line-height:1.55; }
+.defs .uses-title { margin:2rem 0 1rem; color:#f6f3eb; font-size:1.45rem; font-weight:560; line-height:1.2; letter-spacing:-.025em; }
+.example {
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); margin:1.5rem 0 0; border:1px solid color-mix(in srgb,var(--second) 34%,#22384a);
+  border-left:4px solid var(--second); border-radius:3px 9px 9px 3px; background:#16232d; scroll-margin-top:1.2rem;
+}
+.example-words { padding:clamp(1.1rem,2.5vw,1.9rem); }
+.example .defs-no { color:var(--second); }
+.defs .example h3 { margin:.15rem 0 .7rem; color:#fff; font:400 clamp(1.4rem,2.2vw,1.8rem)/1.2 var(--serif); letter-spacing:-.01em; }
+.defs .example :is(p,li) { color:#dbe5ea; font:400 1.04rem/1.62 var(--serif); font-variant-numeric:lining-nums; }
+.defs .example ol { display:grid; gap:.8rem; margin:1.1rem 0 0; padding:0; list-style:none; counter-reset:step; }
+.example li { position:relative; padding-left:2.3rem!important; counter-increment:step; }
+.example li::before {
+  content:counter(step); position:absolute; left:0; top:.14rem; display:grid; place-items:center; width:1.5rem; height:1.5rem; border:1px solid var(--second);
+  border-radius:50%; color:var(--second); font:600 .78rem/1 Consolas,"Courier New",monospace;
+}
+.example .defs-tex { padding:.75rem 0 .3rem; color:#fff; font-size:1.1rem; line-height:1; }
+.defs .example .example-answer { margin-top:1.2rem; padding-top:.95rem; border-top:1px solid color-mix(in srgb,var(--second) 34%,#22384a); color:#fff; }
+.example-answer::before { content:"Answer"; display:block; margin-bottom:.15rem; color:var(--second); font:600 .7rem/1.6 Consolas,"Courier New",monospace; letter-spacing:.07em; text-transform:uppercase; }
+.example-side {
+  display:flex; flex-direction:column; justify-content:center; padding:1.1rem; border-left:1px solid color-mix(in srgb,var(--second) 17%,#22384a); border-radius:0 8px 8px 0;
+  background:linear-gradient(#ffffff08 1px,transparent 1px) 0 -1px/100% 1.25rem,linear-gradient(90deg,#ffffff08 1px,transparent 1px) -1px 0/1.25rem 100%,var(--plate);
+}
+.example-side .defs-tex { text-align:center; }
+.example .fig { stroke-width:1.1; } .example .fig .k { stroke-width:2.1; }
+.defs-uses { grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr)); }
+.defs-list .defs-from { margin-top:auto!important; padding-top:.7rem!important; font:500 .86rem/1.5 system-ui,"Segoe UI",sans-serif; }
+.defs-from span { color:#8fa7b3; }
+.defs-from a { display:inline-block; padding:.2rem 0; }
+
+/* One line per chapter, on Home and on the field and topic pages. */
+.defs-deep { margin:1rem 0 1.6rem; padding:1rem 1.15rem 1.15rem; border:1px solid color-mix(in srgb,var(--mark) 17%,#22384a); border-left:3px solid var(--mark); border-radius:3px 7px 7px 3px; background:#132330; }
+:is(.defs,.defs-hub) .defs-deep > p { margin:0 0 .8rem!important; color:#f6f3eb; font-size:1rem; font-weight:600; line-height:1.4; }
+.defs-deep > p small { margin-left:.8rem; color:#a9bcc8; font-size:.86rem; font-weight:400; }
+.defs-deep ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:1rem 1.5rem; list-style:none; }
+.defs-deep li { display:flex; flex-direction:column; align-items:flex-start; }
+.defs-deep li > a:first-child { padding:.1rem 0; font:400 1.16rem/1.3 var(--serif); }
+.defs-deep .deep-question { padding:.15rem 0; color:#d3dee5; font-size:.93rem; line-height:1.45; }
+.defs-deep li small { color:#98aebb; font-size:.82rem; line-height:1.5; }
+
 /* The Dipole Atlas has its own look: dark for the explorer, white paper for its theory. */
 main ~ .defs-atlas { --mark:#5eead4; --hair:#24364d; width:min(1368px,calc(100% - 72px)); background:#101b2c; }
 main ~ .defs-paper {
@@ -156,6 +199,10 @@ main ~ .defs-paper {
 
 @media (max-width:1180px) { .leaf-room .defs-list.depth-ideas { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:1020px) { .defs-leaves,.defs-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) {
+  .example { display:flex; flex-direction:column; }
+  .example-side { order:-1; border-left:0; border-bottom:1px solid color-mix(in srgb,var(--second) 17%,#22384a); border-radius:0 8px 0 0; }
+}
 @media (max-width:760px) {
   .defs-list > .defs-first { display:flex; padding-bottom:.4rem; }
   .defs-list > .defs-first > .defs-fig { order:-1; display:block; padding:.7rem .8rem!important; border-left:0; border-bottom:1px solid color-mix(in srgb,var(--mark) 17%,#22384a); border-radius:6px 6px 0 0; }
@@ -191,5 +238,6 @@ main ~ .defs-paper {
   .defs,.leaf-depth { --plate:#fff; --line:#111; --mark:#1b6a5c; --second:#8a5a00; --bad:#b3362c; --soft:#666; }
   .defs :not(.fig,.fig *,.tex,.tex *),.defs { color:#111!important; background:none!important; }
   .defs-bar a,.defs-tabs,.defs-jump,:is(.resume-page,.document-page) .defs { display:none!important; }
-  .defs-list > div,.defs-leaf { break-inside:avoid; }
+  .defs-list > div,.defs-leaf,.example-side,.example li { break-inside:avoid; }
+  .example-side { background:none!important; }
 }

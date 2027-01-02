@@ -1,5 +1,61 @@
 (() => {
   "use strict";
+  // Searching needs no page, so the tests run this part by itself.
+  const plain = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").replace(/[‐‑‒–—−]/g, "-").toLowerCase();
+  // "p–n junction" is also typed "pn junction" and "p n junction".
+  const spellings = (text) => [...new Set([text, text.replace(/-/g, ""), text.replace(/-/g, " ")])];
+  const tidy = (typed) => plain(typed).trim().replace(/\s+/g, " ");
+  const listed = ({ pages, kinds, terms }) => {
+    const chapters = {};
+    for (const [term, , page, , kind] of terms) if (kinds[kind] === "Chapter") chapters[page] = ` ${spellings(plain(term)).join(" ")}`;
+    return terms.map(([term, text, page, anchor, kind = 0, more = ""], place) => {
+      const [title, address, set] = pages[page];
+      // A study page is named by its own title, and everything else by what it is and where it lives.
+      const label = kinds[kind] ? kinds[kind] + (title === term ? "" : ` · ${title}`) : title;
+      const names = spellings(plain(term));
+      return { term, text, place, set, label, href: `${address}#${anchor}`, names,
+        all: ` ${names.join(" ")} ${plain(`${text} ${more}`)}`,
+        // Everything is also found by the name of its page, and by the name of the chapter if that is where it is.
+        page: ` ${plain(title)}`, chapter: (kind && chapters[page]) || "", basic: !kind, deeper: kind === kinds.length - 1 };
+    });
+  };
+  // "paramagnetic" also finds Paramagnetism, and "diodes" finds a diode. "chess" stays whole.
+  const stem = (part) => (part.endsWith("ss") ? part : part.replace(/(?:ically|ical|ics|ism|ist|ic|ities|ity|ing|ed|es|s)$/, (end, at) => (at > 3 ? "" : end)));
+  const HOME = 8; // Results from here on match by the name of their chapter or page, and keep its order.
+  const search = (words, typed) => {
+    const query = tidy(typed);
+    const queries = spellings(query);
+    const parts = query.split(" ");
+    const stems = parts.map(stem);
+    const rank = (word) => {
+      const fits = (test) => queries.some((text) => word.names.some((name) => test(name, text)));
+      const named = (list) => list.every((part) => word.names.some((name) => ` ${name}`.includes(` ${part}`)));
+      if (fits((name, text) => name === text)) return 0;
+      if (fits((name, text) => name.startsWith(text))) return 1;
+      if (fits((name, text) => ` ${name}`.includes(` ${text}`))) return 2;
+      if (fits((name, text) => name.includes(text))) return 3;
+      if (named(parts)) return 4;
+      if (named(stems)) return 5;
+      if (parts.every((part) => word.all.includes(` ${part}`))) return 6;
+      if (stems.every((part) => part.length > 2 && word.all.includes(part.length < 5 ? ` ${part}` : part))) return 7;
+      // Examples and uses come before definitions, and "semiconductor led" finds the LED on that page.
+      const inside = (name) => parts.every((part) => name.includes(` ${part}`) || word.all.includes(` ${part}`));
+      if (word.chapter && inside(word.chapter)) return HOME + (word.deeper ? 1 : 0);
+      return inside(word.page) ? HOME + (word.deeper ? 4 : word.basic ? 3 : 2) : -1;
+    };
+    const pick = (score) => words.map((word) => [score(word), word]).filter(([found]) => found >= 0)
+      .sort((a, b) => a[0] - b[0] || (a[0] < HOME ? a[1].term.length - b[1].term.length : 0) || a[1].place - b[1].place).map(([, word]) => word);
+    const found = pick(rank);
+    if (found.length || parts.length < 2) return [found, true];
+    // Nothing has every word, so the results with the most of them come first. A word in the name counts for more.
+    return [pick((word) => {
+      const worth = (part) => (word.names.includes(part) ? 3 : part.length < 4 ? 0 : word.names.some((name) => ` ${name}`.includes(` ${part}`)) ? 2 : word.all.includes(` ${part}`) ? 1 : 0);
+      const hits = stems.reduce((sum, part) => sum + worth(part), 0);
+      return hits ? 3 * stems.length - hits : -1;
+    }), false];
+  };
+  if (typeof document === "undefined") { module.exports = { listed, search }; return; }
+
   // Progressive only: without this file every field and topic is open and every word is a link.
   const choices = (links, panels, bar) => {
     let current = "";
@@ -40,7 +96,7 @@
   const results = hub.querySelector(".defs-results");
   const fields = hub.querySelector(".defs-fields");
   const LIMIT = 24;
-  const DRAWN = 9; // Results that get a figure. Each set of figures is one topic's file.
+  const DRAWN = 9; // Results that get a figure, with any others from the same files. Each set of figures is one topic's file.
   const field = choices([...hub.querySelectorAll(".defs-fields a")], panels, fields);
   const open = (id) => {
     if (openTopic(id)) field.show(document.getElementById(id).closest(".defs-panel").id);
@@ -49,7 +105,6 @@
   open(location.hash.slice(1));
   addEventListener("hashchange", () => { clear(); open(location.hash.slice(1)); });
 
-  const plain = (text) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").toLowerCase();
   const curly = (text) => text.replace(/(\w)'(\w)/g, "$1’$2").replace(/'([^']+)'/g, "‘$1’").replace(/"([^"]+)"/g, "“$1”").replace(/'/g, "’");
   let words = null;
   let loading = null;
@@ -60,10 +115,7 @@
       script.onload = resolve;
       script.onerror = () => { loading = null; script.remove(); reject(new Error("The word list did not load.")); };
       document.head.append(script);
-    }).then(() => {
-      const { pages, terms } = window.ATLAS_GLOSSARY;
-      words = terms.map(([term, text, page, anchor], place) => ({ term, text, place, set: pages[page][2], title: pages[page][0], href: `${pages[page][1]}#${anchor}`, name: plain(term), body: plain(text) }));
-    });
+    }).then(() => { words = listed(window.ATLAS_GLOSSARY); });
     return loading;
   };
   const sets = new Map();
@@ -96,13 +148,6 @@
     }
   });
 
-  const rankOf = (word, query, parts) => {
-    if (word.name === query) return 0;
-    if (word.name.startsWith(query)) return 1;
-    if (` ${word.name}`.includes(` ${query}`)) return 2;
-    if (word.name.includes(query)) return 3;
-    return parts.every((part) => ` ${word.name} ${word.body}`.includes(` ${part}`)) ? 4 : -1;
-  };
   const row = (word) => {
     const item = document.createElement("div");
     const name = document.createElement("dt");
@@ -112,7 +157,7 @@
     link.href = word.href;
     link.textContent = curly(word.term);
     home.className = "defs-no";
-    home.textContent = word.title;
+    home.textContent = word.label;
     name.append(home, " ", link);
     text.textContent = curly(word.text);
     item.append(name, text);
@@ -123,8 +168,7 @@
     update();
   };
   const update = () => {
-    const query = plain(box.value).trim().replace(/\s+/g, " ");
-    const searching = query.length > 1;
+    const searching = tidy(box.value).length > 1;
     fields.hidden = searching;
     panels.forEach((panel) => { panel.hidden = searching || panel.id !== field.current(); });
     results.hidden = !searching;
@@ -134,16 +178,16 @@
       load().then(update, (error) => { status.textContent = error.message; });
       return;
     }
-    const parts = query.split(" ");
-    const found = words.map((word, index) => [rankOf(word, query, parts), index, word]).filter(([rank]) => rank >= 0)
-      .sort((a, b) => a[0] - b[0] || a[2].name.length - b[2].name.length || a[1] - b[1]);
-    results.replaceChildren(...found.slice(0, LIMIT).map(([, , word], index) => {
+    const [found, whole] = search(words, box.value);
+    const shown = found.slice(0, LIMIT);
+    const files = new Set(shown.slice(0, DRAWN).map((word) => word.set));
+    results.replaceChildren(...shown.map((word) => {
       const item = row(word);
-      if (index < DRAWN) draw(item, word);
+      if (files.has(word.set)) draw(item, word);
       return item;
     }));
-    status.textContent = !found.length ? "No definition uses that. Try a shorter word."
-      : found.length > LIMIT ? `The closest ${LIMIT} of ${found.length}` : `${found.length} found`;
+    const count = found.length > LIMIT ? `The closest ${LIMIT} of ${found.length.toLocaleString("en-CA")}` : `${found.length} found`;
+    status.textContent = !found.length ? "Nothing uses that. Try a shorter word." : whole ? count : `Nothing uses all of those words. ${count}`;
   };
   form.hidden = false;
   box.addEventListener("focus", () => load().catch(() => {}), { once: true });
