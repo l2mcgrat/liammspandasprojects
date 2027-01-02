@@ -1742,6 +1742,7 @@
       .replace(/\\(?:maketitle|tableofcontents|newpage|clearpage)/g, "")
       .replace(/\\begin\{document\}|\\end\{document\}/g, "")
       .replace(/\\text\{--\}/g, "–")
+      .replace(/(\\text\{[^{}]*)\\_/g, "$1_")
       .replace(/\s+-\s+(?=(?:\\\(|\\textbf|\*\*|\$))/g, "\n- ");
 
     const formatInline = (str) => {
@@ -1753,9 +1754,11 @@
       s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, eq) => `<div class="tex-display-math">\\[${eq}\\]</div>`);
       s = s.replace(/\\begin\{(equation\*?|align\*?)\}([\s\S]+?)\\end\{\1\}/g, (_, env, eq) => `<div class="tex-display-math">\\[\\begin{${env}}${eq}\\end{${env}}\\]</div>`);
       s = s.replace(/\\\(([^\n]+?)\\\)/g, (_, eq) => `<span class="math inline">\\(${eq}\\)</span>`);
-      s = s.replace(/\$([^\n$]+?)\$/g, (full, eq) => {
-        if (/^\d[\d,.]*(\s|$)/.test(eq) && !/[\\^_{}]/.test(eq)) return full;
-        return `<span class="math inline">\\(${eq}\\)</span>`;
+      s = s.replace(/\\\$|\$((?:\\.|[^\\\n$])+)\$/g, (full, eq) => {
+        if (/^\d+(,\d{3})*(\.\d+)?$/.test(eq)) eq = eq.replace(/,/g, '{,}'); // a number on its own
+        else if (!eq || /^\d.*[\s(\u2013-]$/.test(eq) || (/^\d[\d,.]*(\s|$)/.test(eq) && !/[\\^_{}]/.test(eq))) return full; // prices, or an escaped dollar sign
+        // MathJax stops at a bare euro sign.
+        return `<span class="math inline">\\(${eq.replace(/\\text\{[^{}]*\}|€/g, (t) => (t === "€" ? "\\text{€}" : t))}\\)</span>`;
       });
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
