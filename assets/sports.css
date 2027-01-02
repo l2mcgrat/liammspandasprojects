@@ -69,6 +69,7 @@
 .sports-page input[type="search"]::placeholder { color:#aaa99c; }
 .sports-page .sports-table-wrap { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid #a7814f40; border-radius:4px; scrollbar-color:#9f8c6a #151b1b; }
 .sports-page table { width:100%; border-collapse:collapse; font-size:13px; }
+.sports-page .sports-table-wrap table { overflow-wrap:break-word; } /* "anywhere" let phone columns shrink to one letter. */
 .sports-page th,.sports-page td { text-align:left; padding:14px 18px; border-bottom:1px solid #a7814f2b; color:#e2dacd; }
 .sports-page th { font-weight:600; }
 .sports-page thead { background:#1c2826; }
@@ -104,6 +105,7 @@
 .sports-page summary { color:#e6d5bb; font-size:14px; padding:12px 0; min-height:44px; }
 .sports-page .sports-chart-wrap { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:#9f8c6a #151b1b; }
 .sports-page .sports-chart { width:100%; min-width:720px; height:auto; display:block; overflow:hidden; background:linear-gradient(135deg,#23292090,#101b1bc9); border-radius:4px; }
+.sports-page figure.sports-chart { min-width:0; max-width:100%; overflow-x:auto; } /* The chart inside scrolls, not the page. */
 .sports-page .sports-chart text { font:12px "Segoe UI",sans-serif; fill:#c4c5b6; }
 .sports-page .chart-grid { stroke:#93ab9b30; stroke-width:1; }
 .sports-page .timing-point { fill:currentColor; stroke:#151b1b; stroke-width:2; }

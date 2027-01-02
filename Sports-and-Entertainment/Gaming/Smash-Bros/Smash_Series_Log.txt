@@ -407,3 +407,166 @@ Joker vs. Donkey Kong - (-3, 106)
 Joker vs. Peach - (-2, 103)
 Joker vs. Robin - (1, 121)
 Joker vs. Robin - (-3, 70)
+
+
+12/25/2026 - Owen
+
+
+Series 1
+
+
+Sephiroth vs. Joker - (-1, 50)
+Toon Link vs. Joker - (-1, 133)
+Villager vs. Joker - (1, 66)
+Villager vs. Little Mac - (-1, 0)
+Min Min vs. Little Mac - (2, 86)
+Min Min vs. Hero - (-2, 72)
+Sonic vs. Hero - (-4, 169)
+Roy vs. Hero - (-1, 27)
+Bowser vs. Hero - (1, 0)
+Bowser vs. Ridley - (-1, 0)
+
+
+Series 2
+
+
+ROB vs. Pyra & Mythra - (-1, 80)
+Duck Hunt vs. Pyra & Mythra - (-1, 122)
+Isabelle vs. Pyra & Mythra - (-2, 3)
+Robin vs. Pyra & Mythra - (-1, 38)
+Incineroar vs. Pyra & Mythra - (2, 119)
+Incineroar vs. Ridley - (-3, 119)
+Yoshi vs. Ridley - (3, 77)
+Yoshi vs. Little Mac - (2, 97)
+Yoshi vs. Hero - (-2, 89)
+Zelda vs. Hero - (3, 28)
+Zelda vs. Banjo & Kazooie - (-1, 15)
+
+
+12/26/2026 - Owen
+
+
+Series 1
+
+
+Kirby vs. Pyra & Mythra - (1, 0)
+Kirby vs. Hero - (2, 116)
+Kirby vs. Ridley - (-1, 2)
+Link vs. Ridley - (2, 81)
+Link vs. Joker - (2, 115)
+Link vs. Pikachu - (2, 63)
+Link vs. Banjo & Kazooie - (-1, 94)
+Dr Mario vs. Banjo & Kazooie - (1, 144)
+Dr Mario vs. Little Mac - (-1, 77)
+Piranha Plant vs. Little Mac - (1, 12)
+
+
+Series 2 (Samezies)
+
+
+Pichu vs. Pichu - (3, 104)
+Sora vs. Sora - (1, 82)
+Banjo & Kazooie vs. Banjo & Kazooie - (-1, 112)
+Hero vs. Hero - (2, 0)
+Sephiroth vs. Sephiroth - (-1, 0)
+Pyra & Mythra vs. Pyra & Mythra - (1, 31)
+Cloud vs. Cloud - (2, 27)
+Ike vs. Ike - (-1, 22)
+Mario vs. Mario - (2, 110)
+Ganondorf vs. Ganondorf - (3, 83)
+Ridley vs. Ridley - (3, 105)
+Wolf vs. Wolf - (2, 30)
+Incineroar vs. Incineroar - (1, 15)
+
+
+Series 3
+
+
+Isabelle vs. Banjo & Kazooie - (2, 81)
+Isabelle vs. Hero - (1, 64)
+Isabelle vs. Hero - (2, 158)
+Isabelle vs. Joker - (3, 102)
+Isabelle vs. Pyra & Mythra - (-1, 56)
+Bowser vs. Pyra & Mythra - (-1, 144)
+Donkey Kong vs. Pyra & Mythra - (1, 98)
+Donkey Kong vs. Ridley - (-1, 0)
+Ridley vs. Ridley - (1, 93)
+Ridley vs. Hero - (-2, 97)
+Zelda vs. Hero - (2, 98)
+Zelda vs. Hero - (1, 33)
+Zelda vs. Hero - (-1, 18)
+Bowser Jr vs. Hero - (1, 21)
+Bowser Jr vs. Banjo & Kazooie - (-1, 116)
+Incineroar vs. Banjo & Kazooie - (1, 136)
+Incineroar vs. Pyra & Mythra - (2, 81)
+
+
+12/27/2026 - Owen
+
+
+Series 1
+
+
+Lucina vs. Ridley - (-1, 99)
+King Dedede vs. Ridley - (1, 15)
+King Dedede vs. Banjo & Kazooie - (-1, 58)
+Bowser vs. Banjo & Kazooie - (-1, 96)
+Pichu vs. Banjo & Kazooie - (-1, 85)
+Zelda vs. Banjo & Kazooie - (2, 75)
+Zelda vs. Hero - (2, 78)
+Zelda vs. Joker - (1, 0)
+Zelda vs. Pyra & Mythra - (2, 0)
+Zelda vs. Little Mac - (3, 109)
+Zelda vs. Pikachu - (2, 74)
+
+
+Series 2
+
+
+Greninja vs. Ganondorf - (1, 0)
+Greninja vs. Little Mac - (-1, 13)
+Ganondorf vs. Little Mac - (-1, 53)
+Mewtwo vs. Little Mac - (-3, 69)
+Roy vs. Little Mac - (-2, 83)
+Incineroar vs. Little Mac - (1, 17)
+Incineroar vs. Hero - (-1, 0)
+Dr Mario vs. Hero - (-2, 35)
+Cloud vs. Hero - (2, 25)
+Cloud vs. Ridley - (1, 87)
+Cloud vs. Joker - (2, 105)
+Cloud vs. Sephiroth - (-1, 120)
+
+
+12/28/2026 - Owen
+
+
+Series 1
+
+
+Dark Pit vs. Sephiroth - (-1, 31)
+ROB vs. Sephiroth - (1, 115)
+ROB vs. Pyra & Myrtha - (1, 42)
+ROB vs. Incineroar - (1, 121)
+ROB vs. Sora - (1, 61)
+ROB vs. Joker - (1, 74)
+ROB vs. Hero - (-1, 0)
+Duck Hunt vs. Hero - (-1, 54)
+Bowser Jr vs. Hero - (1, 86)
+Bowser Jr vs. Banjo & Kazooie - (-1, 40)
+Piranha Plant vs. Banjo & Kazooie - (-1, 40)
+Sora vs. Banjo & Kazooie - (2, 115)
+
+
+Series 2
+
+
+Sora vs. Pyra & Mythra - (-1, 89)
+Incineroar vs. Pyra & Mythra - (1, 61)
+Incineroar vs. Incineroar - (1, 0)
+Incineroar vs. Sora - (2, 84)
+Incineroar vs. Joker - (2, 0)
+Incineroar vs. Hero - (2, 20)
+Pyra & Mythra vs. Hero - (1, 21)
+Pyra & Mythra vs. Banjo & Kazooie - (1, 94)
+Sephiroth vs. Banjo & Kazooie - (1, 71)
+Sephiroth vs. Cloud - (1, 15)

@@ -15,6 +15,14 @@
     const resize = new ResizeObserver(syncChrome);
     [header, footer].forEach((element) => { if (element) resize.observe(element); });
   } else window.addEventListener("resize", syncChrome);
+  // The browser aims a direct link while the phone menu is still open. Aim again once the header has its real height.
+  let moved = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+  window.addEventListener("load", () => {
+    syncChrome();
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && !moved) target.scrollIntoView();
+  });
 
   const sections = [...main.querySelectorAll(":scope > .snap-section")];
   if (sections.length < 2 || !("IntersectionObserver" in window)) return;

@@ -5,9 +5,11 @@ window.MathJax = {
     macros: { oiint: '\\mathop{\\unicode{x222F}}', oiiint: '\\mathop{\\unicode{x2230}}', Tr: '\\operatorname{Tr}', Tilde: '\\tilde' } },
   options: { ignoreHtmlClass: 'tex-unsupported' },
   startup: {
-    elements: ['.tex-paper', '.study-page', '.wb-run-dialog', '.wb-whiteboard-eq'],
     pageReady() {
-      return MathJax.startup.defaultPageReady().then(() => {
+      // Only the outermost boxes: a formula found twice stops MathJax partway.
+      const boxes = '.tex-paper,.study-page,.math-note,.wb-run-dialog,.wb-whiteboard-eq';
+      const outer = [...document.querySelectorAll(boxes)].filter(box => !box.parentElement.closest(boxes));
+      return MathJax.typesetPromise(outer).then(() => {
         const status = document.querySelector('.math-status');
         const failures = document.querySelectorAll('.tex-paper mjx-merror, .tex-paper [data-mjx-error]');
         const undefinedCommands = [...document.querySelectorAll('.tex-paper mjx-mtext')]

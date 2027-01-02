@@ -287,7 +287,51 @@ date,meal,asWritten,carbsG,fatG,proteinG
 2026-12-17,Lunch,29/5/18g Fried Rice (0.15 Packed Tupperware - Scallop/Shrimp/Egg Batch),29,5,18
 2026-12-17,Dinner,193/31/120g Fried Rice (1 Packed Tupperware - Scallop/Shrimp/Egg Batch),193,31,120
 2026-12-17,Snacks,"24/72/24g 8 Kirkland Roasted Seaweed Packs (136g), 100/25/70g Golden Island Korean BBQ Pork Jerky (300g)",124,97,94
-2026-12-18,Breakfast,62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter),62,15,25
+2026-12-18,Breakfast,"Medium Regular Coffee 14/5/1g, 62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter)",76,20,26
 2026-12-18,Lunch,"74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar)",74,15,67
 2026-12-18,Dinner,193/31/120g Fried Rice (1 Packed Tupperware - Scallop/Shrimp/Egg Batch),193,31,120
-2026-12-18,Snacks,"37/9/26g Golden Island Korean BBQ Pork Jerky (110g), 3/9/3g 1 Kirkland Roasted Seaweed Pack (17g)",40,18,29
+2026-12-18,Snacks,"37/9/26g Golden Island Korean BBQ Pork Jerky (110g), 9/27/9g 3 Kirkland Roasted Seaweed Packs (51g)",46,36,35
+2026-12-19,Breakfast,54/2/2g 2 Bananas,54,2,2
+2026-12-19,Lunch,54/2/2g 2 Bananas,54,2,2
+2026-12-19,Dinner,"30/18/11g 2 Pork & Taro Spring Rolls, 100/18/48g Medium Special Pho (Generous Portion, All Meats)",130,36,59
+2026-12-19,Snacks,24/72/24g 8 Kirkland Roasted Seaweed Packs (136g),24,72,24
+2026-12-20,Breakfast,70/22/48g Grilled Meat Vermicelli Plate (Bun),70,22,48
+2026-12-20,Lunch,70/22/48g Grilled Meat Vermicelli Plate (Bun),70,22,48
+2026-12-20,Dinner,193/31/120g Fried Rice (1 Full Tupperware - Scallop/Shrimp/Egg Batch),193,31,120
+2026-12-20,Snacks,"9/27/9g 3 Kirkland Roasted Seaweed Packs (51g), 48/8/88g Teriyaki Jack Links Beef Jerky (240g)",57,35,97
+2026-12-21,Breakfast,"62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), 74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar), Large Regular Coffee 20/7/1g",156,37,93
+2026-12-21,Lunch,"62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter), 74/15/67g Oikos 2% Vanilla Greek Yogurt (850g, 35% Less Sugar), Large Regular Coffee 20/7/1g",156,37,93
+2026-12-21,Dinner,64/10/40g Fried Rice (1/3 Tupperware - Scallop/Shrimp/Egg Batch),64,10,40
+2026-12-21,Snacks,"150/60/15g Full Bag Sweet Chili Heat Doritos (235g), 130/59/13g 3/4 Bag Takis (210g est.)",280,119,28
+2026-12-22,Breakfast,64/10/40g Fried Rice (1/3 Tupperware - Scallop/Shrimp/Egg Batch),64,10,40
+2026-12-22,Lunch,Nothing,,,
+2026-12-22,Dinner,90/42/102g Full Large Osmows Chicken Shawarma Plate (Light Sauce),90,42,102
+2026-12-22,Snacks,"112/40/14g Harvest Cheddar SunChips (180g), 43/20/4g 1/4 Bag Takis (70g est.), 93/56/15g Full Bag Smartfood (180g)",248,116,33
+2026-12-23,Breakfast,62/15/25g Everything Bagel Bacon Egg & Tomato (No Butter),62,15,25
+2026-12-23,Lunch,Nothing,,,
+2026-12-23,Dinner,Nothing,,,
+2026-12-23,Snacks,"34/6/62g Teriyaki Jack Links Beef Jerky (170g), 173/79/17g Full Bag Takis Fuego (280g), 112/40/14g Harvest Cheddar SunChips (180g)",319,125,93
+2026-12-24,Breakfast,"64/10/40g Fried Rice (1/3 Tupperware - Scallop/Shrimp/Egg Batch), 35/5/3g Starbucks Venti Iced Brown Sugar Oat Shaken Espresso, 20/0/1g Starbucks Venti Brown Sugar Americano (est.)",119,15,44
+2026-12-24,Lunch,129/21/80g Fried Rice (Remaining 2/3 Tupperware - Scallop/Shrimp/Egg Batch),129,21,80
+2026-12-24,Dinner,23/23/45g 9 Chicken Meatballs with Sriracha,23,23,45
+2026-12-24,Snacks,"36/30/18g 6 Mini Quiches (3 Lorraine, 3 Spinach), 36/22/12g 4 Spanakopita Phyllo Triangles, 100/25/10g 10 Mini Spring Rolls with Sweet Chili Sauce",172,77,40
+2026-12-25,Breakfast,"59/22/7g 1/3 Bag Multigrain Tostitos Scoops (92g), 16/28/4g Guacamole (~200g est.)",75,50,11
+2026-12-25,Lunch,"72/32/79g Christmas Turkey Plate (Roast Turkey White & Dark Meat w/ Skin, Mashed Potatoes, Finnish Carrot-Rice Casserole, Green Beans)",72,32,79
+2026-12-25,Dinner,"72/32/79g Christmas Turkey Plate (Roast Turkey White & Dark Meat w/ Skin, Mashed Potatoes, Finnish Carrot-Rice Casserole, Green Beans)",72,32,79
+2026-12-25,Snacks,"26/17/3g Lay's Classic Potato Chips (50g), 150/61/14g Full Bag Hint of Lime Tostitos (235g), 118/35/12g Cheddar Goldfish Crackers (177g)",294,113,29
+2026-12-26,Breakfast,Nothing,,,
+2026-12-26,Lunch,Nothing,,,
+2026-12-26,Dinner,94/105/125g Full Large Osmows Lamb Shawarma on the Rocks (Extra Protein),94,105,125
+2026-12-26,Snacks,116/60/12g Full Bag Jalapeno Miss Vickie's Potato Chips (200g),116,60,12
+2026-12-27,Breakfast,Nothing,,,
+2026-12-27,Lunch,Nothing,,,
+2026-12-27,Dinner,"97/96/198g Full Large Osmows Chicken Shawarma Plate (Medium Sauce, 2x Extra Chicken)",97,96,198
+2026-12-27,Snacks,Nothing,,,
+2026-12-28,Breakfast,Nothing,,,
+2026-12-28,Lunch,Nothing,,,
+2026-12-28,Dinner,210/108/114g 6 Gyros (Costco Gyro Kit),210,108,114
+2026-12-28,Snacks,"116/60/12g Full Bag Miss Vickie's Potato Chips (200g, Spicy Dill Pickle/All Dressed), 77/40/8g 2/3 Bag Miss Vickie's Potato Chips (133g, Spicy Dill Pickle/All Dressed)",193,100,20
+2026-12-29,Breakfast,27/1/1g 1 Banana,27,1,1
+2026-12-29,Lunch,27/1/1g 1 Banana,27,1,1
+2026-12-29,Dinner,"93/58/144g Full Large Osmows Chicken Shawarma Plate (Light Sauce, +5oz Extra Chicken)",93,58,144
+2026-12-29,Snacks,"15/45/15g 5 Kirkland Roasted Seaweed Packs (85g), 39/20/4g Remaining 1/3 Bag Miss Vickie's All Dressed Potato Chips (67g)",54,65,19

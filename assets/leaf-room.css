@@ -31,7 +31,6 @@
 .leaf-room :is([id],.show-card),.leaf-room[id],#existing-reader { scroll-margin-top:1.2rem; }
 #existing-reader { display:block; }
 .skip-study { font-size:.9rem; display:inline-block; padding:.45rem .1rem; }
-.sports-page .smash-tab-panel figure.sports-chart { min-width:0; max-width:100%; overflow-x:auto; }
 .leaf-study,.leaf-feature,.leaf-journal,.map-room,.realm-walk {
   --pad:clamp(1.1rem,3.1vw,2.3rem);
   padding:var(--pad); background:var(--sheet); border:1px solid var(--hair); border-top:2px solid var(--ink); border-radius:3px 3px 13px 13px;

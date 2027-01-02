@@ -1,0 +1,129 @@
+/* Definitions on every page, and the searchable set on the front page. */
+.defs {
+  --mark:var(--ink,var(--tone,#a7e5d3)); --hair:#344b5e;
+  box-sizing:border-box; width:100%; min-width:0; max-width:100%; margin:1.4rem auto; padding:clamp(1.1rem,3.1vw,2.3rem);
+  border:1px solid var(--hair); border-top:2px solid var(--mark); border-radius:3px 3px 13px 13px; background:#101e2a;
+  color:#c8d6df; font-size:1rem; line-height:1.6; text-align:left; overflow-wrap:anywhere; scroll-margin-top:1.2rem;
+}
+.defs *,.defs-hub * { box-sizing:border-box; min-width:0; }
+/* Pages built elsewhere. The block follows <main>, in line with it, and above the artwork fixed behind the fighters. */
+main ~ .defs { position:relative; width:min(1320px,calc(100% - 36px)); }
+.fighter-card-page ~ .defs { width:min(1380px,calc(100% - 36px)); margin-left:max(18px,calc((100% - 1480px) / 2)); }
+.defs :is(h2,h3,p,dl,dt,dd,ul,li),.defs-hub :is(h3,h4,dl,dt,dd,ul,li) { margin:0; padding:0; text-align:left; letter-spacing:normal; text-transform:none; }
+.defs a,.defs-hub a { color:var(--mark); text-underline-offset:.22em; text-decoration:none; }
+:is(.defs,.defs-hub) a:is(:hover,:focus-visible) { text-decoration:underline; }
+:is(.defs,.defs-hub) :is(a,summary,input):focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.defs-bar { display:flex; flex-wrap:wrap; gap:.3rem 1.15rem; align-items:center; justify-content:space-between; }
+.defs .defs-bar { padding-bottom:1rem; margin-bottom:1.3rem; border-bottom:1px solid var(--hair); }
+.defs-bar a { display:inline-flex; align-items:center; min-height:38px; font-size:.91rem; font-weight:550; }
+.defs .defs-label { flex:1 1 16rem; font:600 .75rem/1.55 Consolas,"Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; color:var(--mark); }
+.defs-label::before,.defs-first::before {
+  content:""; display:inline-block; width:.78rem; height:.86rem; margin-right:.65rem; vertical-align:-.12rem;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--mark);
+}
+.defs h2 { margin:.5rem 0 1rem; color:#f6f3eb; font-size:clamp(1.63rem,3.15vw,2.55rem); font-weight:540; line-height:1.12; letter-spacing:-.04em; }
+
+/* One word per row, in as many columns as fit. The first word of a study page gets the full width. */
+.defs-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr)); gap:0 clamp(1.2rem,2.6vw,2.4rem); }
+.defs-list[hidden] { display:none; }
+.defs-list > div { padding:.85rem 0 1rem; border-top:1px solid var(--hair); scroll-margin-top:5rem; }
+.defs-list dt,.defs-topic dt { color:#f6f3eb; font-size:1rem; font-weight:620; line-height:1.4; }
+.defs-list dd,.defs-topic dd { margin-top:.22rem!important; color:#c8d6df; font-size:.94rem; line-height:1.58; }
+.defs-list > .defs-first { position:relative; grid-column:1/-1; padding:.2rem 0 1.4rem 2.5rem; border-top:0; }
+.defs-first::before { position:absolute; left:0; top:.55rem; width:1.5rem; height:1.7rem; margin:0; }
+.defs .defs-first dt { color:var(--mark); font-size:clamp(1.25rem,2.1vw,1.6rem); font-weight:600; line-height:1.3; }
+.defs .defs-first dd { max-width:70ch; color:#edf2f5; font-size:clamp(1.02rem,1.4vw,1.14rem); line-height:1.6; }
+.defs-list > div:target,.depth-ideas > div:target { background:color-mix(in srgb,var(--mark,var(--ink)) 13%,transparent); box-shadow:0 0 0 .55rem color-mix(in srgb,var(--mark,var(--ink)) 13%,transparent); border-radius:2px; }
+.depth-ideas > div { scroll-margin-top:5rem; }
+.defs-home { display:inline-block; font-size:.86rem; line-height:1.45; }
+#definitions.defs .defs-lead { max-width:70ch; margin-bottom:1.4rem; color:#edf2f5; font-size:clamp(1.05rem,1.5vw,1.2rem); line-height:1.55; }
+.defs-ideas { display:flex; flex-wrap:wrap; gap:.2rem 1rem; align-items:baseline; margin-top:.4rem; padding-top:1rem; border-top:1px solid var(--hair); font-size:.94rem; }
+.defs-ideas strong { color:#f3f0e9; font-weight:600; }
+.defs :is(.defs-ideas ul,.defs-words) { display:flex; flex-wrap:wrap; gap:0 1.1rem; list-style:none; }
+.defs :is(.defs-ideas,.defs-words) a { display:inline-block; padding:.28rem 0; }
+.defs-also { margin-top:1rem; border-top:1px solid var(--hair); }
+.defs-also summary { padding:.85rem 0; color:#ebf2f5; font-weight:550; line-height:1.5; cursor:pointer; touch-action:manipulation; }
+.defs-also summary::marker { color:var(--mark); }
+.defs-also small { display:block; margin:.15rem 0 0 1.1rem; color:#a9bcc8; font-size:.88rem; font-weight:400; }
+#definitions .defs-note { max-width:none; margin-top:1.3rem; color:#8fa7b3; font-size:.84rem; line-height:1.55; }
+
+/* The Dipole Atlas has its own look: dark for the explorer, white paper for its theory. */
+main ~ .defs-atlas { --mark:#5eead4; --hair:#24364d; width:min(1368px,calc(100% - 72px)); background:#101b2c; }
+main ~ .defs-paper {
+  --mark:#126b79; --hair:#c9d5d8; width:min(970px,100%); margin-bottom:40px; padding:clamp(24px,6vw,60px);
+  border:0; border-radius:0; background:#fff; box-shadow:0 12px 60px #17323e15; color:#25404b;
+}
+.defs-paper h2 { border:0; }
+.defs-paper :is(h2,dt) { color:#142c36; }
+.defs-paper dd { color:#25404b; }
+#definitions.defs-paper .defs-note { color:#52707c; }
+
+/* Fields and topics: six cards, as on the map. */
+.defs-topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.defs-topic { padding:1.15rem 1.2rem 1.25rem; border:1px solid color-mix(in srgb,var(--mark) 24%,#172536); border-radius:8px; background:color-mix(in srgb,var(--mark) 5%,#0f1c28); }
+.defs-topic :is(h3,h4) { display:flex; gap:.7rem; align-items:center; color:#f6f3eb; font-size:1.13rem; font-weight:600; line-height:1.3; }
+.defs-topic :is(h3,h4) a { color:inherit; }
+.defs-topic .atlas-icon { width:30px; height:30px; flex:none; color:var(--mark); }
+.defs-topic > p { margin:.6rem 0 .3rem!important; color:#a9bcc8; font-size:.9rem; line-height:1.55; }
+.defs-topic dl > div { padding:.7rem 0 .75rem; border-top:1px solid color-mix(in srgb,var(--mark) 15%,#1c2e3d); }
+.defs-topic dl { margin-top:.75rem!important; }
+.defs-topic dt { font-size:.97rem; }
+.defs-topic dd { font-size:.89rem; line-height:1.55; }
+.defs-topic .defs-words { padding-top:.7rem; border-top:1px solid color-mix(in srgb,var(--mark) 15%,#1c2e3d); font-size:.87rem; gap:0 .95rem; }
+
+/* A link near the top of pages whose definitions sit at the end. */
+.defs-jump { margin-left:auto; padding:.35rem .2rem; color:var(--tone,#a7e5d3); font-size:.88rem; white-space:nowrap; }
+
+/* Front page */
+.home-caption .text-link { display:inline-block; margin-right:1.1rem; }
+.defs-hub { --mark:var(--tone,#a7e5d3); --hair:#344b5e; width:min(1180px,86%); margin:auto; padding:clamp(28px,6vh,72px) 0; color:#c8d6df; overflow-wrap:anywhere; }
+.defs-hub > h2 { margin:0; font-size:clamp(2rem,4.5vw,4.5rem); line-height:1.06; letter-spacing:-.045em; }
+.defs-hub > .eyebrow { color:#a7e5d3; font-size:11px; }
+.defs-hub .defs-intro { max-width:62ch; margin:.7rem 0 0; color:#c8d6df; font-size:1.05rem; line-height:1.6; }
+.defs-search:not([hidden]) { display:grid; grid-template-columns:minmax(0,26rem) 1fr; gap:.35rem 1.1rem; align-items:center; margin:1.3rem 0 0; }
+.defs-search label { grid-column:1/-1; color:#c8d6df; font-size:.88rem; }
+.defs-search input { width:100%; min-height:48px; padding:.6rem 1rem; border:1px solid #567483; border-radius:6px; background:#0c1823; color:#edf4fb; font:inherit; font-size:1rem; }
+.defs-search input::placeholder { color:#8fa3b0; }
+.defs-search output { color:#a9bcc8; font-size:.9rem; }
+.defs-hub .defs-results { margin-top:1.3rem; }
+.defs-results mark { background:none; color:#ffda96; }
+.defs-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:1.5rem 0 0; scroll-margin-top:14px; }
+.defs-fields a { --mark:var(--tone); display:flex; gap:14px; align-items:center; padding:14px 16px; border:1px solid #ffffff20; border-radius:6px; background:radial-gradient(circle at left,color-mix(in srgb,var(--tone) 11%,transparent),transparent 75%); }
+.defs-hub .defs-fields a:is(:hover,:focus-visible) { border-color:var(--tone); text-decoration:none; }
+.defs-fields a[aria-current] { border-color:var(--tone); background:color-mix(in srgb,var(--tone) 13%,#101e2a); box-shadow:inset 0 -3px 0 var(--tone); }
+.defs-hex { flex:none; display:grid; place-items:center; width:52px; height:60px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:color-mix(in srgb,var(--tone) 20%,#0e1a25); color:var(--tone); }
+.defs-hex .atlas-icon { width:30px; height:30px; }
+.defs-fields strong { display:block; color:#f6f3eb; font-size:1.05rem; line-height:1.25; }
+.defs-fields small { display:block; margin-top:.25rem; color:#b9c8d2; font-size:.84rem; line-height:1.45; }
+.defs-panel { --mark:var(--tone); margin-top:1.5rem; scroll-margin-top:14px; }
+.defs-panel[hidden] { display:none; }
+.defs-panel .defs-bar { padding-bottom:.6rem; margin-bottom:1rem; border-bottom:1px solid var(--hair); }
+.defs-panel .defs-bar h3 { color:var(--tone); font-size:1.5rem; font-weight:560; line-height:1.2; letter-spacing:-.025em; }
+.defs-panel .defs-lead { display:none; }
+
+@media (max-width:1020px) {
+  .defs-topics,.defs-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .defs-topics { grid-template-columns:minmax(0,1fr); }
+  .defs .defs-label { font-size:.71rem; letter-spacing:.065em; }
+  .defs-hub { width:min(100% - 36px,640px); }
+  .defs-search:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+  /* The field sentence moves into the panel, so the panel starts close to the choices. */
+  .defs-fields { gap:8px; }
+  .defs-fields a { gap:10px; padding:8px 10px; }
+  .defs-fields small { display:none; }
+  .defs-fields strong { font-size:.93rem; }
+  .defs-hex { width:34px; height:39px; }
+  .defs-hex .atlas-icon { width:20px; height:20px; }
+  .defs-panel .defs-lead { display:block; margin:0 0 1rem!important; color:#edf2f5; line-height:1.55; }
+  .defs-hub .defs-topics { display:flex; gap:12px; margin-inline:-18px; padding:2px 18px 12px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:18px; overscroll-behavior-x:contain; }
+  .defs-hub .defs-topic { flex:0 0 86%; scroll-snap-align:start; }
+}
+@media (max-width:600px) { main ~ .defs-atlas { width:calc(100% - 32px); } }
+@media (forced-colors:active) { .defs-fields a[aria-current] { border-width:3px; } }
+@media print {
+  .defs,.defs * { color:#111!important; background:none!important; }
+  .defs-bar a,.defs-jump,:is(.resume-page,.document-page) .defs { display:none!important; }
+  .defs-list > div,.defs-topic { break-inside:avoid; }
+}

@@ -69,3 +69,17 @@ date,weekday,sleep7,trained,deficit,song,played
 2026-12-11,Fri,False,False,False,True,False
 2026-12-12,Sat,True,False,False,False,False
 2026-12-13,Sun,False,True,False,True,False
+2026-12-14,Mon,True,True,True,False,False
+2026-12-15,Tue,True,True,True,False,False
+2026-12-16,Wed,True,True,True,False,False
+2026-12-17,Thu,True,False,False,True,False
+2026-12-18,Fri,False,False,False,False,False
+2026-12-19,Sat,True,True,True,True,False
+2026-12-20,Sun,True,False,False,True,False
+2026-12-21,Mon,True,False,False,False,False
+2026-12-22,Tue,True,False,False,False,False
+2026-12-23,Wed,True,False,False,False,False
+2026-12-24,Thu,False,False,False,True,False
+2026-12-25,Fri,True,False,False,False,False
+2026-12-26,Sat,True,False,False,True,False
+2026-12-27,Sun,True,False,True,False,False

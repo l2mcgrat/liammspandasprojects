@@ -306,6 +306,7 @@ caption { text-align:left; font-size:11px; color:#969db5; padding:14px; }
 .tex-paper .tex-display-math { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:22px 0; }
 /* A sidebar can make a tablet reader narrower than a phone's full-width paper; hide scrollbar chrome on inline math. */
 .tex-paper .math.inline { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; scrollbar-width:none; padding:0 1px; }
+.math-note mjx-container:not([display]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; scrollbar-width:none; }
 .tex-paper .math.inline::-webkit-scrollbar { display:none; width:0; height:0; }
 .tex-paper mjx-container { font-size:104%!important; max-width:100%; }
 .tex-paper mjx-container[display="true"] { margin:1em 0!important; overflow-x:auto; overflow-y:hidden; }
@@ -317,6 +318,8 @@ caption { text-align:left; font-size:11px; color:#969db5; padding:14px; }
 .site-footer { width:min(1240px,calc(100% - clamp(48px,10vw,180px))); max-width:1240px; margin:0 auto; padding:27px 0; display:flex; gap:20px; justify-content:space-between; border-top:1px solid #ffffff12; color:#7f88a4; font-size:10px; }
 .site-footer a { color:#a4abc3; }
 .site-footer { flex-wrap:wrap; }
+/* Fighter artwork is fixed and drawn over whatever follows <main>, so the footer there needs its own layer and background. */
+.fighter-card-page ~ .site-footer { position:relative; background:#0b1422; box-shadow:0 0 0 100vmax #0b1422; clip-path:inset(0 -100vmax); }
 .site-copyright { flex-basis:100%; margin:0; font-size:10px; line-height:1.6; color:#7f88a4; }
 .site-copyright a { text-decoration:underline; text-underline-offset:3px; }
 /* Mental Map change requests: a native dialog that drafts an email. */
@@ -964,6 +967,7 @@ a.wb-theory-leaf-pill:hover {
 #timeline li[data-source=Website]>span { color:#0b1920; background:#a7e5d3; border-radius:3px; padding:0 .35em; }
 /* Charts and dashboard panels: one quieter, sharper treatment across every study page */
 main.sports-page .sports-chart { background:linear-gradient(180deg,#121f2a,#0e1922); border:1px solid #2a404e; border-radius:12px; box-shadow:inset 0 1px 0 #ffffff08,0 18px 40px -28px #000; }
+.sports-chart text:not([fill]) { fill:#b7c6d1; } /* Pages without .sports-page too, where labels were black. */
 main.sports-page .sports-chart text { font-size:12.5px; fill:#b7c6d1; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
 main.sports-page .sports-chart .athletics-label { fill:#f1f5f7; font-weight:600; }
 main.sports-page .chart-grid { stroke:#9fc4d02e; stroke-dasharray:2 5; }
